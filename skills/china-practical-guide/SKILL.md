@@ -2,11 +2,11 @@
 name: china-practical-guide
 description: "Step-by-step practical guide for patients and companions in a Chinese hospital: registration, international departments, paying, escorts, phone and data, mobile pay with foreign cards and common phrases. Use before arrival and during the stay."
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   stage: travel
   owner: NEXA Longevity
-  reviewed_by: ""
-  reviewed_on: ""
+  reviewed_by: "Codex (source and scope review)"
+  reviewed_on: "2026-11-29"
   languages: [zh, en]
   license: CC-BY-4.0
   author: NEXA Longevity
@@ -40,9 +40,9 @@ A step-by-step practical handbook for patients and companions: registration and 
 
 1. **到院前**：确认院区和楼层；准备护照原件；在医院官方公众号、小程序或国际医疗部完成实名建档（外籍患者通常可用护照）。
 2. **国际医疗部 vs 普通门诊**：国际部或特需门诊一般可预约、可英文沟通，费用较高；普通门诊挂号紧张、以中文为主。按预算与语言选择，具体以医院说明为准。
-3. **缴费**：多数医院支持窗口刷卡、自助机和移动支付；住院需预交金，出院时多退少补。保留每一张收据与发票。
+3. **缴费 / Hospital payments.** 向医院确认适用方式、预交款和票据。Use [跨境支付与保险理赔 / Cross-border Payment & Insurance Claims](https://skills.nxlongevity.com/skills/payment-insurance-claims.html) to confirm payment, deposit and receipts.
 4. **手机与上网**：出发前购买可用的国际漫游或 eSIM；部分境外应用在中国大陆可能无法正常使用，提前下载离线地图与翻译工具。
-5. **移动支付**：出发前在常用移动支付应用绑定境外银行卡并完成实名，单笔限额与手续费以应用内显示为准。
+5. **日常支付 / Everyday payments.** 使用 [来华支付准备 / Payment Readiness for Visitors to China](https://skills.nxlongevity.com/skills/china-payment-readiness.html) 准备适用于酒店、交通和餐饮的主备方式。Use it to plan primary and backup methods for hotels, transport and meals.
 6. **陪诊与口译**：说明陪诊员与医学口译的区别；医学决定由患者本人与医生沟通确定。
 7. **常用语卡**：生成患者语言 + 中文 + 拼音的常用语卡（挂号、缴费、疼痛程度、过敏、紧急求助）。
 8. **紧急情况**：急救 120；告知酒店前台医院名称与地址；保存使领馆联系方式（查询官网）。

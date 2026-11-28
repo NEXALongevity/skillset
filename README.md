@@ -14,7 +14,7 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 - 国际患者及家属、中国医生与医疗机构、海外合作伙伴
 - 在 Claude、Codex 等 AI 工具中调用 Skills 的开发者
 
-## Skills（共 34 个）
+## Skills（共 35 个）
 
 | 阶段 Stage | Skill | 目录 Directory | 版本 | MCP |
 |---|---|---|---|---|
@@ -40,6 +40,7 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 | 就医 Travel | 家属陪同指南 Family Companion Guide | `skills/family-companion-guide` | v0.2 |  |
 | 就医 Travel | 签证与入境政策查询 Visa & Entry Policy Lookup | `skills/visa-entry-policy` | v0.2 | ★ MCP |
 | 就医 Travel | 签证与行程规划 Visa & Itinerary Planning | `skills/visa-itinerary` | v0.1 |  |
+| 就医 Travel | 来华支付准备 Payment Readiness for Visitors to China | `skills/china-payment-readiness` | v0.1 |  |
 | 就医 Travel | 跨境支付与保险理赔 Cross-border Payment & Insurance Claims | `skills/payment-insurance-claims` | v0.2 |  |
 | 康复 Recover | 回国随访交接 Return-home Follow-up Handover | `skills/return-followup-handover` | v0.2 |  |
 | 康复 Recover | 慢病随访 Chronic Care Follow-up | `skills/chronic-care-followup` | v0.2 |  |
