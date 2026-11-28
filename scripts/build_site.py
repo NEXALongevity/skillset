@@ -51,6 +51,7 @@ ICON = {  # 24px stroke icons
     "visa-entry-policy": '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
     "cost-estimate": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/>',
     "appointment-booking": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+    "china-payment-readiness": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     "payment-insurance-claims": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     "medical-record-translation": '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/><path d="M9 13h3M10.5 12v1M10 13c0 2 1 3 2 3M15 17l1.5-4 1.5 4"/>',
     "second-opinion-prep": '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/>',

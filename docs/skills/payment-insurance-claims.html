@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>跨境支付与保险理赔 · Cross-border Payment &amp; Insurance Claims | NEXA Skills</title><meta name="description" content="Plan how a patient pays a Chinese hospital (deposit, card, transfer, mobile pay with foreign cards) and prepare the document pack for an overseas insurance claim or direct billing. Use before admission and after discharge.">
-<meta property="og:title" content="跨境支付与保险理赔 · Cross-border Payment &amp; Insurance Claims | NEXA Skills"><meta property="og:description" content="Plan how a patient pays a Chinese hospital (deposit, card, transfer, mobile pay with foreign cards) and prepare the document pack for an overseas insurance claim or direct billing. Use before admission and after discharge.">
+<title>跨境支付与保险理赔 · Cross-border Payment &amp; Insurance Claims | NEXA Skills</title><meta name="description" content="Prepare a written payment plan for medical care in China, including hospital deposits, family payers and refunds, and assemble the checklist for insurer direct billing or reimbursement. Use before admission and discharge.">
+<meta property="og:title" content="跨境支付与保险理赔 · Cross-border Payment &amp; Insurance Claims | NEXA Skills"><meta property="og:description" content="Prepare a written payment plan for medical care in China, including hospital deposits, family payers and refunds, and assemble the checklist for insurer direct billing or reimbursement. Use before admission and discharge.">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%233d8bff'/%3E%3Cstop offset='.5' stop-color='%232ee6c8'/%3E%3Cstop offset='1' stop-color='%239b7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23a)'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%2305070d'%3ENX%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset=".5" stop-color="#2ee6c8"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs></svg>
@@ -14,25 +14,24 @@
 <section class="doc-hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="../index.html#journey">就医 Travel</a> / payment-insurance-claims</div>
 <h1>跨境支付与保险理赔</h1><div class="en">Cross-border Payment &amp; Insurance Claims</div>
-<p class="desc">帮患者规划在华就医的付款方式（预交金、国际卡、境外汇款、绑定外卡的移动支付），并在出院后整理海外保险理赔或直付所需的材料。它只做流程和清单，不代收代付款项，不判断保单是否赔付。</p>
+<p class="desc">为来华患者和协调员生成一份双语付款确认单，覆盖医院押金、补缴、出院清算、保险直付或垫付，以及理赔和退款。</p>
 </div></section>
 <div class="wrap"><div class="doc">
 <aside class="side">
 <div class="kv"><div><span>skill</span>payment-insurance-claims</div><div><span>stage</span>就医 · Travel</div>
-<div><span>version</span>0.1.0</div><div><span>lang</span>zh / en</div>
+<div><span>version</span>0.2.0</div><div><span>lang</span>zh / en</div>
 <div><span>review</span><b class="pend">待审核 Pending</b></div><div><span>license</span>CC BY 4.0</div></div>
 <a class="btn primary" href="https://github.com/NEXALongevity/skillset/tree/main/skills/payment-insurance-claims">查看源码 Source</a>
 <a class="btn ghost" href="https://github.com/NEXALongevity/skillset/archive/refs/heads/main.zip">下载全部 Download</a>
 </aside>
 <article class="prose"><h1>跨境支付与保险理赔 · Cross-border Payment &amp; Insurance Claims</h1>
 <h2>用途 · Purpose</h2>
-<p>帮患者规划在华就医的付款方式（预交金、国际卡、境外汇款、绑定外卡的移动支付），并在出院后整理海外保险理赔或直付所需的材料。它只做流程和清单，不代收代付款项，不判断保单是否赔付。</p>
-<p>Help patients plan how to pay a Chinese hospital (deposit, international cards, wire transfer, mobile pay linked to foreign cards) and, after discharge, assemble the document pack for an overseas insurance claim or direct billing. It is a process and checklist tool; it never handles money or decides coverage.</p>
+<p>为来华患者和协调员生成一份双语付款确认单，覆盖医院押金、补缴、出院清算、保险直付或垫付，以及理赔和退款。</p>
+<p>Build a bilingual payment confirmation sheet for patients and coordinators, covering hospital deposits, additional payments, discharge settlement, direct billing or self-pay, and claims and refunds.</p>
 <h2>何时使用 · When to use</h2>
 <ul>
-<li>入院前需要准备预交金时</li>
-<li>患者有海外医疗保险，希望直付或事后理赔时</li>
-<li>出院结算后整理发票、费用清单与病历时</li>
+<li>入院前准备医院预交款、跨境汇款或家属代付。Use before admission when confirming a deposit, a transfer or a third-party payer.</li>
+<li>保险直付尚待审批，或需准备出院结算、退款和事后理赔。Use for pending direct billing, discharge settlement, refunds or reimbursement.</li>
 </ul>
 <h2>输入 · Inputs</h2>
 <table>
@@ -40,109 +39,80 @@
 <tr>
 <th>字段 Field</th>
 <th>说明 Description</th>
-<th>必需 Required</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>hospital</td>
+<td>医院、院区及书面付款指引（如有） / Hospital, campus and written payment instructions, if available</td>
+</tr>
+<tr>
 <td>payer</td>
-<td>自费 / 保险直付 / 保险事后报销 / 雇主或机构付费</td>
-<td>是</td>
+<td>自费、家属代付、保险或机构付款 / Patient, family member, insurer or organisation</td>
+</tr>
+<tr>
+<td>quote</td>
+<td>医院分项估算、币种、到期时间及付款节点（如有） / Itemised estimate, currency, expiry and due dates, if available</td>
 </tr>
 <tr>
 <td>insurer</td>
-<td>保险公司名称与保单类型（不填保单号）</td>
-<td>否</td>
+<td>保险方、预授权与直付书面状态，保单号无需提供 / Insurer and status of written authorisation and direct billing, without policy number</td>
 </tr>
 <tr>
-<td>hospital</td>
-<td>医院与是否有国际医疗部</td>
-<td>是</td>
-</tr>
-<tr>
-<td>estimated_amount</td>
-<td>预计金额与币种（来自 cost-estimate）</td>
-<td>是</td>
-</tr>
-<tr>
-<td>payment_tools</td>
-<td>患者持有的卡和支付工具</td>
-<td>是</td>
+<td>service fee</td>
+<td>NEXA 服务费及已确认条款（如适用） / NEXA service fee and confirmed terms, if applicable</td>
 </tr>
 </tbody>
 </table>
 <h2>步骤 · Steps</h2>
 <ol>
-<li><strong>确认付款路径</strong>：医院是否接受境外卡、是否可对公汇款、预交金要求与退款规则（向国际医疗部确认）。</li>
-<li><strong>移动支付准备</strong>：提示患者出发前在常用移动支付应用中绑定境外银行卡并完成实名，了解单笔限额与手续费以应用内显示为准。</li>
-<li><strong>保险直付</strong>：请患者先联系保险公司申请担保函（Guarantee of Payment），确认医院是否在其直付网络；未确认前按自费准备。</li>
-<li><strong>理赔材料清单</strong>：发票、费用明细清单、出院小结、诊断证明、检查报告、处方、付款凭证；需要时准备英文翻译（medical-record-translation）。</li>
-<li><strong>时限提醒</strong>：记录保险公司的报案和递交时限，按保单原文为准。</li>
-<li>完成后用 compliance-check 检查跨境传输病历的同意情况。</li>
+<li><strong>先分清收款方 / Identify each payee.</strong> 把医院诊疗费、NEXA 自有服务费（如适用）和旅途支出分列。医院费用按书面指引办理。日常支出参见 <a href="https://skills.nxlongevity.com/skills/china-payment-readiness.html">来华支付准备 / Payment Readiness for Visitors to China</a>。Separate hospital charges, NEXA service fees if applicable, and everyday spending. Confirm the hospital's payment instructions in writing.</li>
+<li><strong>核对付款节点 / Confirm payment milestones.</strong> 向医院国际部或收费处核对首笔预交、可能补缴、清算与退款。列出官方收款方、币种、到期日、主备渠道、代付材料、费用承担和入账凭证。金额或付款条件未确认时标为待核实。For deposits, additional charges, final settlement and refunds, record confirmed payee, currency, due date, primary and backup channels, third-party payer documents, fees and proof of receipt. Label unverified details.</li>
+<li><strong>核对汇款与失败处理 / Verify transfers and failures.</strong> 对首次汇款或变更的收款信息，使用已公开的院方电话独立复核。交易状态不明先查是否已扣款或到账，再决定下一步。Verify new or changed bank details through a published hospital number. Check pending transactions before retrying.</li>
+<li><strong>确认保险 / Confirm insurance.</strong> 向保险方书面确认预授权、担保函、直付范围、自付项及报案期限。直付待批时列出自费备用及启用条件。Confirm pre-authorisation, guarantee of payment, covered items, patient share and deadlines in writing. Prepare a conditional self-pay backup while direct billing is pending.</li>
+<li><strong>结算、理赔与退款 / Prepare settlement, claims and refunds.</strong> 向院方核对分项费用单、正式票据、付款凭证及预交款余额处理。按保单要求准备出院小结、诊断、检查和处方；需翻译时用 <code>medical-record-translation</code>，跨境传输前用 <code>compliance-check</code>。Confirm bills, receipts, proof of payment and unused deposit handling. Assemble clinical documents required by the insurer and check consent before transferring records.</li>
 </ol>
 <h2>输出格式 · Output format</h2>
-<pre><code>【付款方案 / Payment plan】
-| 阶段 | 金额 | 方式 | 需提前准备 |
-【保险 / Insurance】直付 / 事后理赔；需联系事项
-【理赔材料清单 / Claim pack】☐ …
-【时限 / Deadlines】
-【待确认 / To confirm】
+<pre><code>【付款确认单 / Payment confirmation sheet】
+| 阶段 / Milestone | 收款方 / Payee | 金额币种 / Amount and currency | 何时付 / Due | 主备方式 / Primary and backup | 状态 / Status |
+【保险 / Insurance】直付或垫付、未决项和自付责任 / Billing route, pending items and patient share
+【票据与退款 / Receipts and refunds】凭证、责任方、退款渠道与预计时间 / Documents, owner, channel and timing
+【待办 / To confirm】事项、向谁确认、何时确认 / Question, owner and due date
 </code></pre>
 <h2>边界与禁止事项 · Boundaries</h2>
 <ul>
-<li>不代收、代付、垫付任何款项，不收集卡号、密码、验证码。</li>
-<li>不判断保单是否赔付，以保险公司书面答复为准。</li>
-<li>手续费、限额、汇率以支付机构和银行显示为准，不凭记忆给数字。</li>
-<li>不建议拆分发票或改动诊断以迎合理赔。</li>
+<li>仅整理流程和确认项。付款、退款与承保由院方、服务提供方或保险方确认。Provide workflow support. Providers and insurers confirm payments, refunds or coverage.</li>
+<li>卡号、密码、验证码、保单号或病历不得进入公开 Skill 示例或公开 MCP。Keep sensitive payment and clinical details out of public examples and MCP.</li>
+<li>费率、限额和汇率以银行与支付机构当次口径为准。保留原始票据和诊断文件。Check current provider terms and preserve original receipts and clinical documents.</li>
 </ul>
 <h2>医学声明 · Disclaimer</h2>
-<p>本 Skill 只提供付款与理赔流程支持，不构成财务、保险或医疗建议。This Skill supports payment and claim workflows only; it is not financial, insurance or medical advice.</p>
+<p>本 Skill 提供付款和理赔流程支持。This Skill supports payment and insurance workflows. Relevant providers confirm payment and coverage decisions.</p>
 <hr />
-<p>© NEXA Longevity · CC BY 4.0 · https://skills.nxlongevity.com</p><h2>示例 · Examples</h2><details class="ex" open><summary>示例 1：阿联酋患者申请保险直付</summary><div class="body prose"><blockquote>
+<p>© NEXA Longevity · CC BY 4.0 · https://skills.nxlongevity.com</p><h2>示例 · Examples</h2><details class="ex" open><summary>示例 1：保险直付待确认 · Direct billing pending</summary><div class="body prose"><blockquote>
 <p>虚构病例 / Fictional case</p>
 </blockquote>
-<h2>输入 Input</h2>
+<h2>输入 · Input</h2>
 <ul>
-<li>payer: 保险直付</li>
-<li>insurer: 某国际医疗保险（全球计划，不含美国）</li>
-<li>hospital: 广州某三甲医院国际医疗部</li>
-<li>estimated_amount: 约 80,000 CNY（cost-estimate 结果）</li>
-<li>payment_tools: Visa 信用卡</li>
+<li>一位患者已收到医院估算，保险方尚未发书面预授权或担保函。A patient has a hospital estimate, and the insurer has not provided written authorisation or a guarantee of payment.</li>
 </ul>
-<h2>输出 Output</h2>
-<pre><code>【付款方案 / Payment plan】
-| 阶段 | 金额 | 方式 | 需提前准备 |
-|---|---|---|---|
-| 入院前 | 担保函覆盖部分 | 保险直付 | 担保函（Guarantee of Payment） |
-| 入院时 | 预交金（金额向医院确认） | Visa 信用卡 | 确认医院是否接受外卡 |
-| 出院 | 保险未覆盖部分 | 信用卡 | — |
-
-【保险 / Insurance】请患者向保险公司申请担保函，并确认该医院是否在直付网络；未获书面确认前按自费准备资金。
-【理赔材料清单 / Claim pack】☐ 发票 ☐ 费用明细 ☐ 出院小结（中英） ☐ 诊断证明 ☐ 付款凭证
-【待确认 / To confirm】医院是否可直接与保险公司结算；担保函有效期
-</code></pre></div></details><details class="ex"><summary>示例 2：新西兰患者自费后回国报销</summary><div class="body prose"><blockquote>
+<h2>输出 · Output</h2>
+<ul>
+<li><strong>保险 / Insurance.</strong> 状态为待确认。请保险方在入院前确认直付范围、除外费用和自付部分。Mark direct billing pending. Ask the insurer to confirm coverage, exclusions and patient share before admission.</li>
+<li><strong>自费备用 / Self-pay backup.</strong> 请医院书面确认押金、收款方、币种、到账时限和兜底方式。患者在明确自付责任后选择是否启用。Ask the hospital for the deposit, payee, currency, incoming payment deadline and fallback. The patient decides after confirming liability.</li>
+<li><strong>出院 / Discharge.</strong> 向收费处索取分项账单和正式凭证，按保单要求准备材料。Collect the itemised bill and receipts and prepare insurer-required documents.</li>
+</ul></div></details><details class="ex"><summary>示例 2：家属汇款预交住院押金 · Family member pays the admission deposit</summary><div class="body prose"><blockquote>
 <p>虚构病例 / Fictional case</p>
 </blockquote>
-<h2>输入 Input</h2>
+<h2>输入 · Input</h2>
 <ul>
-<li>payer: 保险事后报销</li>
-<li>insurer: 新西兰某旅行加医疗保险</li>
-<li>hospital: 成都某医院</li>
-<li>estimated_amount: 约 30,000 CNY</li>
-<li>payment_tools: 万事达借记卡；已安装两款常用移动支付应用</li>
+<li>家属计划从境外汇款。医院提供预交款金额及币种，代付材料和到账时限待确认。A family member plans an overseas transfer. The hospital has supplied the amount and currency. Third-party payer documents and the due date are pending.</li>
 </ul>
-<h2>输出 Output</h2>
-<pre><code>【付款方案 / Payment plan】
-| 阶段 | 金额 | 方式 | 需提前准备 |
-|---|---|---|---|
-| 门诊 | 小额 | 移动支付（已绑定外卡） | 出发前完成绑卡与实名 |
-| 住院预交金 | 向医院确认 | 借记卡刷卡 | 提前告知银行境外大额消费 |
-
-【保险 / Insurance】先确认保单是否覆盖择期就医（旅行险通常只覆盖意外与急症，以保单原文为准）。
-【理赔材料清单 / Claim pack】☐ 发票原件 ☐ 费用明细 ☐ 出院小结英文翻译 ☐ 付款记录截图
-【时限 / Deadlines】按保单规定的递交期限，回国后尽快递交
-【待确认 / To confirm】保单是否覆盖择期治疗
-</code></pre></div></details></article>
+<h2>输出 · Output</h2>
+<ul>
+<li><strong>入院前 / Before admission.</strong> 由家属和协调员向国际部确认代付材料、到账净额、付款附言和截止日。首次汇款前，通过公开院方电话独立复核官方收款信息。Confirm third-party payer documents, net funds due, transfer reference and deadline. Verify the official payee through the hospital's published number.</li>
+<li><strong>付款后 / After payment.</strong> 请收费处书面确认入账。到账状态不明时先查询。Get confirmation of receipt from the cashier. Check an unsettled transfer before trying again.</li>
+<li><strong>出院结算 / At discharge.</strong> 向院方核对最终账单、正式票据、押金余款的退款责任人和渠道。Confirm the final bill, receipts, and the owner and channel for any unused deposit refund.</li>
+</ul></div></details></article>
 </div></div>
 <footer><div class="wrap"><div class="row">
 <div class="disc"><b style="color:var(--fg)">NEXA Longevity</b> · Longevity as a Choice<br>
