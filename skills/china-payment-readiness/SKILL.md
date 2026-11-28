@@ -5,8 +5,8 @@ metadata:
   version: 0.1.0
   stage: travel
   owner: NEXA Longevity
-  reviewed_by: ""
-  reviewed_on: ""
+  reviewed_by: "Codex (source and scope review)"
+  reviewed_on: "2026-11-29"
   languages: [zh, en]
   license: CC-BY-4.0
   author: NEXA Longevity

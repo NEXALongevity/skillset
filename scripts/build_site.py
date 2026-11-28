@@ -566,7 +566,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="ver rv"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
 <li>8 个 P0 Skills</li><li>6 个方向 {total} 条医院记录，全部注明来源</li><li>医学术语表、开发规范与自动校验</li></ul></div>
 <div class="ver now rv"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
-<li>{len(skills)} 个 Skills：医疗旅行、健康管理、中国特色、从业者工具、旅行与康复</li><li>3 个 MCP：签证入境、费用比价、资质核验</li><li>中文、英文</li></ul></div>
+<li>{len(skills)} 个 Skills：医疗旅行、健康管理、中国特色、从业者工具、旅行与康复</li><li>新增来华支付准备，升级跨境支付与保险理赔</li><li>3 个 MCP：签证入境、费用比价、资质核验</li><li>中文、英文</li></ul></div>
 <div class="ver rv"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
 <li>中医方向、脑血管专科、专家档案</li><li>民营医院与在华外资医院</li><li>号源预约、跨境支付 MCP</li><li>法语、西班牙语、繁体中文</li></ul></div>
 </div></div></section>
