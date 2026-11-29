@@ -1,0 +1,30 @@
+{
+  "name": "nexa-medical-travel-mcp",
+  "display_name": "NEXA Medical Travel MCP",
+  "description": "Free, read-only MCP server for cross-border medical travel to China: visa & entry policy, cost checklists & quote comparison, and hospital/doctor credential verification channels.",
+  "provider": {
+    "name": "NEXA Longevity",
+    "url": "https://nxlongevity.com"
+  },
+  "transport": "streamable-http",
+  "authentication": "none",
+  "endpoint": "https://mcp.nxlongevity.com/mcp",
+  "routes": {
+    "all": "https://mcp.nxlongevity.com/mcp",
+    "visa": "https://mcp.nxlongevity.com/mcp/visa",
+    "cost": "https://mcp.nxlongevity.com/mcp/cost",
+    "credentials": "https://mcp.nxlongevity.com/mcp/credentials"
+  },
+  "tools": [
+    "visa_entry_options",
+    "visa_policy_sources",
+    "cost_checklist",
+    "cost_estimate",
+    "compare_quotes",
+    "credential_lookup",
+    "verification_guide"
+  ],
+  "documentation": "https://skills.nxlongevity.com/#mcp",
+  "status": "https://skills.nxlongevity.com/status.html",
+  "license": "Apache-2.0 / CC-BY-4.0"
+}

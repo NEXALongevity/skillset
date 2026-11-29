@@ -1,0 +1,649 @@
+{
+  "name": "NEXA Medical Travel Skills",
+  "version": "v0.2",
+  "site": "https://skills.nxlongevity.com",
+  "repository": "https://github.com/NEXALongevity/skillset",
+  "mcp_endpoint": "https://mcp.nxlongevity.com/mcp",
+  "license": {
+    "code": "Apache-2.0",
+    "content": "CC-BY-4.0"
+  },
+  "counts": {
+    "skills": 35,
+    "hospital_records": 60,
+    "unique_hospitals": 51,
+    "mcp_services": 3
+  },
+  "skills": [
+    {
+      "name": "china-healthcare-guide",
+      "title_zh": "中国医疗体系导览",
+      "title_en": "China Healthcare Guide",
+      "stage": "learn",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Explain China's healthcare system to international patients and partners in plain language - hospital grades, public vs private vs foreign-invested hospitals, international departments, how visits and payment work. Use when someone is new to seeking care in China.",
+      "url": "https://skills.nxlongevity.com/skills/china-healthcare-guide.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/china-healthcare-guide/SKILL.md"
+    },
+    {
+      "name": "hospital-lookup",
+      "title_zh": "医生与机构档案查询",
+      "title_en": "Hospital & Doctor Lookup",
+      "stage": "learn",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Search the verified hospital knowledge base by specialty direction, city, hospital type or ranking, and return sourced profiles. Use when an advisor or patient asks which Chinese hospitals are strong in a field or where.",
+      "url": "https://skills.nxlongevity.com/skills/hospital-lookup.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/hospital-lookup/SKILL.md"
+    },
+    {
+      "name": "tcm-wellness-destinations",
+      "title_zh": "中医康养目的地",
+      "title_en": "TCM & Wellness Destinations",
+      "stage": "learn",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Introduce China's TCM and wellness destinations, including the Hainan Boao Lecheng International Medical Tourism Pilot Zone, with what each offers, entry and policy notes to verify, and selection criteria. Use when a client wants wellness or special-access care in China.",
+      "url": "https://skills.nxlongevity.com/skills/tcm-wellness-destinations.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/tcm-wellness-destinations/SKILL.md"
+    },
+    {
+      "name": "treatment-comparison",
+      "title_zh": "治疗方案对比",
+      "title_en": "Treatment Option Comparison",
+      "stage": "learn",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Lay out treatment options a patient's doctors have proposed in China and elsewhere side by side: what each involves, duration, trips needed, cost range from written quotes and questions to ask, without ranking them. Use when a patient weighs options.",
+      "url": "https://skills.nxlongevity.com/skills/treatment-comparison.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/treatment-comparison/SKILL.md"
+    },
+    {
+      "name": "checkup-report-explainer",
+      "title_zh": "体检报告解读",
+      "title_en": "Check-up Report Explainer",
+      "stage": "assess",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Explain a health check-up report in plain language: what each abnormal flag means in general terms, which items to raise with a doctor and how urgent follow-up is likely to be. Use after a check-up in China or abroad; it does not diagnose.",
+      "url": "https://skills.nxlongevity.com/skills/checkup-report-explainer.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/checkup-report-explainer/SKILL.md"
+    },
+    {
+      "name": "longevity-bioage",
+      "title_zh": "长寿与生物年龄评估",
+      "title_en": "Longevity & Biological Age Assessment",
+      "stage": "assess",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Organise a longevity assessment: collect biomarkers and lifestyle data, explain published biological-age methods and their limits, and prepare a structured report for the reviewing physician. Use for longevity and check-up clients; it does not diagnose.",
+      "url": "https://skills.nxlongevity.com/skills/longevity-bioage.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/longevity-bioage/SKILL.md"
+    },
+    {
+      "name": "medical-record-summary",
+      "title_zh": "病历整理与医学翻译",
+      "title_en": "Medical Record Summary & Translation",
+      "stage": "assess",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Turn a patient's multilingual medical records into a standard bilingual (Chinese-first) case summary that Chinese doctors can review quickly. Use before remote consultations, hospital referrals or doctor matching.",
+      "url": "https://skills.nxlongevity.com/skills/medical-record-summary.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-record-summary/SKILL.md"
+    },
+    {
+      "name": "medical-record-translation",
+      "title_zh": "病历翻译",
+      "title_en": "Medical Record Translation",
+      "stage": "assess",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient's language using the shared glossary, keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.",
+      "url": "https://skills.nxlongevity.com/skills/medical-record-translation.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-record-translation/SKILL.md"
+    },
+    {
+      "name": "needs-assessment",
+      "title_zh": "初步需求评估",
+      "title_en": "Initial Needs Assessment",
+      "stage": "assess",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Structure a new medical-travel enquiry into a needs profile and flag whether cross-border care in China looks suitable, unsuitable or urgent. Use on the first contact with a patient, before matching doctors.",
+      "url": "https://skills.nxlongevity.com/skills/needs-assessment.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/needs-assessment/SKILL.md"
+    },
+    {
+      "name": "second-opinion-prep",
+      "title_zh": "第二诊疗意见准备",
+      "title_en": "Second Opinion Preparation",
+      "stage": "assess",
+      "version": "0.3.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "scope_reviewed",
+      "reviewed_by": "Codex (source and scope review)",
+      "reviewed_on": "2026-11-30",
+      "description": "Prepare a complete, well-framed package for a second opinion from a Chinese specialist: questions, records checklist, timeline and consent. Use when a patient already has a diagnosis or plan and wants an independent review.",
+      "url": "https://skills.nxlongevity.com/skills/second-opinion-prep.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/second-opinion-prep/SKILL.md"
+    },
+    {
+      "name": "tcm-constitution",
+      "title_zh": "中医体质辨识",
+      "title_en": "TCM Body Constitution Self-Assessment",
+      "stage": "assess",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Guide a wellness-oriented TCM body-constitution self-assessment based on the China Association of Chinese Medicine standard (nine constitution types), explain results in plain language and refer to a licensed TCM physician. Use for wellness clients; it is not a TCM diagnosis.",
+      "url": "https://skills.nxlongevity.com/skills/tcm-constitution.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/tcm-constitution/SKILL.md"
+    },
+    {
+      "name": "aesthetics-compare-verify",
+      "title_zh": "医美项目对比与资质核验",
+      "title_en": "Aesthetic Procedure Comparison & Verification",
+      "stage": "match",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": "nexa-travel-mcp/verification_guide",
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Compare medical-aesthetic options (surgical, injectables, energy devices, dental, TCM aesthetics) on recovery, trips needed and risks to discuss, and verify the clinic, doctor and product credentials before booking. Use for any aesthetics enquiry.",
+      "url": "https://skills.nxlongevity.com/skills/aesthetics-compare-verify.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/aesthetics-compare-verify/SKILL.md"
+    },
+    {
+      "name": "appointment-booking",
+      "title_zh": "医生号源查询与预约",
+      "title_en": "Specialist Appointment Booking",
+      "stage": "match",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Prepare and track a specialist appointment request at a Chinese hospital through its international department or official booking channel, with documents, time options and confirmation checks. Use after a doctor or hospital is shortlisted.",
+      "url": "https://skills.nxlongevity.com/skills/appointment-booking.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/appointment-booking/SKILL.md"
+    },
+    {
+      "name": "cost-estimate",
+      "title_zh": "费用预估与比价",
+      "title_en": "Cost Estimate & Quote Comparison",
+      "stage": "match",
+      "version": "0.3.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": "nexa-travel-mcp/cost_estimate",
+      "review_status": "scope_reviewed",
+      "reviewed_by": "Codex (source and scope review)",
+      "reviewed_on": "2026-11-30",
+      "description": "Build a transparent cost range for a medical trip from hospital quotes and user-supplied travel prices, and compare quotes item by item. Never invents prices. Use before sending a quote or when a patient compares options.",
+      "url": "https://skills.nxlongevity.com/skills/cost-estimate.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/cost-estimate/SKILL.md"
+    },
+    {
+      "name": "credential-verification",
+      "title_zh": "医生与机构资质核验",
+      "title_en": "Doctor & Facility Credential Check",
+      "stage": "match",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": "nexa-travel-mcp/credential_lookup",
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Check a Chinese doctor's or medical facility's credentials against the NEXA knowledge base and walk through official verification channels (licence, practising registration, aesthetic scope, approved drugs and devices). Use before recommending any provider.",
+      "url": "https://skills.nxlongevity.com/skills/credential-verification.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/credential-verification/SKILL.md"
+    },
+    {
+      "name": "doctor-matching",
+      "title_zh": "医生与方案匹配",
+      "title_en": "Doctor & Treatment Matching",
+      "stage": "match",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Shortlist candidate hospitals (and, from v0.2, doctors) for a patient from the verified knowledge base, ranked by condition fit, budget, timing, language and location, with reasons and sources. Use after needs assessment and record summary.",
+      "url": "https://skills.nxlongevity.com/skills/doctor-matching.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/doctor-matching/SKILL.md"
+    },
+    {
+      "name": "quote-builder",
+      "title_zh": "报价单生成",
+      "title_en": "Quote Builder",
+      "stage": "match",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Produce a clear, bilingual service quote for a patient or partner from verified cost items: medical, travel and service fees separated, inclusions and exclusions, validity and refund terms. Use after cost-estimate and before sending a proposal.",
+      "url": "https://skills.nxlongevity.com/skills/quote-builder.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/quote-builder/SKILL.md"
+    },
+    {
+      "name": "teleconsult-coordination",
+      "title_zh": "远程会诊安排",
+      "title_en": "Teleconsultation Coordination",
+      "stage": "match",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Coordinate a remote consultation with a Chinese specialist: platform and consent, records sent in advance, time zones, interpreter, question list and written summary afterwards. Use before deciding to travel.",
+      "url": "https://skills.nxlongevity.com/skills/teleconsult-coordination.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/teleconsult-coordination/SKILL.md"
+    },
+    {
+      "name": "china-payment-readiness",
+      "title_zh": "来华支付准备",
+      "title_en": "Payment Readiness for Visitors to China",
+      "stage": "travel",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "scope_reviewed",
+      "reviewed_by": "Codex (source and scope review)",
+      "reviewed_on": "2026-11-29",
+      "description": "Plan how visitors to mainland China can pay for hotels, transport, meals and shopping with overseas cards, wallets or cash. Use before travel or when card binding, QR payment or verification fails.",
+      "url": "https://skills.nxlongevity.com/skills/china-payment-readiness.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/china-payment-readiness/SKILL.md"
+    },
+    {
+      "name": "china-practical-guide",
+      "title_zh": "在华就医实用指南",
+      "title_en": "Practical Guide to Care in China",
+      "stage": "travel",
+      "version": "0.2.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "scope_reviewed",
+      "reviewed_by": "Codex (source and scope review)",
+      "reviewed_on": "2026-11-29",
+      "description": "Step-by-step practical guide for patients and companions in a Chinese hospital: registration, international departments, paying, escorts, phone and data, mobile pay with foreign cards and common phrases. Use before arrival and during the stay.",
+      "url": "https://skills.nxlongevity.com/skills/china-practical-guide.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/china-practical-guide/SKILL.md"
+    },
+    {
+      "name": "family-companion-guide",
+      "title_zh": "家属陪同指南",
+      "title_en": "Family Companion Guide",
+      "stage": "travel",
+      "version": "0.2.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "scope_reviewed",
+      "reviewed_by": "Codex (source and scope review)",
+      "reviewed_on": "2026-11-29",
+      "description": "Guide family members accompanying a patient to China: roles and limits, consent and decision-making, ward rules, self-care, money and documents, and what to do in an emergency. Use before departure and during hospital stays.",
+      "url": "https://skills.nxlongevity.com/skills/family-companion-guide.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/family-companion-guide/SKILL.md"
+    },
+    {
+      "name": "payment-insurance-claims",
+      "title_zh": "跨境支付与保险理赔",
+      "title_en": "Cross-border Payment & Insurance Claims",
+      "stage": "travel",
+      "version": "0.2.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "scope_reviewed",
+      "reviewed_by": "Codex (source and scope review)",
+      "reviewed_on": "2026-11-29",
+      "description": "Prepare a written payment plan for medical care in China, including hospital deposits, family payers and refunds, and assemble the checklist for insurer direct billing or reimbursement. Use before admission and discharge.",
+      "url": "https://skills.nxlongevity.com/skills/payment-insurance-claims.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/payment-insurance-claims/SKILL.md"
+    },
+    {
+      "name": "visa-entry-policy",
+      "title_zh": "签证与入境政策查询",
+      "title_en": "Visa & Entry Policy Lookup",
+      "stage": "travel",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": "nexa-travel-mcp/visa_entry_options",
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Look up which China entry routes may apply to a patient's nationality and stay length (visa-free, mutual exemption, 240-hour transit, Hainan 30-day, visa), with sources and as-of dates. Use before any trip is booked.",
+      "url": "https://skills.nxlongevity.com/skills/visa-entry-policy.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/visa-entry-policy/SKILL.md"
+    },
+    {
+      "name": "visa-itinerary",
+      "title_zh": "签证与行程规划",
+      "title_en": "Visa & Itinerary Planning",
+      "stage": "travel",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Build a visa checklist and day-by-day medical travel itinerary for a patient coming to China, with entry options to verify, documents, accommodation near the hospital, local transport and buffer days for recovery. Use once a hospital and dates are confirmed.",
+      "url": "https://skills.nxlongevity.com/skills/visa-itinerary.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/visa-itinerary/SKILL.md"
+    },
+    {
+      "name": "chronic-care-followup",
+      "title_zh": "慢病随访",
+      "title_en": "Chronic Care Follow-up",
+      "stage": "recover",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Set up and run a structured follow-up plan for chronic conditions (hypertension, diabetes, post-cancer surveillance) between a Chinese hospital and the patient's home doctor: schedule, home readings, red flags and reports. Use after treatment or diagnosis.",
+      "url": "https://skills.nxlongevity.com/skills/chronic-care-followup.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/chronic-care-followup/SKILL.md"
+    },
+    {
+      "name": "nutrition-exercise",
+      "title_zh": "营养与运动",
+      "title_en": "Nutrition & Exercise Planning",
+      "stage": "recover",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Turn a doctor's or dietitian's recommendations into a practical, culturally appropriate weekly meal and activity plan for recovery or prevention, with safety limits stated. Use during recovery or as part of longevity programmes; it does not prescribe.",
+      "url": "https://skills.nxlongevity.com/skills/nutrition-exercise.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/nutrition-exercise/SKILL.md"
+    },
+    {
+      "name": "post-op-recovery-itinerary",
+      "title_zh": "术后康复行程",
+      "title_en": "Post-operative Recovery Itinerary",
+      "stage": "recover",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Plan the recovery phase after surgery in China: where to stay, rehab sessions, wound checks, red flags, fitness-to-fly confirmation and the handover home, strictly following the surgeon's instructions. Use from discharge to departure.",
+      "url": "https://skills.nxlongevity.com/skills/post-op-recovery-itinerary.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/post-op-recovery-itinerary/SKILL.md"
+    },
+    {
+      "name": "return-followup-handover",
+      "title_zh": "回国随访交接",
+      "title_en": "Return-home Follow-up Handover",
+      "stage": "recover",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Hand a patient over from the Chinese care team to their home doctor: translated discharge documents, medication list, follow-up schedule, imaging and contacts, so nothing is lost after the flight home. Use at discharge.",
+      "url": "https://skills.nxlongevity.com/skills/return-followup-handover.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/return-followup-handover/SKILL.md"
+    },
+    {
+      "name": "case-review",
+      "title_zh": "案例记录与复盘",
+      "title_en": "Case Record & Review",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Record each patient case in one de-identified template and run a short review afterwards: what went well, delays, complaints, data errors and knowledge-base updates. Use at case close and for monthly quality reviews.",
+      "url": "https://skills.nxlongevity.com/skills/case-review.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/case-review/SKILL.md"
+    },
+    {
+      "name": "compliance-check",
+      "title_zh": "合规与风险检查",
+      "title_en": "Compliance & Risk Check",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Self-check medical-travel content and workflows for privacy, consent, medical-boundary and advertising risks before sending or publishing. Use for patient messages, marketing copy, case write-ups and data transfers.",
+      "url": "https://skills.nxlongevity.com/skills/compliance-check.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/compliance-check/SKILL.md"
+    },
+    {
+      "name": "contract-risk-check",
+      "title_zh": "合同风险检查",
+      "title_en": "Contract Risk Check",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Review medical-travel contracts (patient service agreements, partner and referral agreements, hospital cooperation) against a checklist of risk points such as liability, refunds, data transfer and commission disclosure, and flag clauses for a lawyer. Use before signing.",
+      "url": "https://skills.nxlongevity.com/skills/contract-risk-check.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/contract-risk-check/SKILL.md"
+    },
+    {
+      "name": "drug-supplement-interactions",
+      "title_zh": "药物与保健品相互作用",
+      "title_en": "Drug & Supplement Interaction Check",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Build a complete medication and supplement list (including Chinese patent medicines and herbal products) and flag possible interactions for a pharmacist or doctor to confirm, citing the source checked. Use before treatment, surgery or travel.",
+      "url": "https://skills.nxlongevity.com/skills/drug-supplement-interactions.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/drug-supplement-interactions/SKILL.md"
+    },
+    {
+      "name": "multilingual-communication",
+      "title_zh": "多语言沟通",
+      "title_en": "Multilingual Communication",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Translate and adapt medical-travel communication between Chinese and the patient's language using the shared glossary. Use for patient messages, hospital correspondence, appointment notes and interpreting scripts.",
+      "url": "https://skills.nxlongevity.com/skills/multilingual-communication.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/multilingual-communication/SKILL.md"
+    },
+    {
+      "name": "multilingual-scripts",
+      "title_zh": "多语言沟通话术",
+      "title_en": "Multilingual Communication Scripts",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Provide reviewed, reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules. Use when drafting messages to patients.",
+      "url": "https://skills.nxlongevity.com/skills/multilingual-scripts.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/multilingual-scripts/SKILL.md"
+    },
+    {
+      "name": "partner-hospital-due-diligence",
+      "title_zh": "合作医院尽职调查",
+      "title_en": "Partner Hospital Due Diligence",
+      "stage": "cross-cutting",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": "",
+      "description": "Run a structured due-diligence checklist before onboarding a partner hospital or clinic: licences and scope, international services, pricing transparency, complaint handling, data practices and site visit notes, with sources and dates. Use before any new partnership.",
+      "url": "https://skills.nxlongevity.com/skills/partner-hospital-due-diligence.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/partner-hospital-due-diligence/SKILL.md"
+    }
+  ]
+}

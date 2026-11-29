@@ -1,0 +1,39 @@
+name: Validate & Build Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: pip install pyyaml jsonschema markdown
+
+      - name: Validate Skills and hospital data
+        run: python3 scripts/validate.py
+
+      - name: Run MCP smoke tests
+        run: node mcp/test.mjs
+
+      - name: Verify MCP bundle is up to date
+        run: |
+          python3 mcp/build.py
+          git diff --exit-code mcp/dist/
+
+      - name: Verify static site is up to date
+        run: |
+          python3 scripts/build_site.py
+          git diff --exit-code docs/
