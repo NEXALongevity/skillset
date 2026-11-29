@@ -87,12 +87,23 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 ## 使用方法 · How to use
 
-每个 Skill 是一个包含 `SKILL.md` 的目录，可直接放入 Claude Code、Claude.ai 或其他支持 Agent Skills 的工具中使用。
+### 方式一：零安装（推荐给跨境医疗顾问与非技术用户）
+- **Claude Project 模板**：见 [templates/claude-project.md](templates/claude-project.md)（2 分钟连上实时 MCP）
+- **ChatGPT Custom GPT 模板**：见 [templates/chatgpt-custom-gpt.md](templates/chatgpt-custom-gpt.md)
+- **在线实时试用 MCP**：访问 <https://skills.nxlongevity.com/#playground>
+
+### 方式二：开发者与 AI Agent
+每个 Skill 是一个包含 `SKILL.md` 的目录，可直接放入 Claude Code、Claude.ai 或其他支持 Agent Skills 的工具中使用：
 
 ```bash
-git clone <this-repo>
-cp -r skills/doctor-matching ~/.claude/skills/
+git clone https://github.com/NEXALongevity/skillset
+cp -r skillset/skills/doctor-matching ~/.claude/skills/
 ```
+
+机器可读入口（Agent-readable）：
+- `https://skills.nxlongevity.com/llms.txt` · `https://skills.nxlongevity.com/llms-full.txt`
+- `https://skills.nxlongevity.com/skills.json` · `https://skills.nxlongevity.com/.well-known/mcp.json`
+- 系统状态与审核进度：`https://skills.nxlongevity.com/status.html`
 
 ## 医学声明 · Medical disclaimer
 
@@ -107,9 +118,10 @@ cp -r skills/doctor-matching ~/.claude/skills/
 
 ## 参与贡献 · Contributing
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md)。所有 Skill 上线前须通过医学审核与合规审核。
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。所有 Skill 均公开标注审核状态，医学审核由 NEXA Care 医生团队统一推进。
 
 ## 社区 · Community
 
 - 💬 [GitHub Discussions](https://github.com/NEXALongevity/skillset/discussions)：提问、提需求、分享用法 · Q&A, ideas and show-and-tell
+- 🌐 NEXA LinkedIn 官方主页（即将上线）
 - 微信交流群筹建中，开放后会在这里贴二维码 · WeChat group coming soon
