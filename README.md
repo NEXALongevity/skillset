@@ -27,14 +27,14 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 | 评估 Assess | 初步需求评估 Initial Needs Assessment | `skills/needs-assessment` | v0.1 |  |
 | 评估 Assess | 病历整理与医学翻译 Medical Record Summary & Translation | `skills/medical-record-summary` | v0.1 |  |
 | 评估 Assess | 病历翻译 Medical Record Translation | `skills/medical-record-translation` | v0.2 |  |
-| 评估 Assess | 第二诊疗意见准备 Second Opinion Preparation | `skills/second-opinion-prep` | v0.2 |  |
+| 评估 Assess | 第二诊疗意见准备 Second Opinion Preparation | `skills/second-opinion-prep` | v0.3 |  |
 | 评估 Assess | 长寿与生物年龄评估 Longevity & Biological Age Assessment | `skills/longevity-bioage` | v0.2 |  |
 | 匹配 Match | 医生与方案匹配 Doctor & Treatment Matching | `skills/doctor-matching` | v0.1 |  |
 | 匹配 Match | 医生与机构资质核验 Doctor & Facility Credential Check | `skills/credential-verification` | v0.2 | ★ MCP |
 | 匹配 Match | 医生号源查询与预约 Specialist Appointment Booking | `skills/appointment-booking` | v0.2 |  |
 | 匹配 Match | 医美项目对比与资质核验 Aesthetic Procedure Comparison & Verification | `skills/aesthetics-compare-verify` | v0.2 | ★ MCP |
 | 匹配 Match | 报价单生成 Quote Builder | `skills/quote-builder` | v0.2 |  |
-| 匹配 Match | 费用预估与比价 Cost Estimate & Quote Comparison | `skills/cost-estimate` | v0.2 | ★ MCP |
+| 匹配 Match | 费用预估与比价 Cost Estimate & Quote Comparison | `skills/cost-estimate` | v0.3 | ★ MCP |
 | 匹配 Match | 远程会诊安排 Teleconsultation Coordination | `skills/teleconsult-coordination` | v0.2 |  |
 | 就医 Travel | 在华就医实用指南 Practical Guide to Care in China | `skills/china-practical-guide` | v0.2 |  |
 | 就医 Travel | 家属陪同指南 Family Companion Guide | `skills/family-companion-guide` | v0.2 |  |
@@ -69,6 +69,8 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 ```
 
 详见 [mcp/README.md](mcp/README.md)。
+
+基础 MCP 可直接使用。受限能力的申请入口将在 NEXA Care 专用表单及内部审核流程就绪后开放。详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
 
 知识库 v0.1：六个方向各前 10 家医院，共 60 条，取自复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》，见 `data/hospitals/`。
 
