@@ -1,26 +1,13 @@
-# 示例 2：新西兰患者自费后回国报销
+# 示例 2：家属汇款预交住院押金 · Family member pays the admission deposit
 
 > 虚构病例 / Fictional case
 
-## 输入 Input
+## 输入 · Input
 
-- payer: 保险事后报销
-- insurer: 新西兰某旅行加医疗保险
-- hospital: 成都某医院
-- estimated_amount: 约 30,000 CNY
-- payment_tools: 万事达借记卡；已安装两款常用移动支付应用
+- 家属计划从境外汇款。医院提供预交款金额及币种，代付材料和到账时限待确认。A family member plans an overseas transfer. The hospital has supplied the amount and currency. Third-party payer documents and the due date are pending.
 
-## 输出 Output
+## 输出 · Output
 
-```
-【付款方案 / Payment plan】
-| 阶段 | 金额 | 方式 | 需提前准备 |
-|---|---|---|---|
-| 门诊 | 小额 | 移动支付（已绑定外卡） | 出发前完成绑卡与实名 |
-| 住院预交金 | 向医院确认 | 借记卡刷卡 | 提前告知银行境外大额消费 |
-
-【保险 / Insurance】先确认保单是否覆盖择期就医（旅行险通常只覆盖意外与急症，以保单原文为准）。
-【理赔材料清单 / Claim pack】☐ 发票原件 ☐ 费用明细 ☐ 出院小结英文翻译 ☐ 付款记录截图
-【时限 / Deadlines】按保单规定的递交期限，回国后尽快递交
-【待确认 / To confirm】保单是否覆盖择期治疗
-```
+- **入院前 / Before admission.** 由家属和协调员向国际部确认代付材料、到账净额、付款附言和截止日。首次汇款前，通过公开院方电话独立复核官方收款信息。Confirm third-party payer documents, net funds due, transfer reference and deadline. Verify the official payee through the hospital's published number.
+- **付款后 / After payment.** 请收费处书面确认入账。到账状态不明时先查询。Get confirmation of receipt from the cashier. Check an unsettled transfer before trying again.
+- **出院结算 / At discharge.** 向院方核对最终账单、正式票据、押金余款的退款责任人和渠道。Confirm the final bill, receipts, and the owner and channel for any unused deposit refund.

@@ -2,11 +2,11 @@
 name: family-companion-guide
 description: "Guide family members accompanying a patient to China: roles and limits, consent and decision-making, ward rules, self-care, money and documents, and what to do in an emergency. Use before departure and during hospital stays."
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   stage: travel
   owner: NEXA Longevity
-  reviewed_by: ""
-  reviewed_on: ""
+  reviewed_by: "Codex (source and scope review)"
+  reviewed_on: "2026-11-29"
   languages: [zh, en]
   license: CC-BY-4.0
   author: NEXA Longevity
@@ -41,7 +41,7 @@ A guide for family members accompanying a patient to China: what they can and ca
 2. **授权**：患者可能无法签字时，提前了解医院对授权委托书的要求（向医院确认，必要时在本国办理公证认证）。
 3. **病房规则**：探视与陪护规定、能否留宿、陪护床、餐食，以病区规定为准。
 4. **照顾自己**：住处、轮换休息、心理支持渠道。
-5. **钱和证件**：护照与复印件分开放；预交金与发票由谁保管。
+5. **钱和证件 / Money and documents.** 护照与复印件分开放，明确谁保管预交金凭证和发票。家属自己的酒店、交通和餐饮支付参见 [来华支付准备 / Payment Readiness for Visitors to China](https://skills.nxlongevity.com/skills/china-payment-readiness.html)。Store passport copies separately, assign a receipt custodian, and plan the companion’s own daily spending.
 6. **紧急情况**：急救 120、病区护士站、使领馆。
 
 ## 输出格式 · Output format

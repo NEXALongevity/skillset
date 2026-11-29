@@ -51,6 +51,7 @@ ICON = {  # 24px stroke icons
     "visa-entry-policy": '<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
     "cost-estimate": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h8"/>',
     "appointment-booking": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+    "china-payment-readiness": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     "payment-insurance-claims": '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
     "medical-record-translation": '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/><path d="M9 13h3M10.5 12v1M10 13c0 2 1 3 2 3M15 17l1.5-4 1.5 4"/>',
     "second-opinion-prep": '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="15" r="5"/>',
@@ -565,7 +566,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="ver rv"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
 <li>8 个 P0 Skills</li><li>6 个方向 {total} 条医院记录，全部注明来源</li><li>医学术语表、开发规范与自动校验</li></ul></div>
 <div class="ver now rv"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
-<li>{len(skills)} 个 Skills：医疗旅行、健康管理、中国特色、从业者工具、旅行与康复</li><li>3 个 MCP：签证入境、费用比价、资质核验</li><li>中文、英文</li></ul></div>
+<li>{len(skills)} 个 Skills：医疗旅行、健康管理、中国特色、从业者工具、旅行与康复</li><li>来华支付准备、跨境支付与保险理赔</li><li>升级费用预估与比价及二诊材料准备</li><li>3 个 MCP：签证入境、费用比价、资质核验</li><li>中文、英文</li></ul></div>
 <div class="ver rv"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
 <li>中医方向、脑血管专科、专家档案</li><li>民营医院与在华外资医院</li><li>号源预约、跨境支付 MCP</li><li>法语、西班牙语、繁体中文</li></ul></div>
 </div></div></section>

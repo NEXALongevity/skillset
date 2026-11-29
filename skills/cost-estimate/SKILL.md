@@ -5,8 +5,8 @@ metadata:
   version: 0.3.0
   stage: match
   owner: NEXA Longevity
-  reviewed_by: ""
-  reviewed_on: ""
+  reviewed_by: "Codex (source and scope review)"
+  reviewed_on: "2026-11-30"
   languages: [zh, en]
   license: CC-BY-4.0
   author: NEXA Longevity
