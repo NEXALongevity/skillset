@@ -276,3 +276,32 @@ footer a{color:var(--muted)}
 .tpl .k{font:11px var(--mono);color:var(--teal);letter-spacing:.08em;text-transform:uppercase}
 .tpl h4{margin:6px 0 4px;font-size:16px}
 .tpl p{margin:0;font-size:13px;color:var(--muted)}
+
+/* Language switcher & RTL */
+.lang-sw{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03)}
+.lang-sw button{font:11.5px var(--mono);color:var(--muted);background:transparent;border:0;padding:4px 8px;border-radius:999px;cursor:pointer;transition:all .15s}
+.lang-sw button.on,.lang-sw button:hover{color:#05070d;background:var(--teal);font-weight:600}
+html[dir="rtl"] .steps li{padding:0 52px 26px 0}
+html[dir="rtl"] .steps li::before{left:auto;right:0}
+html[dir="rtl"] .ver li{padding:6px 26px 6px 0}
+html[dir="rtl"] .ver li::before{left:auto;right:4px}
+html[dir="rtl"] .chip:hover{transform:translateX(-3px)}
+html[dir="rtl"] .pg-in{border-right:0;border-left:1px solid var(--panel-b)}
+@media(max-width:900px){html[dir="rtl"] .pg-in{border-left:0}}
+@media(max-width:760px){.lang-sw{display:none}}
+
+/* Country guides */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:28px}
+.guide-card{display:flex;flex-direction:column;padding:24px;border-radius:18px;background:var(--panel);border:1px solid var(--panel-b);text-decoration:none;transition:transform .2s,border-color .2s}
+.guide-card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.guide-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.guide-card .reg{font:11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.08em}
+.guide-card h3{margin:0 0 4px;font-size:20px}
+.guide-card .nat{font-size:14px;color:var(--muted);margin-bottom:12px}
+.guide-card p{margin:0 0 16px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.guide-card .go{margin-top:auto;font:12px var(--mono);color:var(--teal)}
+.route-box{padding:20px 22px;border-radius:16px;border:1px solid var(--panel-b);background:var(--panel);margin-bottom:14px}
+.route-box.hi{border-color:rgba(46,230,200,.35);background:rgba(46,230,200,.05)}
+.route-box.warn{border-color:rgba(255,184,107,.35);background:rgba(255,184,107,.05)}
+.route-box h3{margin:0 0 8px;font-size:18px}
+.route-box p{margin:0;color:var(--muted);font-size:14.5px}

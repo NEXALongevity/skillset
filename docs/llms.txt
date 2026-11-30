@@ -12,6 +12,7 @@
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
 - MCP discovery card: https://skills.nxlongevity.com/.well-known/mcp.json
 - Live MCP endpoint (Streamable HTTP, no auth): https://mcp.nxlongevity.com/mcp
+- Country medical travel guides: https://skills.nxlongevity.com/guides/index.html
 - Status & data freshness: https://skills.nxlongevity.com/status.html
 
 ## Zero-Install Templates
