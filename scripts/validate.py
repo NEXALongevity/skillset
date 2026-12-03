@@ -41,6 +41,8 @@ def check_skill(skill_dir: Path):
     meta = fm.get("metadata") or {}
     if meta.get("stage") not in STAGES:
         err(md, f"metadata.stage must be one of {sorted(STAGES)}")
+    if "medical_review_required" in meta and not isinstance(meta["medical_review_required"], bool):
+        err(md, "metadata.medical_review_required must be a YAML boolean")
     for key in ("version", "license", "author"):
         if not meta.get(key):
             err(md, f"metadata.{key} missing")

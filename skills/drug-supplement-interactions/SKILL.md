@@ -5,6 +5,7 @@ metadata:
   version: 0.1.0
   stage: cross-cutting
   owner: NEXA Longevity
+  medical_review_required: true
   reviewed_by: ""
   reviewed_on: ""
   languages: [zh, en]

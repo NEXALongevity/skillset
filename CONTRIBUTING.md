@@ -34,6 +34,7 @@ metadata:
   version: 0.1.0
   stage: learn | assess | match | travel | recover | cross-cutting
   owner: <负责人>
+  medical_review_required: true  # 仅直接涉及医疗内容时填写 true
   reviewed_by: <审核人>
   reviewed_on: YYYY-MM-DD
   languages: [zh, en]
@@ -65,6 +66,6 @@ metadata:
 ## 6. 审核与发布
 
 1. 提交 PR，运行 `python scripts/validate.py` 通过。
-2. 医学审核：内容准确、不越过医学边界。
+2. 直接涉及病情解读、就医紧急程度、治疗或用药、临床匹配和康复安全判断的 Skill，设置 `medical_review_required: true`，由 NEXA Care 医学审核。
 3. 合规审核：隐私、宣传用语、声明齐全。
-4. 审核人填写 `reviewed_by` 和 `reviewed_on` 后合并。内容变更需重新审核并升级版本号。
+4. 医学审核完成后由审核人填写 `reviewed_by` 和 `reviewed_on`。实质医疗内容变更需重新审核并升级版本号。支付、签证、预约、材料整理等流程类 Skill 可省略 `medical_review_required`。
