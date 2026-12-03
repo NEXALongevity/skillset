@@ -530,6 +530,8 @@ SVG_DEFS = ('<svg width="0" height="0" style="position:absolute" aria-hidden="tr
 
 def review_info(meta):
     """Classify medical review status transparently."""
+    if not meta.get("medical_review_required"):
+        return None
     by = (meta.get("reviewed_by") or "").strip()
     on = str(meta.get("reviewed_on") or "").strip()
     if not by:
@@ -576,8 +578,9 @@ def load_skills():
         title = re.search(r"^#\s+(.+)$", body, re.M).group(1)
         zh_title, _, en_title = title.partition(" · ")
         purpose = re.search(r"## 用途.*?\n\n(.+?)\n", body, re.S).group(1).replace("`", "")
-        skills.append({"dir": d, "name": fm["name"], "desc": fm["description"], "meta": fm["metadata"],
-                       "stage": fm["metadata"]["stage"], "zh": zh_title, "en": en_title,
+        meta = fm["metadata"]
+        skills.append({"dir": d, "name": fm["name"], "desc": fm["description"], "meta": meta,
+                       "stage": meta["stage"], "zh": zh_title, "en": en_title, "review": review_info(meta),
                        "purpose": purpose, "body": body})
     order = [s[0] for s in STAGES] + ["cross-cutting"]
     skills.sort(key=lambda s: (order.index(s["stage"]), s["name"]))
@@ -616,8 +619,10 @@ def load_mcp_freshness():
 def skill_page(s):
     st = STAGE_INFO[s["stage"]]
     meta = s["meta"]
-    r_key, r_cls, r_zh, r_en = review_info(meta)
-    review_html = f'<span class="rbadge {r_cls}" title="{esc(r_en)}">{esc(r_zh)}</span>'
+    review_html = ""
+    if s["review"]:
+        _, r_cls, r_zh, r_en = s["review"]
+        review_html = f'<div><span>review</span><span class="rbadge {r_cls}" title="{esc(r_en)}">{esc(r_zh)}</span></div>'
     examples = sorted((s["dir"] / "examples").glob("*.md"))
     ex = "".join(
         f'<details class="ex"{" open" if i == 0 else ""}><summary>{esc(re.sub(r"^#\s*", "", e.read_text(encoding="utf-8").splitlines()[0]))}</summary>'
@@ -645,7 +650,7 @@ def skill_page(s):
 <aside class="side">
 <div class="kv"><div><span>skill</span>{esc(s["name"])}</div><div><span>stage</span>{st[2]} · {st[3]}</div>
 <div><span>version</span>{esc(str(meta.get("version","")))}</div><div><span>lang</span>{" / ".join(meta.get("languages",[]))}</div>
-<div><span>review</span>{review_html}</div><div><span>license</span>CC BY 4.0</div></div>
+{review_html}<div><span>license</span>CC BY 4.0</div></div>
 {mcp_html}
 <button type="button" class="copy-btn primary" data-copy="{esc(prompt_text)}">⚡ 复制给 AI 使用 · Copy Prompt</button>
 {mcp_cmd_btn}
@@ -676,12 +681,15 @@ def index_page(skills, by_dir, cities, ids):
     for s in skills:
         st = STAGE_INFO[s["stage"]]
         badge = '<span class="badge">MCP</span>' if s["meta"].get("mcp") else ""
-        r_key, r_cls, r_zh, _ = review_info(s["meta"])
-        short_lbl = "已医学审核" if r_key == "medical_reviewed" else ("来源复核" if r_key == "scope_reviewed" else "待 Care 审核")
+        review_badge = ""
+        if s["review"]:
+            r_key, r_cls, _, _ = s["review"]
+            short_lbl = {"medical_reviewed": "已医学审核", "scope_reviewed": "来源复核", "pending": "待 Care 审核"}[r_key]
+            review_badge = f'<span class="rbadge {r_cls}">{short_lbl}</span>'
         cards.append(f'<a class="card rv" data-stage="{s["stage"]}" data-mcp="{1 if s["meta"].get("mcp") else 0}" href="skills/{s["name"]}.html"><div class="meta">'
                      f'<svg viewBox="0 0 24 24">{ICON.get(s["name"], "")}</svg><span class="tag">{st[1]} · {st[3]}{badge}</span></div>'
                      f'<h3>{esc(s["zh"])}</h3><div class="en">{esc(s["en"])}</div><p>{esc(s["purpose"])}</p>'
-                     f'<div class="foot"><span class="go">./skills/{s["name"]} →</span><span class="rbadge {r_cls}">{short_lbl}</span></div></a>')
+                     f'<div class="foot"><span class="go">./skills/{s["name"]} →</span>{review_badge}</div></a>')
 
     present = [st for st in STAGES + [CROSS] if by_stage.get(st[0])]
     filters = '<button class="on" data-f="all">全部 All · ' + str(len(skills)) + '</button>' + "".join(
@@ -746,7 +754,7 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" id="skills" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv">Skill library</div>
 <h2 class="title rv">{len(skills)} 个 Skills，<span class="grad">即插即用</span>。</h2>
-<p class="sub rv">每个 Skill 都是一个包含 SKILL.md 的目录：用途、输入、步骤、输出格式、边界与医学声明一应俱全，附虚构病例示例，兼作测试用例。所有审核状态公开透明，医学审核由 NEXA Care 统一推进。</p>
+<p class="sub rv">每个 Skill 都是一个包含 SKILL.md 的目录：用途、输入、步骤、输出格式、边界与医学声明一应俱全，附虚构病例示例，兼作测试用例。直接涉及医疗内容的 Skills 公开显示医学审核状态。</p>
 <div class="filters" role="tablist">{filters}</div>
 <div class="grid">{''.join(cards)}</div>
 </div></section>
@@ -843,7 +851,7 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv">Principles</div>
 <h2 class="title rv">专业，<span class="grad">从边界开始</span>。</h2>
-<p class="sub rv">每个 Skill 均公开标注审核状态，医学审核由 NEXA Care 医生团队统一推进；所有代码与数据每次变更都经自动校验。</p>
+<p class="sub rv">直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。代码与数据变更均经过自动校验。</p>
 <div class="prin">
 <div class="rv"><div class="k">01 / SOURCED</div><h4>来源可溯</h4><p>医院与政策信息只用官方公开资料，逐条标注来源与核实日期。</p></div>
 <div class="rv"><div class="k">02 / BOUNDED</div><h4>守医学边界</h4><p>只做信息整理与流程支持，不诊断、不推荐治疗，以执业医生意见为准。</p></div>
@@ -860,7 +868,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="ver now rv"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
 <li>{len(skills)} 个 Skills 覆盖全旅程五阶段</li><li>3 个实时 MCP + 在线 Playground + Agent 可读端点</li><li>零安装 Claude / Custom GPT 模板与透明度看板</li><li>中文、English</li></ul></div>
 <div class="ver rv"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
-<li>NEXA Care 医学审核全量签署与医生目录 MCP 对接</li><li>中医方向、脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>全球多语言：العربية · Русский · Español / Français</li></ul></div>
+<li>医疗类 Skills 医学审核与医生目录 MCP 对接</li><li>中医方向、脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>全球多语言：العربية · Русский · Español / Français</li></ul></div>
 </div></div></section>
 
 <section class="block" style="padding-top:20px"><div class="wrap"><div class="band rv">
@@ -875,10 +883,10 @@ def index_page(skills, by_dir, cities, ids):
 
 
 def status_page(skills, by_dir, ids):
-    med_ok = sum(1 for s in skills if review_info(s["meta"])[0] == "medical_reviewed")
-    scope_ok = sum(1 for s in skills if review_info(s["meta"])[0] == "scope_reviewed")
-    pend = len(skills) - med_ok - scope_ok
-    pct = round(med_ok / max(len(skills), 1) * 100)
+    reviews = collections.Counter(s["review"][0] for s in skills if s["review"])
+    med_ok, scope_ok, pend = (reviews[k] for k in ("medical_reviewed", "scope_reviewed", "pending"))
+    review_total = sum(reviews.values())
+    pct = round(med_ok / max(review_total, 1) * 100)
     fresh = load_mcp_freshness()
     hosp_dates = sorted({str(r.get("verified_on", "")) for recs in by_dir.values() for r in recs if r.get("verified_on")})
     hosp_as_of = hosp_dates[-1] if hosp_dates else "—"
@@ -901,7 +909,7 @@ def status_page(skills, by_dir, ids):
   </div>
   <div class="stat-card">
     <div class="k">NEXA Care Medical Review</div>
-    <div class="big">{med_ok} / {len(skills)}</div>
+    <div class="big">{med_ok} / {review_total}</div>
     <div class="progress-track"><div class="progress-fill" style="width:{pct}%"></div></div>
     <div class="sm">已通过 Care 医学审核：{med_ok} · 来源/范围复核：{scope_ok} · 待审核：{pend}</div>
   </div>
@@ -921,7 +929,7 @@ def status_page(skills, by_dir, ids):
   <div><div class="k">01 / CO-AUTHORED</div><h4>人机协作开发</h4><p>由 NEXA 工程师与 AI Coding Agents 按同一套 <code>CONTRIBUTING.md</code> 规范协同迭代，所有变更走 PR 与自动校验。</p></div>
   <div><div class="k">02 / DETERMINISTIC</div><h4>拒绝幻觉计算</h4><p>签证规则、费用比价与资质核验全部抽离为只读 MCP 工具，附官方来源与核实日期，由测试套件回归验证。</p></div>
   <div><div class="k">03 / AGENT-FIRST</div><h4>对人对 AI 同源</h4><p>静态站点同时输出 <a href="llms.txt">llms.txt</a>、<a href="llms-full.txt">llms-full.txt</a>、<a href="skills.json">skills.json</a> 与 <a href=".well-known/mcp.json">mcp.json</a>。</p></div>
-  <div><div class="k">04 / CLINICAL GATE</div><h4>NEXA Care 医学把关</h4><p>所有临床边界与专业内容统一交由 NEXA Care 医学团队审核签署，未审核状态在前台如实标注。</p></div>
+  <div><div class="k">04 / CLINICAL REVIEW</div><h4>NEXA Care 医学把关</h4><p>医学审核进度仅统计直接涉及医疗内容的 Skills。</p></div>
 </div>
 </div></section>"""
     return shell("System Status & Engineering | NEXA Skills",
@@ -946,8 +954,7 @@ def write_machine_files(skills, by_dir, ids):
         "skills": [],
     }
     for s in skills:
-        r_key, _, _, _ = review_info(s["meta"])
-        manifest["skills"].append({
+        entry = {
             "name": s["name"],
             "title_zh": s["zh"],
             "title_en": s["en"],
@@ -955,13 +962,17 @@ def write_machine_files(skills, by_dir, ids):
             "version": str(s["meta"].get("version", "")),
             "languages": s["meta"].get("languages", []),
             "mcp": s["meta"].get("mcp"),
-            "review_status": r_key,
-            "reviewed_by": s["meta"].get("reviewed_by") or "",
-            "reviewed_on": str(s["meta"].get("reviewed_on") or ""),
             "description": s["desc"],
             "url": f'{SITE_URL}/skills/{s["name"]}.html',
             "raw_url": f'{RAW_REPO}/skills/{s["name"]}/SKILL.md',
-        })
+        }
+        if s["review"]:
+            entry.update(
+                review_status=s["review"][0],
+                reviewed_by=s["meta"].get("reviewed_by") or "",
+                reviewed_on=str(s["meta"].get("reviewed_on") or ""),
+            )
+        manifest["skills"].append(entry)
     (OUT / "skills.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # 2. /.well-known/mcp.json

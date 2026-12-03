@@ -118,7 +118,7 @@ cp -r skillset/skills/doctor-matching ~/.claude/skills/
 
 ## 参与贡献 · Contributing
 
-见 [CONTRIBUTING.md](CONTRIBUTING.md)。所有 Skill 均公开标注审核状态，医学审核由 NEXA Care 医生团队统一推进。
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。直接涉及医疗内容的 Skill 公开标注审核状态，由 NEXA Care 医生团队负责医学审核。
 
 ## 社区 · Community
 
