@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-27",
+ "as_of": "2026-12-04",
  "dataset": "NEXA visa & entry dataset v0.2 — curated from official sources; not exhaustive",
  "sources": {
   "ie-embassy-2025-11": {
@@ -31,13 +31,25 @@
    "url": "https://en.nia.gov.cn/n147418/n147468/c217849/content.html",
    "publisher": "National Immigration Administration",
    "checked_on": "2026-11-27"
+  },
+  "mfa-2026-12-01": {
+   "title": "Ministry of Foreign Affairs of the PRC: Notice on Extending the Unilateral Visa-Free Policy for 49 Countries to 31 Dec 2028",
+   "url": "https://www.mfa.gov.cn/wjbzwfwpt/kzx/tzgg/202612/t20261201_12070696.html",
+   "publisher": "Ministry of Foreign Affairs of the PRC",
+   "checked_on": "2026-12-04"
+  },
+  "nia-2026-12-01": {
+   "title": "National Immigration Administration: China Extends Unilateral Visa-Free Policy for 49 Countries to 31 Dec 2028",
+   "url": "https://www.nia.gov.cn/n741440/n741577/c1829757/content.html",
+   "publisher": "National Immigration Administration",
+   "checked_on": "2026-12-04"
   }
  },
  "unilateral_visa_free": [
   {
    "country": "Ireland",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -45,12 +57,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "France",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -58,12 +70,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Germany",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -71,12 +83,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Italy",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -84,12 +96,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Netherlands",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -97,12 +109,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Spain",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -110,12 +122,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Switzerland",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -123,12 +135,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Hungary",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -136,12 +148,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Austria",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -149,12 +161,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Belgium",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -162,12 +174,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Luxembourg",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -175,12 +187,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Australia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -188,12 +200,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "New Zealand",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -201,12 +213,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Poland",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -214,12 +226,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Portugal",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -227,12 +239,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Greece",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -240,12 +252,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Cyprus",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -253,12 +265,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Slovenia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -266,12 +278,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Slovakia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -279,12 +291,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Norway",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -292,12 +304,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Finland",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -305,12 +317,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Denmark",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -318,12 +330,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Iceland",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -331,12 +343,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Monaco",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -344,12 +356,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Liechtenstein",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -357,12 +369,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Andorra",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -370,12 +382,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "South Korea",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -383,12 +395,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Bulgaria",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -396,12 +408,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Romania",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -409,12 +421,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Croatia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -422,12 +434,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Montenegro",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -435,12 +447,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "North Macedonia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -448,12 +460,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Malta",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -461,12 +473,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Estonia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -474,12 +486,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Latvia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -487,12 +499,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Japan",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -500,12 +512,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Brazil",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -513,12 +525,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Argentina",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -526,12 +538,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Chile",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -539,12 +551,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Peru",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -552,12 +564,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Uruguay",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -565,12 +577,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Saudi Arabia",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -578,12 +590,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Oman",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -591,12 +603,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Kuwait",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -604,12 +616,12 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Bahrain",
    "max_days": 30,
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -617,13 +629,13 @@
     "exchanges",
     "transit"
    ],
-   "source": "ie-embassy-2025-11"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Sweden",
    "max_days": 30,
    "valid_from": "2025-11-10",
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -631,13 +643,13 @@
     "exchanges",
     "transit"
    ],
-   "source": "govcn-2025-11-04"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "United Kingdom",
    "max_days": 30,
    "valid_from": "2026-02-17",
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -645,13 +657,13 @@
     "exchanges",
     "transit"
    ],
-   "source": "mfa-uk-ca-2026-02-15"
+   "source": "mfa-2026-12-01"
   },
   {
    "country": "Canada",
    "max_days": 30,
    "valid_from": "2026-02-17",
-   "valid_until": "2026-12-31",
+   "valid_until": "2028-12-31",
    "purposes": [
     "business",
     "tourism",
@@ -659,7 +671,20 @@
     "exchanges",
     "transit"
    ],
-   "source": "mfa-uk-ca-2026-02-15"
+   "source": "mfa-2026-12-01"
+  },
+  {
+   "country": "Russia",
+   "max_days": 30,
+   "valid_until": "2028-12-31",
+   "purposes": [
+    "business",
+    "tourism",
+    "family/friend visits",
+    "exchanges",
+    "transit"
+   ],
+   "source": "mfa-2026-12-01"
   }
  ],
  "mutual_exemption_ordinary": [
