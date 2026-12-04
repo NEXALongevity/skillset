@@ -190,6 +190,59 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
 
+/* Agent Journey Trace Viewer */
+const trEl=document.getElementById('agent-trace');
+const trDataEl=document.getElementById('trace-data');
+if(trEl&&trDataEl){
+  const cases=JSON.parse(trDataEl.textContent);
+  let cIdx=0,sIdx=0,timer=null;
+  const listEl=trEl.querySelector('#tr-list');
+  const promptEl=trEl.querySelector('#tr-prompt');
+  const badgeEl=trEl.querySelector('#tr-badge');
+  const titleEl=trEl.querySelector('#tr-title');
+  const metaEl=trEl.querySelector('#tr-meta');
+  const inEl=trEl.querySelector('#tr-in');
+  const outEl=trEl.querySelector('#tr-out');
+  const guardEl=trEl.querySelector('#tr-guard');
+  const linkEl=trEl.querySelector('#tr-link');
+  const playBtn=trEl.querySelector('#tr-play');
+
+  function stopPlay(){if(timer){clearInterval(timer);timer=null;}if(playBtn)playBtn.textContent='▶ 自动回放 Play';}
+  function renderTrace(){
+    const c=cases[cIdx],st=c.steps[sIdx];
+    promptEl.innerHTML=`<b>USER PROMPT ›</b>${c.prompt}`;
+    badgeEl.textContent=c.badge;
+    listEl.innerHTML=c.steps.map((s,i)=>{
+      const cls=i===sIdx?'on':(i<sIdx?'done':'');
+      const mcpTag=s.mcp?`<span class="badge" style="margin:0">MCP</span>`:'';
+      return `<button type="button" class="tr-step ${cls}" data-i="${i}"><div class="top"><span>${s.stage}</span><span>${mcpTag} ${s.ms}ms</span></div><div class="sk">${i<=sIdx?'✓ ':'○ '}${s.skill}</div><div class="t">${s.title}</div></button>`;
+    }).join('');
+    listEl.querySelectorAll('.tr-step').forEach(b=>b.addEventListener('click',()=>{stopPlay();sIdx=+b.dataset.i;renderTrace();}));
+    titleEl.textContent=`Step ${sIdx+1}/${c.steps.length} · ${st.title}`;
+    metaEl.innerHTML=(st.mcp?`<span class="badge" style="margin:0">MCP: ${st.mcp}</span> `:'')+`<span class="pg-pill ok">${st.stage} · ${st.ms} ms</span>`;
+    inEl.textContent=JSON.stringify(st.input,null,2);
+    outEl.textContent=JSON.stringify(st.output,null,2);
+    guardEl.textContent='✓ GUARDRAIL · '+st.guardrail;
+    linkEl.href=`skills/${st.skill}.html`;
+    linkEl.textContent=`查看 ${st.skill} →`;
+  }
+  trEl.querySelectorAll('.pg-tabs button').forEach((b,i)=>b.addEventListener('click',()=>{
+    stopPlay();trEl.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    cIdx=i;sIdx=0;renderTrace();
+  }));
+  trEl.querySelector('#tr-next').addEventListener('click',()=>{stopPlay();sIdx=(sIdx+1)%cases[cIdx].steps.length;renderTrace();});
+  trEl.querySelector('#tr-reset').addEventListener('click',()=>{stopPlay();sIdx=0;renderTrace();});
+  playBtn.addEventListener('click',()=>{
+    if(timer){stopPlay();return;}
+    playBtn.textContent='⏸ 暂停 Pause';
+    timer=setInterval(()=>{
+      if(sIdx<cases[cIdx].steps.length-1){sIdx++;renderTrace();}
+      else{stopPlay();}
+    },2200);
+  });
+  renderTrace();
+}
+
 /* 5-language switcher (ZH, EN, AR with RTL, RU, ES) */
 const i18nEl=document.getElementById('i18n-data');
 if(i18nEl){
