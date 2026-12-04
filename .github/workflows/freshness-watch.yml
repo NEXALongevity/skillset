@@ -1,0 +1,47 @@
+name: Policy & Data Freshness Watch
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Every Monday 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Run policy & dataset freshness audit
+        id: audit
+        run: |
+          set +e
+          python3 scripts/check_freshness.py --warn-days 30 --stale-days 90 --fail-on-warn > /tmp/freshness.txt 2>&1
+          code=$?
+          cat /tmp/freshness.txt
+          echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+          exit 0
+
+      - name: Open or update GitHub Issue alert when policies expire soon
+        if: steps.audit.outputs.exit_code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[Freshness Alert] Visa policy expiring or dataset needs re-verification"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')
+          BODY=$(printf "Automated weekly freshness watchdog detected items needing review:\n\n\`\`\`\n%s\n\`\`\`\n\nPlease verify official MFA / NIA / hospital sources, update \`as_of\` / \`verified_on\`, and open a PR." "$(cat /tmp/freshness.txt)")
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body "$BODY"
+          else
+            gh issue create --title "$TITLE" --body "$BODY"
+          fi

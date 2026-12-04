@@ -12,8 +12,9 @@
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
 - MCP discovery card: https://skills.nxlongevity.com/.well-known/mcp.json
 - Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): https://mcp.nxlongevity.com/mcp
+- Partner & Registered MCP Key access: https://skills.nxlongevity.com/partner.html
 - Country medical travel guides (16 countries): https://skills.nxlongevity.com/guides/index.html
-- Specialty hospital directories (6 specialties): https://skills.nxlongevity.com/specialties/index.html
+- 8 Medical Center directories (7 core + spotlight hematology): https://skills.nxlongevity.com/specialties/index.html
 - Status & data freshness: https://skills.nxlongevity.com/status.html
 
 ## Zero-Install Templates
@@ -75,13 +76,15 @@
 - Australia (Australia): https://skills.nxlongevity.com/guides/australia.html
 - United States (United States): https://skills.nxlongevity.com/guides/united-states.html
 
-## Specialty Hospital Directories (6)
-- Oncology (肿瘤): https://skills.nxlongevity.com/specialties/oncology.html
-- Cardio & cerebrovascular (心脑血管): https://skills.nxlongevity.com/specialties/cardio-cerebrovascular.html
-- Reproductive medicine (生殖): https://skills.nxlongevity.com/specialties/reproductive.html
-- Check-ups & longevity (体检与抗衰老): https://skills.nxlongevity.com/specialties/checkup-longevity.html
-- Orthopedics (骨科): https://skills.nxlongevity.com/specialties/orthopedics.html
-- Medical aesthetics (医疗美容): https://skills.nxlongevity.com/specialties/aesthetics.html
+## 8 Medical Center Hospital Directories (8)
+- Oncology (肿瘤中心): https://skills.nxlongevity.com/specialties/oncology.html
+- Cardio & Cerebrovascular (心脑血管中心): https://skills.nxlongevity.com/specialties/cardio-cerebrovascular.html
+- Reproductive Medicine (生殖医学中心): https://skills.nxlongevity.com/specialties/reproductive.html
+- Check-ups & Longevity (体检与长寿中心): https://skills.nxlongevity.com/specialties/checkup-longevity.html
+- Orthopedics (骨科与运动中心): https://skills.nxlongevity.com/specialties/orthopedics.html
+- Medical Aesthetics (医疗美容中心): https://skills.nxlongevity.com/specialties/aesthetics.html
+- Integrative & Lifestyle Medicine (TCM) (中医·整合与生活方式医学): https://skills.nxlongevity.com/specialties/tcm.html
+- Hematology (Spotlight) (血液病中心) [Featured Spotlight]: https://skills.nxlongevity.com/specialties/hematology.html
 
 ## Live MCP Tools
 Endpoint: `https://mcp.nxlongevity.com/mcp` (POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth; optional `Authorization: Bearer <key>`)
@@ -94,5 +97,5 @@ Endpoint: `https://mcp.nxlongevity.com/mcp` (POST JSON-RPC 2.0, `Accept: applica
 - `verification_guide(target_type)`
 
 ## Verified Hospital Knowledge Base
-- 60 specialty records across 51 unique hospitals in 6 directions (Fudan 2023 Hospital Specialty Reputation Ranking).
+- 81 specialty records across 67 unique hospitals in 8 medical centers (Fudan 2023 Hospital Specialty Reputation Rankings + NATCM 2025 Dual-Center TCM Hospitals).
 - Source YAML files: https://github.com/NEXALongevity/skillset/tree/main/data/hospitals

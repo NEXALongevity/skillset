@@ -10,7 +10,7 @@
     "name_en": {"type": "string"},
     "directions": {
       "type": "array", "minItems": 1,
-      "items": {"enum": ["oncology", "cardio-cerebrovascular", "reproductive", "checkup-longevity", "tcm", "orthopedics", "aesthetics"]}
+      "items": {"enum": ["oncology", "cardio-cerebrovascular", "reproductive", "checkup-longevity", "tcm", "orthopedics", "aesthetics", "hematology"]}
     },
     "type": {"enum": ["public", "private", "foreign"]},
     "grade": {"type": "string", "description": "e.g. 三级甲等 / Grade 3A"},

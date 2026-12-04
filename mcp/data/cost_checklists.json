@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-27",
+ "as_of": "2026-12-04",
  "note": "Item names only. No prices: every amount must come from a written quote or the user.",
  "common": {
   "travel": [
@@ -69,11 +69,26 @@
    "生物标志物检测 Biomarker panels"
   ],
   "tcm": [
-   "中医门诊诊查费 TCM consultation",
+   "中医与整合医学门诊诊查费 TCM & integrative consultation",
+   "体质与生活方式评估 Constitution & lifestyle assessment",
    "中药饮片或颗粒 Herbal medicines",
-   "针灸推拿疗程 Acupuncture/tuina sessions",
+   "针灸推拿与外治疗程 Acupuncture, tuina & external therapies",
+   "营养与运动干预方案 Nutrition & exercise protocol",
    "康养住宿 Wellness stay",
-   "特色疗法 Other TCM therapies"
+   "随访调理方案 Follow-up adjustment plan"
+  ],
+  "hematology": [
+   "血液科门诊与多学科会诊 Hematology & MDT consultation",
+   "骨髓穿刺/活检与 MICM 综合分型 Bone marrow biopsy & MICM work-up",
+   "基因/分子检测与流式细胞术 Molecular genetics & flow cytometry",
+   "化疗/靶向/免疫治疗疗程 Chemotherapy, targeted or immunotherapy cycles",
+   "细胞治疗（如 CAR-T）评估与制备（若医生建议） Cell therapy / CAR-T work-up & manufacturing (if advised)",
+   "造血干细胞移植与无菌层流病房（若医生建议） HSCT & laminar-flow ward (if advised)",
+   "HLA 配型与供者筛查（如适用） HLA typing & donor screening (if applicable)",
+   "血制品与抗感染支持治疗 Blood products & anti-infective support",
+   "住院床位与重症监护预案 Ward & ICU contingency",
+   "并发症/排异反应处理 Complication / GVHD / CRS management",
+   "出院后随访与 MRD 监测 Post-discharge follow-up & MRD monitoring"
   ],
   "orthopedics": [
    "门诊诊查费 Consultation",

@@ -373,3 +373,58 @@ GUIDE_COUNTRIES = [
         "local_summary": "Verified guide for US citizens and cross-border care coordinators planning medical travel to China: visa pathways, sourced hospitals, and live MCP checks.",
     },
 ]
+
+# Native-language preparation checklists embedded on country guide pages
+LOCAL_GUIDANCE = {
+    "ar": {
+        "dir": "rtl",
+        "title": "خطوات عملية قبل السفر للعلاج في الصين (بالعربية)",
+        "items": [
+            "تحقّق أولاً من التأشيرة: حتى مع الإعفاء المتبادل أو الأحادي، تأكّد من السفارة الصينية ما إذا كان العلاج المخطط أو الإقامة الطويلة يتطلب تأشيرة طبية أو خطاب دعوة من المستشفى.",
+            "جهّز ملفك الطبي قبل السفر: تقارير الأشعة (DICOM)، نتائج الخزعة والأنسجة، وقائمة الأدوية الحالية بالأسماء العلمية (INN) مترجمة إلى الإنجليزية أو الصينية.",
+            "الدفع في الصين: اربط بطاقتك البنكية الدولية بتطبيقي Alipay وWeChat Pay قبل السفر، واسأل القسم الدولي بالمستشفى عن الدفع المباشر أو الفواتير المفصّلة للتأمين.",
+            "التحقق الرسمي: استخدم أداة NEXA MCP المباشرة للتحقق من سياسات الدخول وقنوات اعتماد المستشفيات والأطباء دون تخمين.",
+        ],
+    },
+    "ru": {
+        "dir": "ltr",
+        "title": "Практический чек-лист перед поездкой на лечение в Китай (на русском)",
+        "items": [
+            "Проверьте визовый режим: даже при безвизовом въезде уточните в консульстве КНР, требуется ли медицинская виза или приглашение клиники для плановой госпитализации.",
+            "Соберите медицинское досье заранее: снимки DICOM, гистологию, выписки и список препаратов с международными непатентованными названиями (INN) на английском или китайском.",
+            "Оплата в Китае: заранее привяжите международную карту к Alipay и WeChat Pay и уточните в международном отделе клиники способы оплаты и детализированные чеки для страховой.",
+            "Проверка через MCP: используйте открытый NEXA MCP для актуальных правил въезда, проверки смет на скрытые пропуски и официальных реестров врачей и клиник.",
+        ],
+    },
+    "es": {
+        "dir": "ltr",
+        "title": "Lista práctica antes de viajar a China por atención médica (en español)",
+        "items": [
+            "Verifique el visado antes de volar: la exención unilateral de 30 días no enumera expresamente tratamientos médicos; confirme con el consulado si requiere visado con carta hospitalaria.",
+            "Prepare su historial clínico: imágenes DICOM, informes de patología y lista de medicamentos (nombres genéricos INN) en inglés o chino para agilizar la segunda opinión.",
+            "Pagos en China: vincule su tarjeta internacional a Alipay y WeChat Pay antes del viaje y confirme con el departamento internacional del hospital la facturación detallada.",
+            "Verificación en vivo: use NEXA MCP para revisar normas de entrada vigentes, comparar presupuestos escritos sin inventar precios y consultar canales oficiales de acreditación.",
+        ],
+    },
+    "fr": {
+        "dir": "ltr",
+        "title": "Checklist pratique avant un séjour médical en Chine (en français)",
+        "items": [
+            "Vérifiez le visa à l'avance : l'exemption unilatérale de 30 jours ne mentionne pas explicitement les soins médicaux ; confirmez auprès du consulat de Chine si un visa est requis.",
+            "Préparez le dossier clinique : imagerie DICOM, comptes rendus d'anatomopathologie et liste des médicaments en DCI (noms génériques) en anglais ou en chinois.",
+            "Paiements sur place : associez votre carte internationale à Alipay et WeChat Pay avant le départ et vérifiez les modalités de facturation détaillée du département international.",
+            "Vérification via MCP : utilisez NEXA MCP pour contrôler les règles d'entrée officielles, comparer les devis écrits ligne par ligne et vérifier les agréments hospitaliers.",
+        ],
+    },
+    "zh": {
+        "dir": "ltr",
+        "title": "赴华就医行前核查要点（中文）",
+        "items": [
+            "先核实入境与签证边界：即使属于互免或单方面免签国家，计划住院、手术或较长疗程前请务必向中国使领馆确认是否需办理医疗签证与医院邀请函。",
+            "提前打包病历与影像：备齐 DICOM 影像、病理切片/报告与当前用药通用名（INN），尽量准备中英文摘要以减少重复检查。",
+            "提前做好来华支付准备：出发前用境外银行卡绑定支付宝与微信支付，并向医院国际部确认 POS 刷卡、保险直付及理赔明细发票要求。",
+            "用 MCP 核对事实：所有签证到期日、报价单漏项与官方核验渠道均可通过免费免登录的 NEXA MCP 实时查询。",
+        ],
+    },
+}
+

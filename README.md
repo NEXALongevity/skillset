@@ -72,18 +72,18 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 基础 MCP 可直接使用。受限能力的申请入口将在 NEXA Care 专用表单及内部审核流程就绪后开放。详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
 
-知识库 v0.1：六个方向各前 10 家医院，共 60 条，取自复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》，见 `data/hospitals/`。
+知识库 v0.2：**八大医学中心**共 81 条官方记录，见 `data/hospitals/`（其中 7 个方向取自复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》各前 10，中医方向取自国家中医药管理局 2025 年官方公布的首批 11 家双中心建设单位，不设排名）：
 
-| 方向 | 对应榜单专科 |
-|---|---|
-| 肿瘤 oncology | 肿瘤学 |
-| 心脑血管 cardio-cerebrovascular | 心血管病（脑血管相关专科 v0.2 补充） |
-| 生殖 reproductive | 生殖医学 |
-| 体检与抗衰老 checkup-longevity | 健康管理 |
-| 骨科 orthopedics | 骨科 |
-| 医疗美容 aesthetics | 整形外科 |
-
-中医方向：该榜单没有中医专科，v0.2 选定权威公开名单后加入。
+| 医学中心 | 方向 ID | 权威来源 | 备注 |
+|---|---|---|---|
+| 肿瘤中心 | `oncology` | 复旦 2023 肿瘤学 Top 10 | 常驻中心 |
+| 心脑血管中心 | `cardio-cerebrovascular` | 复旦 2023 心血管病 Top 10 | 常驻中心 |
+| 生殖医学中心 | `reproductive` | 复旦 2023 生殖医学 Top 10 | 常驻中心 |
+| 体检与抗衰老中心 | `checkup-longevity` | 复旦 2023 健康管理 Top 10 | 常驻中心 |
+| 骨科中心 | `orthopedics` | 复旦 2023 骨科 Top 10 | 常驻中心 |
+| 医疗美容中心 | `aesthetics` | 复旦 2023 整形外科 Top 10 | 常驻中心 |
+| 中医·整合与生活方式医学中心 | `tcm` | 国家中医药管理局 2025 首批 11 家双中心建设单位 | 常驻中心（不设排名） |
+| 血液病中心（阶段重点专题） | `hematology` | 复旦 2023 血液学 Top 10 | 第 8 中心·定期轮换（当前专题） |
 
 ## 使用方法 · How to use
 
@@ -104,6 +104,7 @@ cp -r skillset/skills/doctor-matching ~/.claude/skills/
 - `https://skills.nxlongevity.com/llms.txt` · `https://skills.nxlongevity.com/llms-full.txt`
 - `https://skills.nxlongevity.com/skills.json` · `https://skills.nxlongevity.com/.well-known/mcp.json`
 - 系统状态与审核进度：`https://skills.nxlongevity.com/status.html`
+- 机构合作与 Registered MCP Key：`https://skills.nxlongevity.com/partner.html`
 
 ## 医学声明 · Medical disclaimer
 
@@ -124,5 +125,6 @@ cp -r skillset/skills/doctor-matching ~/.claude/skills/
 
 - 💬 [GitHub Discussions](https://github.com/NEXALongevity/skillset/discussions)：提问、提需求、分享用法 · Q&A, ideas and show-and-tell
 - 🌐 [NEXA Longevity on LinkedIn](https://www.linkedin.com/company/nxlongevity/)：全球动态与合作联系 · Global updates & partnerships
-- 🌍 [全球国家赴华就医指南](https://skills.nxlongevity.com/guides/index.html)：阿联酋、沙特、俄罗斯、哈萨克斯坦、法、西、泰、美
+- 🌍 [全球 16 国赴华就医指南](https://skills.nxlongevity.com/guides/index.html)：新加坡、马来西亚、泰国、印尼、越南、哈萨克斯坦、乌兹别克斯坦、俄罗斯、白俄罗斯、阿联酋、沙特、卡塔尔、法国、西班牙、澳大利亚、美国
+- 🤝 [机构合作与 MCP Key 入口](https://skills.nxlongevity.com/partner.html)：跨境医疗机构、转诊经纪与 AI Agent 集成
 - 微信交流群筹建中，开放后会在这里贴二维码 · WeChat group coming soon

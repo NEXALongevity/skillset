@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../style.css"></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset=".5" stop-color="#2ee6c8"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs></svg>
 <header class="nav"><div class="wrap">
 <a class="logo" href="../index.html"><span class="mark">NX</span>NEXA <small>SKILLS · v0.2</small></a>
-<nav><a href="../index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="../index.html#skills" data-i18n="nav_skills">Skills</a><a href="../guides/index.html" data-i18n="nav_guides">国家指南</a><a href="../specialties/index.html">专科</a><a href="../status.html" data-i18n="nav_status">状态</a>
+<nav><a href="../index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="../index.html#skills" data-i18n="nav_skills">Skills</a><a href="../guides/index.html" data-i18n="nav_guides">国家指南</a><a href="../specialties/index.html">8 大中心</a><a href="../partner.html">注册 Key</a><a href="../status.html" data-i18n="nav_status">状态</a>
 <a class="gh" href="https://github.com/NEXALongevity/skillset"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 
@@ -166,7 +166,7 @@
 <div class="disc"><b style="color:var(--fg)">NEXA Longevity</b> · Longevity as a Choice<br>
 <span data-i18n="footer_disc">本站内容仅提供信息整理与流程支持，不构成诊断或治疗建议，一切以执业医生意见为准。</span><br>Information and workflow support only. Not medical advice.</div>
 <div>代码 <a href="https://github.com/NEXALongevity/skillset/blob/main/LICENSE">Apache-2.0</a> · 内容 <a href="https://github.com/NEXALongevity/skillset/blob/main/LICENSE-CONTENT">CC BY 4.0</a><br>
-Agent 入口：<a href="../llms.txt">llms.txt</a> · <a href="../skills.json">skills.json</a> · <a href="../.well-known/mcp.json">mcp.json</a> · <a href="../guides/index.html">Guides</a> · <a href="../specialties/index.html">Specialties</a> · <a href="../status.html">Status</a><br>
+Agent 入口：<a href="../llms.txt">llms.txt</a> · <a href="../skills.json">skills.json</a> · <a href="../.well-known/mcp.json">mcp.json</a> · <a href="../guides/index.html">Guides</a> · <a href="../specialties/index.html">8 Centers</a> · <a href="../partner.html">Partner Key</a> · <a href="../status.html">Status</a><br>
 <a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="https://github.com/NEXALongevity/skillset">GitHub</a> · <a href="https://github.com/NEXALongevity/skillset/discussions">Discussions</a> · <a href="https://www.linkedin.com/company/nxlongevity/">LinkedIn</a></div>
 </div></div></footer>
 <script>
@@ -275,14 +275,16 @@ if(pg){
     ],
     credential_lookup:[
       {label:'复旦肿瘤医院',v:{name:'复旦大学附属肿瘤医院'}},
-      {label:'北京协和医院',v:{name:'北京协和医院'}},
-      {label:'上海九院',v:{name:'上海交通大学医学院附属第九人民医院'}}
+      {label:'医科院血液病医院',v:{name:'中国医学科学院血液病医院'}},
+      {label:'广安门医院(中医)',v:{name:'广安门医院'}},
+      {label:'北京协和医院',v:{name:'北京协和医院'}}
     ],
     cost_checklist:[
+      {label:'血液病 Hematology ★',v:{direction:'hematology'}},
+      {label:'中医整合 TCM',v:{direction:'tcm'}},
       {label:'肿瘤 Oncology',v:{direction:'oncology'}},
       {label:'骨科 Orthopedics',v:{direction:'orthopedics'}},
-      {label:'生殖 Reproductive',v:{direction:'reproductive'}},
-      {label:'医美 Aesthetics',v:{direction:'aesthetics'}}
+      {label:'生殖 Reproductive',v:{direction:'reproductive'}}
     ]
   };
   const fieldsEl=pg.querySelector('#pg-fields');
@@ -302,7 +304,7 @@ if(pg){
       fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${v.name||''}"></div>`;
     }else{
       const v=vals||presets.cost_checklist[0].v;
-      const opts=['oncology','cardio-cerebrovascular','reproductive','orthopedics','aesthetics','checkup-longevity'];
+      const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
       fieldsEl.innerHTML=`<div class="pg-field"><label>Direction</label><select id="f-dir">${opts.map(o=>`<option value="${o}"${o===v.direction?' selected':''}>${o}</option>`).join('')}</select></div>`;
     }
     presetsEl.innerHTML=(presets[tool]||[]).map((p,i)=>`<button type="button" data-p="${i}">${p.label}</button>`).join('');

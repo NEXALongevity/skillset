@@ -58,6 +58,12 @@ assert.equal((await tool("cost_estimate", { items: [{name: "Incomplete range", a
 assert.equal((await tool("cost_estimate", { items: [{name: "Reversed range", amount_min: 100, amount_max: 60}] })).isError, true);
 const k = (await tool("credential_lookup", { name: "积水潭" })).structuredContent;
 assert.ok(k.found && k.results[0].source_url.startsWith("https://"));
+const ktcm = (await tool("credential_lookup", { name: "广安门", direction: "tcm" })).structuredContent;
+assert.ok(ktcm.found && ktcm.results[0].id === "cacms-guanganmen");
+const khem = (await tool("credential_lookup", { name: "血液病医院", direction: "hematology" })).structuredContent;
+assert.ok(khem.found && khem.results[0].ranking.rank === 2);
+const chem = (await tool("cost_checklist", { direction: "hematology" })).structuredContent;
+assert.ok(chem.medical_items.some((x) => x.includes("CAR-T")));
 const g = (await tool("verification_guide", { target_type: "aesthetic_doctor,device" })).structuredContent;
 assert.ok(g.channels.device[0].url.includes("datasearch.nmpa.gov.cn"));
 const bad = await tool("cost_checklist", { direction: "unknown" });
