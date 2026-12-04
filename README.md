@@ -127,4 +127,5 @@ cp -r skillset/skills/doctor-matching ~/.claude/skills/
 - 🌐 [NEXA Longevity on LinkedIn](https://www.linkedin.com/company/nxlongevity/)：全球动态与合作联系 · Global updates & partnerships
 - 🌍 [全球 16 国赴华就医指南](https://skills.nxlongevity.com/guides/index.html)：新加坡、马来西亚、泰国、印尼、越南、哈萨克斯坦、乌兹别克斯坦、俄罗斯、白俄罗斯、阿联酋、沙特、卡塔尔、法国、西班牙、澳大利亚、美国
 - 🤝 [机构合作与 MCP Key 入口](https://skills.nxlongevity.com/partner.html)：跨境医疗机构、转诊经纪与 AI Agent 集成
+- 🎨 [品牌 Logo 与视觉源文件](assets/brand/README.md)：SVG 矢量源文件、高清 PNG 导出与 Open Graph 分享图
 - 微信交流群筹建中，开放后会在这里贴二维码 · WeChat group coming soon

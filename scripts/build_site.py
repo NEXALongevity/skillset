@@ -794,10 +794,13 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">{canon_tag}
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:image" content="{SITE_URL}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE_URL}/og.png">{canon_tag}
 <link rel="alternate" type="text/plain" title="LLMs Index" href="{SITE_URL}/llms.txt">
 <meta name="theme-color" content="#05070d">
-<link rel="icon" href="{FAVICON_URI}">
+<link rel="icon" type="image/svg+xml" href="{up}favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="{up}apple-touch-icon.png">
 <link rel="stylesheet" href="{up}style.css">{ld_tag}</head><body>{SVG_DEFS}
 <header class="nav"><div class="wrap">
 <a class="logo" href="{up}index.html">{LOGO_MARK_SVG}<span class="logo-text"><span class="logo-word">NEXA</span><span class="logo-pill">SKILLS</span></span></a>
@@ -1764,6 +1767,13 @@ def main():
     (OUT / "i18n.js").write_text("window.NEXA_I18N=" + json.dumps(UI_I18N, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     (OUT / "CNAME").write_text("skills.nxlongevity.com\n")
     (OUT / ".nojekyll").write_text("")
+    brand_dir = ROOT / "assets" / "brand"
+    if (brand_dir / "nexa-skills-mark.svg").exists():
+        shutil.copy2(brand_dir / "nexa-skills-mark.svg", OUT / "favicon.svg")
+    if (brand_dir / "png" / "nexa-skills-mark-180.png").exists():
+        shutil.copy2(brand_dir / "png" / "nexa-skills-mark-180.png", OUT / "apple-touch-icon.png")
+    if (brand_dir / "png" / "nexa-skills-og-1200x630.png").exists():
+        shutil.copy2(brand_dir / "png" / "nexa-skills-og-1200x630.png", OUT / "og.png")
     skills = load_skills()
     by_dir, cities, ids = load_data()
     visa = load_visa_data()
