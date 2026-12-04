@@ -265,33 +265,95 @@ const TOOLS = {
 const ROUTES = { "/mcp": null, "/mcp/visa": "visa", "/mcp/cost": "cost", "/mcp/credentials": "credentials" };
 const toolsFor = (group) => Object.entries(TOOLS).filter(([, t]) => !group || t.group === group);
 
-// ---------- anonymous tool-usage metrics (no PII, no IPs, no arguments) ----------
+// ---------- anonymous tool-usage metrics & registered key radar (no PII, no IPs, no arguments) ----------
 const MEM_USAGE = new Map(); // day -> { total, tools: { [name]: count } }
+const MEM_KEY_USAGE = new Map(); // `${keyId}:${month}` -> { id, org, tier, month, total, tools }
 const utcDay = (offsetDays = 0) => new Date(Date.now() - offsetDays * 86400000).toISOString().slice(0, 10);
+const utcMonth = () => new Date().toISOString().slice(0, 7);
 
-function bumpBucket(bucket, toolName) {
-  const b = bucket && typeof bucket === "object" ? bucket : { total: 0, tools: {} };
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function bumpBucket(bucket, toolName, extra = {}) {
+  const b = bucket && typeof bucket === "object" ? { ...bucket, ...extra } : { ...extra, total: 0, tools: {} };
   b.total = (b.total || 0) + 1;
   b.tools = b.tools || {};
   b.tools[toolName] = (b.tools[toolName] || 0) + 1;
   return b;
 }
 
-function recordToolCall(toolName, env, ctx) {
-  const day = utcDay(0);
+async function resolveKey(request, env) {
+  const h = request.headers.get("authorization") || "";
+  const m = h.match(/^Bearer\s+(.+)$/i);
+  if (!m) return { auth: null, error: null };
+  const token = m[1].trim();
+  if (!token || !env || !env.KEYS_KV || typeof env.KEYS_KV.get !== "function") {
+    return { auth: null, error: json({ error: "API key authentication is not configured on this endpoint." }, 401) };
+  }
+  const hash = await sha256Hex(token);
+  const rec = await env.KEYS_KV.get(`key:${hash}`, "json");
+  if (!rec || rec.status !== "active" || !rec.id) {
+    return { auth: null, error: json({ error: "Invalid or inactive API key." }, 401) };
+  }
+  return { auth: rec, error: null };
+}
+
+async function readKeyUsage(keyRec, env) {
+  const month = utcMonth();
+  const k = `usage:key:${keyRec.id}:${month}`;
+  let cur = null;
   if (env && env.USAGE_KV && typeof env.USAGE_KV.get === "function") {
-    const key = `usage:${day}`;
-    const p = (async () => {
+    try { cur = await env.USAGE_KV.get(k, "json"); } catch (_) {}
+  } else {
+    cur = MEM_KEY_USAGE.get(`${keyRec.id}:${month}`) || null;
+  }
+  const used = cur?.total || 0;
+  const quota = typeof keyRec.monthly_quota === "number" ? keyRec.monthly_quota : null;
+  return {
+    id: keyRec.id,
+    org: keyRec.org || "",
+    tier: keyRec.tier || "registered",
+    month,
+    used,
+    monthly_quota: quota,
+    remaining: quota === null ? null : Math.max(0, quota - used),
+    tools: cur?.tools || {},
+  };
+}
+
+function recordToolCall(toolName, env, ctx, auth = null) {
+  const day = utcDay(0);
+  const month = utcMonth();
+  const tasks = [];
+  if (env && env.USAGE_KV && typeof env.USAGE_KV.get === "function") {
+    const dayKey = `usage:${day}`;
+    tasks.push((async () => {
       try {
-        const cur = await env.USAGE_KV.get(key, "json");
-        const next = bumpBucket(cur, toolName);
-        await env.USAGE_KV.put(key, JSON.stringify(next), { expirationTtl: 90 * 86400 });
-      } catch (_) { /* best-effort telemetry */ }
-    })();
-    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
-    return p;
+        const cur = await env.USAGE_KV.get(dayKey, "json");
+        await env.USAGE_KV.put(dayKey, JSON.stringify(bumpBucket(cur, toolName)), { expirationTtl: 90 * 86400 });
+      } catch (_) {}
+    })());
+    if (auth && auth.id) {
+      const keyBucket = `usage:key:${auth.id}:${month}`;
+      tasks.push((async () => {
+        try {
+          const cur = await env.USAGE_KV.get(keyBucket, "json");
+          const next = bumpBucket(cur, toolName, { id: auth.id, org: auth.org || "", tier: auth.tier || "registered", month });
+          await env.USAGE_KV.put(keyBucket, JSON.stringify(next), { expirationTtl: 180 * 86400 });
+        } catch (_) {}
+      })());
+    }
+    const all = Promise.all(tasks);
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(all);
+    return all;
   }
   MEM_USAGE.set(day, bumpBucket(MEM_USAGE.get(day), toolName));
+  if (auth && auth.id) {
+    const mk = `${auth.id}:${month}`;
+    MEM_KEY_USAGE.set(mk, bumpBucket(MEM_KEY_USAGE.get(mk), toolName, { id: auth.id, org: auth.org || "", tier: auth.tier || "registered", month }));
+  }
   return null;
 }
 
@@ -325,7 +387,7 @@ async function readMetrics(env) {
 }
 
 // ---------- JSON-RPC ----------
-function rpc(msg, group, env, ctx) {
+function rpc(msg, group, env, ctx, auth = null) {
   const { id, method, params = {} } = msg;
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -340,7 +402,7 @@ function rpc(msg, group, env, ctx) {
     case "tools/call": {
       const entry = toolsFor(group).find(([n]) => n === params.name);
       if (!entry) return fail(-32602, `Unknown tool: ${params.name}`);
-      recordToolCall(entry[0], env, ctx);
+      recordToolCall(entry[0], env, ctx, auth);
       try {
         const result = entry[1].fn(params.arguments || {}, env);
         return ok({ content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result, isError: false });
@@ -359,7 +421,7 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
 
 function landing() {
-  return json({ server: SERVER, endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", metrics: "/metrics" }, transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)", tools: Object.keys(TOOLS), data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of }, docs: SITE + "/#mcp", source: "https://github.com/NEXALongevity/skillset/tree/main/mcp", license: "Code Apache-2.0; data CC BY 4.0 — attribution: NEXA Longevity", disclaimer: DISCLAIMER });
+  return json({ server: SERVER, endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", metrics: "/metrics", key_metrics: "/metrics/me" }, transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)", auth: "Optional Authorization: Bearer <key> for registered quota & usage tracking", tools: Object.keys(TOOLS), data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of }, docs: SITE + "/#mcp", source: "https://github.com/NEXALongevity/skillset/tree/main/mcp", license: "Code Apache-2.0; data CC BY 4.0 — attribution: NEXA Longevity", disclaimer: DISCLAIMER });
 }
 
 export async function handle(request, env = {}, ctx = null) {
@@ -369,6 +431,13 @@ export async function handle(request, env = {}, ctx = null) {
   if (path === "/metrics") {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
     return json(await readMetrics(env), 200, { "Cache-Control": "no-store" });
+  }
+  if (path === "/metrics/me") {
+    if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
+    const { auth, error } = await resolveKey(request, env);
+    if (error) return error;
+    if (!auth) return json({ error: "Authorization: Bearer <key> required." }, 401);
+    return json(await readKeyUsage(auth, env), 200, { "Cache-Control": "no-store" });
   }
   if (path === "/apply") {
     if (request.method !== "GET" && request.method !== "HEAD") {
@@ -385,14 +454,29 @@ export async function handle(request, env = {}, ctx = null) {
   if (request.method === "GET") return new Response("This MCP endpoint does not offer an SSE stream. POST JSON-RPC messages.", { status: 405, headers: { Allow: "POST", ...CORS } });
   if (request.method === "DELETE") return new Response(null, { status: 204, headers: CORS });
   if (request.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  const { auth, error: authErr } = await resolveKey(request, env);
+  if (authErr) return authErr;
   let body;
   try { body = await request.json(); } catch (_) { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
+  const calls = (Array.isArray(body) ? body : [body]).filter((m) => m && m.method === "tools/call").length;
+  if (auth && calls > 0 && typeof auth.monthly_quota === "number" && auth.monthly_quota > 0) {
+    const usage = await readKeyUsage(auth, env);
+    if (usage.used + calls > auth.monthly_quota) {
+      return json({
+        error: "Monthly quota exceeded for this registered MCP key.",
+        used: usage.used,
+        monthly_quota: auth.monthly_quota,
+        month: usage.month,
+        apply_url: applicationUrl(env.MCP_ACCESS_APPLICATION_URL) || `${SITE}/#mcp`,
+      }, 429);
+    }
+  }
   const group = ROUTES[path];
   if (Array.isArray(body)) {
-    const out = body.map((m) => rpc(m, group, env, ctx)).filter(Boolean);
+    const out = body.map((m) => rpc(m, group, env, ctx, auth)).filter(Boolean);
     return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
   }
-  const res = rpc(body, group, env, ctx);
+  const res = rpc(body, group, env, ctx, auth);
   return res ? json(res) : new Response(null, { status: 202, headers: CORS });
 }
 

@@ -105,4 +105,37 @@ assert.equal(kvMetrics.total_7d, 1);
 assert.equal(kvMetrics.by_tool_7d.credential_lookup, 1);
 assert.ok(![...kvStore.values()].some((v) => v.includes("北京协和医院")));
 
+// Registered MCP API Key (SHA-256 hashed in KEYS_KV + per-key monthly usage radar + quota)
+const rawKey = "nexa_test_key_001";
+const keyHashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(rawKey));
+const keyHash = [...new Uint8Array(keyHashBuf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const keysMap = new Map([[`key:${keyHash}`, JSON.stringify({ id: "partner_uae_01", org: "Dubai Care Pilot", tier: "pro", monthly_quota: 1, status: "active" })]]);
+const mockKeysKv = {
+  async get(k, type) { const v = keysMap.get(k); return v ? (type === "json" ? JSON.parse(v) : v) : null; },
+};
+const keyEnv = { KEYS_KV: mockKeysKv, USAGE_KV: mockKv };
+assert.equal((await worker.fetch(new Request("https://x/metrics/me"), keyEnv)).status, 401);
+assert.equal((await worker.fetch(new Request("https://x/metrics/me", { headers: { authorization: "Bearer wrong_key" } }), keyEnv)).status, 401);
+const keyPending = [];
+const keyRes1 = await worker.fetch(new Request("https://x/mcp", {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: `Bearer ${rawKey}` },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 101, method: "tools/call", params: { name: "cost_checklist", arguments: { direction: "oncology" } } }),
+}), keyEnv, { waitUntil(p) { keyPending.push(p); } });
+assert.equal(keyRes1.status, 200);
+await Promise.all(keyPending);
+const meRes = await worker.fetch(new Request("https://x/metrics/me", { headers: { authorization: `Bearer ${rawKey}` } }), keyEnv);
+assert.equal(meRes.status, 200);
+const me = await meRes.json();
+assert.equal(me.id, "partner_uae_01");
+assert.equal(me.used, 1);
+assert.equal(me.remaining, 0);
+assert.equal(me.tools.cost_checklist, 1);
+const keyRes2 = await worker.fetch(new Request("https://x/mcp", {
+  method: "POST",
+  headers: { "content-type": "application/json", authorization: `Bearer ${rawKey}` },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 102, method: "tools/call", params: { name: "cost_checklist", arguments: { direction: "oncology" } } }),
+}), keyEnv);
+assert.equal(keyRes2.status, 429);
+
 console.log("all MCP smoke tests passed");

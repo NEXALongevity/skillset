@@ -54,6 +54,17 @@ When you update data, change `as_of`, cite the official source URL, and keep the
 
 To persist counts across Cloudflare Worker isolates, attach a Cloudflare KV namespace bound as `USAGE_KV` in the `nexa-mcp` Worker settings (90-day TTL per daily bucket). Without `USAGE_KV`, the Worker falls back gracefully to an in-memory counter.
 
+## Registered MCP API keys & usage radar
+
+Public anonymous calls remain free without login. For registered partners (usage tracking & optional monthly quota for token/infra cost recovery):
+
+1. Bind a Cloudflare KV namespace named `KEYS_KV` to `nexa-mcp`.
+2. Store each key under `key:<sha256_hex_of_token>` (raw tokens are never stored):
+   ```json
+   { "id": "partner_uae_01", "org": "Dubai Care", "tier": "pro", "monthly_quota": 500, "status": "active" }
+   ```
+3. Clients pass `Authorization: Bearer <token>`. Monthly tool counts are recorded under `usage:key:<id>:YYYY-MM` in `USAGE_KV` (still zero PII / zero arguments), and partners can check remaining quota via `GET /metrics/me`.
+
 ## Licence
 
 Code Apache-2.0, data CC BY 4.0. Attribution: Based on NEXA Medical Travel Skills by NEXA Longevity (nxlongevity.com). Information only; not medical, legal or immigration advice.
