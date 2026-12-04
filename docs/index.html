@@ -31,6 +31,44 @@
 <p class="sub rv" data-i18n="journey_sub">Skills 按国际患者赴华就医的真实路径组织。每个阶段的输出，都是下一阶段的标准输入。</p>
 <div class="pipe"><div class="stage on rv"><div class="node">01</div><h3>了解<small>LEARN</small></h3><div class="chips"><a class="chip" href="skills/china-healthcare-guide.html">中国医疗体系导览</a><a class="chip" href="skills/hospital-lookup.html">医生与机构档案查询</a><a class="chip" href="skills/tcm-wellness-destinations.html">中医康养目的地</a><a class="chip" href="skills/treatment-comparison.html">治疗方案对比</a></div></div><div class="stage on rv"><div class="node">02</div><h3>评估<small>ASSESS</small></h3><div class="chips"><a class="chip" href="skills/checkup-report-explainer.html">体检报告解读</a><a class="chip" href="skills/longevity-bioage.html">长寿与生物年龄评估</a><a class="chip" href="skills/medical-record-summary.html">病历整理与医学翻译</a><a class="chip" href="skills/medical-record-translation.html">病历翻译</a><a class="chip" href="skills/needs-assessment.html">初步需求评估</a><a class="chip" href="skills/second-opinion-prep.html">第二诊疗意见准备</a><a class="chip" href="skills/tcm-constitution.html">中医体质辨识</a></div></div><div class="stage on rv"><div class="node">03</div><h3>匹配<small>MATCH</small></h3><div class="chips"><a class="chip" href="skills/aesthetics-compare-verify.html">医美项目对比与资质核验</a><a class="chip" href="skills/appointment-booking.html">医生号源查询与预约</a><a class="chip" href="skills/cost-estimate.html">费用预估与比价</a><a class="chip" href="skills/credential-verification.html">医生与机构资质核验</a><a class="chip" href="skills/doctor-matching.html">医生与方案匹配</a><a class="chip" href="skills/quote-builder.html">报价单生成</a><a class="chip" href="skills/teleconsult-coordination.html">远程会诊安排</a></div></div><div class="stage on rv"><div class="node">04</div><h3>就医<small>TRAVEL</small></h3><div class="chips"><a class="chip" href="skills/china-payment-readiness.html">来华支付准备</a><a class="chip" href="skills/china-practical-guide.html">在华就医实用指南</a><a class="chip" href="skills/family-companion-guide.html">家属陪同指南</a><a class="chip" href="skills/payment-insurance-claims.html">跨境支付与保险理赔</a><a class="chip" href="skills/visa-entry-policy.html">签证与入境政策查询</a><a class="chip" href="skills/visa-itinerary.html">签证与行程规划</a></div></div><div class="stage on rv"><div class="node">05</div><h3>康复<small>RECOVER</small></h3><div class="chips"><a class="chip" href="skills/chronic-care-followup.html">慢病随访</a><a class="chip" href="skills/nutrition-exercise.html">营养与运动</a><a class="chip" href="skills/post-op-recovery-itinerary.html">术后康复行程</a><a class="chip" href="skills/return-followup-handover.html">回国随访交接</a></div></div></div>
 <div class="always rv"><span class="lbl">∞ Always on · 全程</span><a class="chip" href="skills/case-review.html">案例记录与复盘</a><a class="chip" href="skills/compliance-check.html">合规与风险检查</a><a class="chip" href="skills/contract-risk-check.html">合同风险检查</a><a class="chip" href="skills/drug-supplement-interactions.html">药物与保健品相互作用</a><a class="chip" href="skills/multilingual-communication.html">多语言沟通</a><a class="chip" href="skills/multilingual-scripts.html">多语言沟通话术</a><a class="chip" href="skills/partner-hospital-due-diligence.html">合作医院尽职调查</a></div>
+
+<div class="trace rv" id="trace">
+  <div id="agent-trace">
+    <div class="tr-head">
+      <div class="pg-title"><span class="dot"></span>Agent Journey Trace Replay · 端到端执行回放</div>
+      <div class="pg-tabs">
+        <button type="button" class="on">Case 01 · UAE Oncology (Shanghai)</button><button type="button">Case 02 · France Orthopedics (Quote &amp; Visa)</button>
+      </div>
+    </div>
+    <div class="tr-prompt">
+      <div id="tr-prompt"></div>
+      <span class="rbadge scope" id="tr-badge"></span>
+    </div>
+    <div class="tr-body">
+      <div class="tr-list" id="tr-list"></div>
+      <div class="tr-detail">
+        <div class="tr-dhead">
+          <h4 id="tr-title"></h4>
+          <div id="tr-meta"></div>
+        </div>
+        <div class="tr-grid">
+          <div class="tr-box"><div class="lbl">Input / Tool Arguments</div><pre id="tr-in"></pre></div>
+          <div class="tr-box"><div class="lbl">Sourced Output</div><pre id="tr-out"></pre></div>
+        </div>
+        <div class="tr-guard">
+          <span id="tr-guard"></span>
+          <a id="tr-link" href="#" style="color:var(--fg);text-decoration:none;border-bottom:1px solid var(--teal)"></a>
+        </div>
+        <div class="tr-ctrl">
+          <button type="button" class="copy-btn primary" id="tr-play">▶ 自动回放 Play</button>
+          <button type="button" class="copy-btn" id="tr-next">下一步 Step →</button>
+          <button type="button" class="copy-btn" id="tr-reset">↺ 重置 Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="trace-data" type="application/json">[{"id": "uae-oncology", "tab": "Case 01 · UAE Oncology (Shanghai)", "badge": "虚构病例 · Fictional Case", "prompt": "52-year-old patient from UAE with newly diagnosed colon adenocarcinoma wants a second opinion in Shanghai (21-day stay).", "steps": [{"stage": "02 · ASSESS", "skill": "needs-assessment", "title": "Triage & Intake Profile", "mcp": null, "ms": 310, "input": {"nationality": "United Arab Emirates", "direction": "oncology", "red_flags": "none reported (stable outpatient)", "goal": "second opinion & treatment plan review"}, "output": {"status": "suitable_to_proceed", "direction": "oncology", "required_next": ["second-opinion-prep", "compliance-check"], "privacy_note": "Remind coordinator to redact passport number & full name before sharing."}, "guardrail": "No diagnosis made · Emergency red-flag screen passed · Consent check queued"}, {"stage": "02 · ASSESS", "skill": "second-opinion-prep", "title": "Clinical Dossier & Doctor Questions", "mcp": null, "ms": 480, "input": {"records": ["Pathology biopsy PDF", "CT chest/abdomen/pelvis", "CEA lab panel"], "missing_check": true}, "output": {"dossier_ready": ["Bilingual timeline (EN/ZH)", "DICOM imaging checklist", "Pathology block confirmation"], "missing_items": ["Molecular markers (RAS/BRAF/MSI) — ask home oncologist"], "questions_for_doctor": 6}, "guardrail": "Organizes records & questions only · Does not recommend chemo or surgery"}, {"stage": "03 · MATCH", "skill": "credential-verification", "title": "Sourced Hospital & Official Verification Channels", "mcp": "credential_lookup", "ms": 94, "input": {"tool": "credential_lookup", "arguments": {"name": "复旦大学附属肿瘤医院"}}, "output": {"matched": "复旦大学附属肿瘤医院 (Fudan University Shanghai Cancer Center)", "source": "Fudan 2023 Specialty Reputation Ranking · Oncology #2", "verified_on": "2026-11-27", "official_verify": "NHC Physician Registry + NHC Medical Institution Lookup"}, "guardrail": "100% sourced from verified dataset · Ranking is reference only, not endorsement"}, {"stage": "04 · TRAVEL", "skill": "visa-entry-policy", "title": "Live Visa & Entry Risk Check", "mcp": "visa_entry_options", "ms": 82, "input": {"tool": "visa_entry_options", "arguments": {"nationality": "United Arab Emirates", "stay_days": 21, "purpose": "medical"}}, "output": {"route": "Mutual Visa Exemption (ordinary passport, in_force_since 2018-01-16)", "medical_risk": "Confirm with Chinese Embassy whether planned hospital care or extended stay requires a visa/residence formality.", "as_of": "2026-11-27"}, "guardrail": "Deterministic MCP lookup · Official MFA source cited · No guessing"}, {"stage": "04 · TRAVEL", "skill": "china-payment-readiness", "title": "Overseas Card & Hospital Payment Prep", "mcp": null, "ms": 260, "input": {"cards": ["UAE Visa/Mastercard"], "mainland_sim": false}, "output": {"checklist": ["Bind international card to Alipay & WeChat Pay before flight", "Verify single-transaction limit & hospital international dept POS acceptance", "Prepare written itemized receipt request for insurer reimbursement"]}, "guardrail": "Practical logistics only · No unpublished hospital pricing"}, {"stage": "05 · RECOVER", "skill": "return-followup-handover", "title": "Return-Home Physician Handover Pack", "mcp": null, "ms": 340, "input": {"destination": "Dubai oncologist", "language": "EN + ZH"}, "output": {"deliverables": ["Bilingual consultation summary & medication list (INN generic names)", "Follow-up lab/imaging timeline", "Standard NEXA medical disclaimer attached"]}, "guardrail": "Supports continuity of care · Final clinical decisions remain with licensed physicians"}]}, {"id": "france-ortho", "tab": "Case 02 · France Orthopedics (Quote & Visa)", "badge": "虚构病例 · Fictional Case", "prompt": "64-year-old patient from France planning knee replacement in Shanghai on 2026-12-10 for 28 days, comparing two written hospital quotes.", "steps": [{"stage": "02 · ASSESS", "skill": "needs-assessment", "title": "Elective Orthopedics Intake", "mcp": null, "ms": 290, "input": {"nationality": "France", "direction": "orthopedics", "stay_days": 28}, "output": {"status": "suitable_to_proceed", "direction": "orthopedics", "key_checks": ["Written quote completeness", "Visa expiry boundary (2026-12-31)", "Post-op flight fitness"]}, "guardrail": "Non-urgent elective screening · No surgical recommendation"}, {"stage": "03 · MATCH", "skill": "cost-estimate", "title": "Line-by-Line Quote Audit (Zero Fabricated Prices)", "mcp": "compare_quotes", "ms": 76, "input": {"tool": "compare_quotes", "arguments": {"direction": "orthopedics", "quotes": ["Hospital A (CNY, 4 items)", "Hospital B (USD, 6 items)"]}}, "output": {"flags": ["Mixed currencies detected (CNY vs USD) — request FX basis before comparing totals", "Hospital A missing: prosthesis/implant specification, post-op physiotherapy", "Hospital B unpriced: ICU/complication contingency"], "prices_invented": 0}, "guardrail": "Deterministic calculation only · Exposes hidden omissions without inventing prices"}, {"stage": "04 · TRAVEL", "skill": "visa-entry-policy", "title": "Policy End-Date & Medical Purpose Warning", "mcp": "visa_entry_options", "ms": 88, "input": {"tool": "visa_entry_options", "arguments": {"nationality": "France", "stay_days": 28, "entry_date": "2026-12-10", "purpose": "medical"}}, "output": {"risks": ["Unilateral 30-day visa-free list does NOT explicitly list medical treatment", "Estimated exit (2027-01-07) crosses current policy valid_until (2026-12-31)"], "recommendation": "Apply for a visa in advance · Verified as_of 2026-11-27"}, "guardrail": "Catches date-boundary risk automatically · Official embassy source cited"}, {"stage": "05 · RECOVER", "skill": "post-op-recovery-itinerary", "title": "Post-Op Mobility & Flight-Clearance Questions", "mcp": null, "ms": 315, "input": {"procedure": "knee arthroplasty", "flight_duration": "12h long-haul"}, "output": {"questions_for_surgeon": ["Minimum days before long-haul flight clearance & DVT prophylaxis plan", "Wheelchair / airport assistance documentation", "Red-flag symptoms requiring immediate local evaluation before departure"]}, "guardrail": "Prepares surgeon checklist only · Surgeon determines fit-to-fly date"}]}]</script>
 </div></section>
 
 <section class="block" id="skills" style="padding-top:40px"><div class="wrap">
@@ -189,6 +227,59 @@ document.querySelectorAll('.grid .card').forEach(c=>{const show=f==='all'||(f===
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* Agent Journey Trace Viewer */
+const trEl=document.getElementById('agent-trace');
+const trDataEl=document.getElementById('trace-data');
+if(trEl&&trDataEl){
+  const cases=JSON.parse(trDataEl.textContent);
+  let cIdx=0,sIdx=0,timer=null;
+  const listEl=trEl.querySelector('#tr-list');
+  const promptEl=trEl.querySelector('#tr-prompt');
+  const badgeEl=trEl.querySelector('#tr-badge');
+  const titleEl=trEl.querySelector('#tr-title');
+  const metaEl=trEl.querySelector('#tr-meta');
+  const inEl=trEl.querySelector('#tr-in');
+  const outEl=trEl.querySelector('#tr-out');
+  const guardEl=trEl.querySelector('#tr-guard');
+  const linkEl=trEl.querySelector('#tr-link');
+  const playBtn=trEl.querySelector('#tr-play');
+
+  function stopPlay(){if(timer){clearInterval(timer);timer=null;}if(playBtn)playBtn.textContent='▶ 自动回放 Play';}
+  function renderTrace(){
+    const c=cases[cIdx],st=c.steps[sIdx];
+    promptEl.innerHTML=`<b>USER PROMPT ›</b>${c.prompt}`;
+    badgeEl.textContent=c.badge;
+    listEl.innerHTML=c.steps.map((s,i)=>{
+      const cls=i===sIdx?'on':(i<sIdx?'done':'');
+      const mcpTag=s.mcp?`<span class="badge" style="margin:0">MCP</span>`:'';
+      return `<button type="button" class="tr-step ${cls}" data-i="${i}"><div class="top"><span>${s.stage}</span><span>${mcpTag} ${s.ms}ms</span></div><div class="sk">${i<=sIdx?'✓ ':'○ '}${s.skill}</div><div class="t">${s.title}</div></button>`;
+    }).join('');
+    listEl.querySelectorAll('.tr-step').forEach(b=>b.addEventListener('click',()=>{stopPlay();sIdx=+b.dataset.i;renderTrace();}));
+    titleEl.textContent=`Step ${sIdx+1}/${c.steps.length} · ${st.title}`;
+    metaEl.innerHTML=(st.mcp?`<span class="badge" style="margin:0">MCP: ${st.mcp}</span> `:'')+`<span class="pg-pill ok">${st.stage} · ${st.ms} ms</span>`;
+    inEl.textContent=JSON.stringify(st.input,null,2);
+    outEl.textContent=JSON.stringify(st.output,null,2);
+    guardEl.textContent='✓ GUARDRAIL · '+st.guardrail;
+    linkEl.href=`skills/${st.skill}.html`;
+    linkEl.textContent=`查看 ${st.skill} →`;
+  }
+  trEl.querySelectorAll('.pg-tabs button').forEach((b,i)=>b.addEventListener('click',()=>{
+    stopPlay();trEl.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    cIdx=i;sIdx=0;renderTrace();
+  }));
+  trEl.querySelector('#tr-next').addEventListener('click',()=>{stopPlay();sIdx=(sIdx+1)%cases[cIdx].steps.length;renderTrace();});
+  trEl.querySelector('#tr-reset').addEventListener('click',()=>{stopPlay();sIdx=0;renderTrace();});
+  playBtn.addEventListener('click',()=>{
+    if(timer){stopPlay();return;}
+    playBtn.textContent='⏸ 暂停 Pause';
+    timer=setInterval(()=>{
+      if(sIdx<cases[cIdx].steps.length-1){sIdx++;renderTrace();}
+      else{stopPlay();}
+    },2200);
+  });
+  renderTrace();
+}
 
 /* 5-language switcher (ZH, EN, AR with RTL, RU, ES) */
 const i18nEl=document.getElementById('i18n-data');

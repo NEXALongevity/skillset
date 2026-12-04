@@ -18,6 +18,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from i18n_data import GUIDE_COUNTRIES, LINKEDIN_URL, UI_I18N
+from trace_data import TRACE_CASES
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
@@ -392,6 +393,33 @@ html[dir="rtl"] .pg-in{border-right:0;border-left:1px solid var(--panel-b)}
 .route-box.warn{border-color:rgba(255,184,107,.35);background:rgba(255,184,107,.05)}
 .route-box h3{margin:0 0 8px;font-size:18px}
 .route-box p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Agent Journey Trace Viewer */
+.trace{margin-top:40px;border-radius:20px;border:1px solid var(--panel-b);background:#070b14;overflow:hidden;box-shadow:0 30px 100px -40px rgba(155,123,255,.28)}
+.tr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--panel-b);background:rgba(255,255,255,.02)}
+.tr-prompt{padding:14px 20px;border-bottom:1px solid var(--panel-b);background:rgba(61,139,255,.04);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.tr-prompt b{color:var(--teal);font-family:var(--mono);font-size:12px;margin-right:8px}
+.tr-body{display:grid;grid-template-columns:320px 1fr}
+@media(max-width:900px){.tr-body{grid-template-columns:1fr}}
+.tr-list{border-right:1px solid var(--panel-b);padding:12px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.tr-list{border-right:0;border-bottom:1px solid var(--panel-b)}}
+.tr-step{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:4px}
+.tr-step:hover{background:rgba(255,255,255,.03);color:var(--fg)}
+.tr-step.done{color:#b6c0d4}
+.tr-step.on{border-color:rgba(46,230,200,.4);background:rgba(46,230,200,.07);color:var(--fg)}
+.tr-step .top{display:flex;justify-content:space-between;align-items:center;gap:6px;font:11px var(--mono)}
+.tr-step .sk{font:600 13.5px var(--mono);color:var(--fg)}
+.tr-step .t{font-size:12.5px;color:var(--muted)}
+.tr-detail{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tr-dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-dhead h4{margin:0;font-size:18px}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.tr-grid{grid-template-columns:1fr}}
+.tr-box{background:#05070d;border:1px solid var(--panel-b);border-radius:12px;padding:12px 14px;min-width:0}
+.tr-box .lbl{font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.tr-box pre{margin:0;font:12px/1.6 var(--mono);color:#cfd6e6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.tr-guard{padding:11px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.06);font:12.5px var(--mono);color:var(--teal);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 """
 
 JS = r"""
@@ -402,6 +430,59 @@ document.querySelectorAll('.grid .card').forEach(c=>{const show=f==='all'||(f===
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+
+/* Agent Journey Trace Viewer */
+const trEl=document.getElementById('agent-trace');
+const trDataEl=document.getElementById('trace-data');
+if(trEl&&trDataEl){
+  const cases=JSON.parse(trDataEl.textContent);
+  let cIdx=0,sIdx=0,timer=null;
+  const listEl=trEl.querySelector('#tr-list');
+  const promptEl=trEl.querySelector('#tr-prompt');
+  const badgeEl=trEl.querySelector('#tr-badge');
+  const titleEl=trEl.querySelector('#tr-title');
+  const metaEl=trEl.querySelector('#tr-meta');
+  const inEl=trEl.querySelector('#tr-in');
+  const outEl=trEl.querySelector('#tr-out');
+  const guardEl=trEl.querySelector('#tr-guard');
+  const linkEl=trEl.querySelector('#tr-link');
+  const playBtn=trEl.querySelector('#tr-play');
+
+  function stopPlay(){if(timer){clearInterval(timer);timer=null;}if(playBtn)playBtn.textContent='▶ 自动回放 Play';}
+  function renderTrace(){
+    const c=cases[cIdx],st=c.steps[sIdx];
+    promptEl.innerHTML=`<b>USER PROMPT ›</b>${c.prompt}`;
+    badgeEl.textContent=c.badge;
+    listEl.innerHTML=c.steps.map((s,i)=>{
+      const cls=i===sIdx?'on':(i<sIdx?'done':'');
+      const mcpTag=s.mcp?`<span class="badge" style="margin:0">MCP</span>`:'';
+      return `<button type="button" class="tr-step ${cls}" data-i="${i}"><div class="top"><span>${s.stage}</span><span>${mcpTag} ${s.ms}ms</span></div><div class="sk">${i<=sIdx?'✓ ':'○ '}${s.skill}</div><div class="t">${s.title}</div></button>`;
+    }).join('');
+    listEl.querySelectorAll('.tr-step').forEach(b=>b.addEventListener('click',()=>{stopPlay();sIdx=+b.dataset.i;renderTrace();}));
+    titleEl.textContent=`Step ${sIdx+1}/${c.steps.length} · ${st.title}`;
+    metaEl.innerHTML=(st.mcp?`<span class="badge" style="margin:0">MCP: ${st.mcp}</span> `:'')+`<span class="pg-pill ok">${st.stage} · ${st.ms} ms</span>`;
+    inEl.textContent=JSON.stringify(st.input,null,2);
+    outEl.textContent=JSON.stringify(st.output,null,2);
+    guardEl.textContent='✓ GUARDRAIL · '+st.guardrail;
+    linkEl.href=`skills/${st.skill}.html`;
+    linkEl.textContent=`查看 ${st.skill} →`;
+  }
+  trEl.querySelectorAll('.pg-tabs button').forEach((b,i)=>b.addEventListener('click',()=>{
+    stopPlay();trEl.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    cIdx=i;sIdx=0;renderTrace();
+  }));
+  trEl.querySelector('#tr-next').addEventListener('click',()=>{stopPlay();sIdx=(sIdx+1)%cases[cIdx].steps.length;renderTrace();});
+  trEl.querySelector('#tr-reset').addEventListener('click',()=>{stopPlay();sIdx=0;renderTrace();});
+  playBtn.addEventListener('click',()=>{
+    if(timer){stopPlay();return;}
+    playBtn.textContent='⏸ 暂停 Pause';
+    timer=setInterval(()=>{
+      if(sIdx<cases[cIdx].steps.length-1){sIdx++;renderTrace();}
+      else{stopPlay();}
+    },2200);
+  });
+  renderTrace();
+}
 
 /* 5-language switcher (ZH, EN, AR with RTL, RU, ES) */
 const i18nEl=document.getElementById('i18n-data');
@@ -813,6 +894,44 @@ def index_page(skills, by_dir, cities, ids):
 <p class="sub rv" data-i18n="journey_sub">Skills 按国际患者赴华就医的真实路径组织。每个阶段的输出，都是下一阶段的标准输入。</p>
 <div class="pipe">{''.join(pipe)}</div>
 <div class="always rv"><span class="lbl">∞ Always on · 全程</span>{always}</div>
+
+<div class="trace rv" id="trace">
+  <div id="agent-trace">
+    <div class="tr-head">
+      <div class="pg-title"><span class="dot"></span>Agent Journey Trace Replay · 端到端执行回放</div>
+      <div class="pg-tabs">
+        {"".join(f'<button type="button"{" class=\"on\"" if i == 0 else ""}>{esc(c["tab"])}</button>' for i, c in enumerate(TRACE_CASES))}
+      </div>
+    </div>
+    <div class="tr-prompt">
+      <div id="tr-prompt"></div>
+      <span class="rbadge scope" id="tr-badge"></span>
+    </div>
+    <div class="tr-body">
+      <div class="tr-list" id="tr-list"></div>
+      <div class="tr-detail">
+        <div class="tr-dhead">
+          <h4 id="tr-title"></h4>
+          <div id="tr-meta"></div>
+        </div>
+        <div class="tr-grid">
+          <div class="tr-box"><div class="lbl">Input / Tool Arguments</div><pre id="tr-in"></pre></div>
+          <div class="tr-box"><div class="lbl">Sourced Output</div><pre id="tr-out"></pre></div>
+        </div>
+        <div class="tr-guard">
+          <span id="tr-guard"></span>
+          <a id="tr-link" href="#" style="color:var(--fg);text-decoration:none;border-bottom:1px solid var(--teal)"></a>
+        </div>
+        <div class="tr-ctrl">
+          <button type="button" class="copy-btn primary" id="tr-play">▶ 自动回放 Play</button>
+          <button type="button" class="copy-btn" id="tr-next">下一步 Step →</button>
+          <button type="button" class="copy-btn" id="tr-reset">↺ 重置 Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script id="trace-data" type="application/json">{json.dumps(TRACE_CASES, ensure_ascii=False)}</script>
 </div></section>
 
 <section class="block" id="skills" style="padding-top:40px"><div class="wrap">

@@ -305,3 +305,30 @@ html[dir="rtl"] .pg-in{border-right:0;border-left:1px solid var(--panel-b)}
 .route-box.warn{border-color:rgba(255,184,107,.35);background:rgba(255,184,107,.05)}
 .route-box h3{margin:0 0 8px;font-size:18px}
 .route-box p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* Agent Journey Trace Viewer */
+.trace{margin-top:40px;border-radius:20px;border:1px solid var(--panel-b);background:#070b14;overflow:hidden;box-shadow:0 30px 100px -40px rgba(155,123,255,.28)}
+.tr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid var(--panel-b);background:rgba(255,255,255,.02)}
+.tr-prompt{padding:14px 20px;border-bottom:1px solid var(--panel-b);background:rgba(61,139,255,.04);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.tr-prompt b{color:var(--teal);font-family:var(--mono);font-size:12px;margin-right:8px}
+.tr-body{display:grid;grid-template-columns:320px 1fr}
+@media(max-width:900px){.tr-body{grid-template-columns:1fr}}
+.tr-list{border-right:1px solid var(--panel-b);padding:12px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.tr-list{border-right:0;border-bottom:1px solid var(--panel-b)}}
+.tr-step{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;display:flex;flex-direction:column;gap:4px}
+.tr-step:hover{background:rgba(255,255,255,.03);color:var(--fg)}
+.tr-step.done{color:#b6c0d4}
+.tr-step.on{border-color:rgba(46,230,200,.4);background:rgba(46,230,200,.07);color:var(--fg)}
+.tr-step .top{display:flex;justify-content:space-between;align-items:center;gap:6px;font:11px var(--mono)}
+.tr-step .sk{font:600 13.5px var(--mono);color:var(--fg)}
+.tr-step .t{font-size:12.5px;color:var(--muted)}
+.tr-detail{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tr-dhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-dhead h4{margin:0;font-size:18px}
+.tr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.tr-grid{grid-template-columns:1fr}}
+.tr-box{background:#05070d;border:1px solid var(--panel-b);border-radius:12px;padding:12px 14px;min-width:0}
+.tr-box .lbl{font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.tr-box pre{margin:0;font:12px/1.6 var(--mono);color:#cfd6e6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.tr-guard{padding:11px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.06);font:12.5px var(--mono);color:var(--teal);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
