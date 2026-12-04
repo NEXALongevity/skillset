@@ -332,3 +332,13 @@ html[dir="rtl"] .pg-in{border-right:0;border-left:1px solid var(--panel-b)}
 .tr-box pre{margin:0;font:12px/1.6 var(--mono);color:#cfd6e6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
 .tr-guard{padding:11px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.06);font:12.5px var(--mono);color:var(--teal);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tr-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Clean progressive disclosure folds */
+details.fold{margin-top:20px;border:1px solid var(--panel-b);border-radius:18px;background:var(--panel);overflow:hidden}
+details.fold>summary{cursor:pointer;list-style:none;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:15px;color:var(--fg);user-select:none;transition:background .15s}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{background:rgba(255,255,255,.03)}
+details.fold>summary::after{content:"+ 展开";font:12px var(--mono);color:var(--teal);flex:none}
+details.fold[open]>summary::after{content:"− 收起"}
+details.fold[open]>summary{border-bottom:1px solid var(--panel-b)}
+details.fold>.fold-body{padding:20px 22px}
