@@ -38,19 +38,19 @@ STAGES = [
 CROSS = ("cross-cutting", "∞", "全程", "Always on")
 STAGE_INFO = {s[0]: s for s in STAGES + [CROSS]}
 
-# 7 Core Medical Centers + 1 Rotatable Featured Spotlight Center (currently Hematology)
+# 7 Core Specialties + 1 Rotatable Featured Spotlight (8 Centers of Excellence)
 SPOTLIGHT_DIRECTION = "hematology"
 SPOTLIGHT_LABEL = "阶段重点 · Seasonal Spotlight"
 
 DIRECTIONS = [
-    ("oncology", "肿瘤中心", "Oncology", "复旦 2023 · 肿瘤学"),
-    ("cardio-cerebrovascular", "心脑血管中心", "Cardio & Cerebrovascular", "复旦 2023 · 心血管病"),
-    ("reproductive", "生殖医学中心", "Reproductive Medicine", "复旦 2023 · 生殖医学"),
-    ("checkup-longevity", "体检与长寿中心", "Check-ups & Longevity", "复旦 2023 · 健康管理"),
-    ("orthopedics", "骨科与运动中心", "Orthopedics", "复旦 2023 · 骨科"),
-    ("aesthetics", "医疗美容中心", "Medical Aesthetics", "复旦 2023 · 整形外科"),
+    ("oncology", "肿瘤专科", "Oncology", "复旦 2023 · 肿瘤学"),
+    ("cardio-cerebrovascular", "心脑血管专科", "Cardio & Cerebrovascular", "复旦 2023 · 心血管病"),
+    ("reproductive", "生殖医学", "Reproductive Medicine", "复旦 2023 · 生殖医学"),
+    ("checkup-longevity", "体检与长寿医学", "Check-ups & Longevity", "复旦 2023 · 健康管理"),
+    ("orthopedics", "骨科与运动医学", "Orthopedics & Sports Medicine", "复旦 2023 · 骨科"),
+    ("aesthetics", "医疗美容与整形", "Medical Aesthetics", "复旦 2023 · 整形外科"),
     ("tcm", "中医·整合与生活方式医学", "Integrative & Lifestyle Medicine (TCM)", "国家中医药局 2025 · 首批 11 家双中心"),
-    ("hematology", "血液病中心", "Hematology (Spotlight)", "复旦 2023 · 血液学"),
+    ("hematology", "血液病专科", "Hematology (Spotlight)", "复旦 2023 · 血液学"),
 ]
 
 ICON = {  # 24px stroke icons
@@ -112,14 +112,17 @@ a{color:inherit}
 /* nav */
 .nav{position:fixed;inset:0 0 auto;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(5,7,13,.68);border-bottom:1px solid var(--panel-b)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.14em;font-size:15px;flex:none}
-.logo .mark{width:28px;height:28px;border-radius:8px;background:var(--grad);display:grid;place-items:center;color:#05070d;font-family:var(--mono);font-size:13px;letter-spacing:0}
-.logo small{font-weight:500;letter-spacing:.06em;color:var(--muted);font-size:12px;border-left:1px solid var(--panel-b);padding-left:10px}
+.logo{display:inline-flex;align-items:center;gap:11px;text-decoration:none;flex:none}
+.logo-mark{width:34px;height:34px;display:block;flex:none;filter:drop-shadow(0 4px 14px rgba(46,230,200,.24));transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s}
+.logo:hover .logo-mark{transform:translateY(-1px) scale(1.04);filter:drop-shadow(0 6px 20px rgba(46,230,200,.48))}
+.logo-text{display:inline-flex;align-items:center;gap:8px}
+.logo-word{font-weight:800;letter-spacing:.18em;font-size:15.5px;background:linear-gradient(180deg,#ffffff 0%,#c7d7f5 100%);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.logo-pill{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);padding:4px 7px;border-radius:999px;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.07)}
 .nav nav{display:flex;gap:18px;align-items:center;font-size:13.5px;white-space:nowrap}
 .nav nav a{text-decoration:none;color:var(--muted);transition:color .2s}.nav nav a:hover{color:var(--fg)}
 .gh{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--panel-b);padding:6px 12px;border-radius:999px;color:var(--fg)!important;font-size:13px}
 .gh:hover{border-color:var(--teal)}
-@media(max-width:920px){.nav nav{gap:12px}.logo small{display:none}}
+@media(max-width:920px){.nav nav{gap:12px}.logo-pill{display:none}}
 @media(max-width:760px){.nav nav a:not(.gh){display:none}}
 
 /* hero */
@@ -737,6 +740,35 @@ def review_info(meta):
     return "medical_reviewed", "ok", f"已医学审核 · {by}", f"{by} · {on}"
 
 
+LOGO_MARK_SVG = (
+    '<svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+    '<defs>'
+    '<radialGradient id="nx-bg" cx="25%" cy="18%" r="90%"><stop offset="0%" stop-color="#14203b"/><stop offset="100%" stop-color="#060913"/></radialGradient>'
+    '<linearGradient id="nx-rim" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3d8bff" stop-opacity=".75"/><stop offset="45%" stop-color="#2ee6c8" stop-opacity=".85"/><stop offset="100%" stop-color="#9b7bff" stop-opacity=".7"/></linearGradient>'
+    '<radialGradient id="nx-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2ee6c8" stop-opacity=".32"/><stop offset="100%" stop-color="#2ee6c8" stop-opacity="0"/></radialGradient>'
+    '<linearGradient id="nx-a" x1="10" y1="9" x2="30" y2="31" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3d8bff"/><stop offset="50%" stop-color="#2ee6c8"/><stop offset="100%" stop-color="#9b7bff"/></linearGradient>'
+    '<linearGradient id="nx-b" x1="10" y1="22" x2="30" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff7ac6" stop-opacity=".85"/><stop offset="50%" stop-color="#2ee6c8"/><stop offset="100%" stop-color="#3d8bff" stop-opacity=".85"/></linearGradient>'
+    '</defs>'
+    '<rect x="1" y="1" width="38" height="38" rx="11" fill="url(#nx-bg)" stroke="url(#nx-rim)" stroke-width="1.25"/>'
+    '<circle cx="20" cy="20" r="11" fill="url(#nx-glow)"/>'
+    '<path d="M11.5 28.5V13.4C11.5 10.8 14.6 9.9 16.1 12.1L23.9 27.9C25.4 30.1 28.5 29.2 28.5 26.6V11.5" stroke="url(#nx-a)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<path d="M11.5 20.4C15.4 14.4 24.6 25.6 28.5 19.6" stroke="url(#nx-b)" stroke-width="2" stroke-linecap="round" opacity=".92"/>'
+    '<circle cx="20" cy="20" r="4.4" fill="#2ee6c8" fill-opacity=".22"/>'
+    '<circle cx="20" cy="20" r="2.1" fill="#eefcf9"/>'
+    '</svg>'
+)
+
+FAVICON_URI = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none'%3E"
+    "%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='40' y2='40' gradientUnits='userSpaceOnUse'%3E"
+    "%3Cstop stop-color='%233d8bff'/%3E%3Cstop offset='.5' stop-color='%232ee6c8'/%3E%3Cstop offset='1' stop-color='%239b7bff'/%3E%3C/linearGradient%3E%3C/defs%3E"
+    "%3Crect x='1' y='1' width='38' height='38' rx='11' fill='%23080d1a' stroke='url(%23a)' stroke-width='2'/%3E"
+    "%3Cpath d='M11.5 28.5V13.4C11.5 10.8 14.6 9.9 16.1 12.1L23.9 27.9C25.4 30.1 28.5 29.2 28.5 26.6V11.5' stroke='url(%23a)' stroke-width='3.6' stroke-linecap='round'/%3E"
+    "%3Ccircle cx='20' cy='20' r='2.6' fill='%23eefcf9'/%3E%3C/svg%3E"
+)
+
+
 def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=None):
     up = "../" * depth
     lang_sw = ""
@@ -765,11 +797,11 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">{canon_tag}
 <link rel="alternate" type="text/plain" title="LLMs Index" href="{SITE_URL}/llms.txt">
 <meta name="theme-color" content="#05070d">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%233d8bff'/%3E%3Cstop offset='.5' stop-color='%232ee6c8'/%3E%3Cstop offset='1' stop-color='%239b7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23a)'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%2305070d'%3ENX%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="{FAVICON_URI}">
 <link rel="stylesheet" href="{up}style.css">{ld_tag}</head><body>{SVG_DEFS}
 <header class="nav"><div class="wrap">
-<a class="logo" href="{up}index.html"><span class="mark">NX</span>NEXA <small>SKILLS · {VERSION}</small></a>
-<nav><a href="{up}index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="{up}index.html#skills" data-i18n="nav_skills">Skills</a><a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a><a href="{up}specialties/index.html" data-i18n="nav_centers">8 大中心</a><a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a><a href="{up}status.html" data-i18n="nav_status">状态</a>{lang_sw}
+<a class="logo" href="{up}index.html">{LOGO_MARK_SVG}<span class="logo-text"><span class="logo-word">NEXA</span><span class="logo-pill">SKILLS</span></span></a>
+<nav><a href="{up}index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="{up}index.html#skills" data-i18n="nav_skills">Skills</a><a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a><a href="{up}specialties/index.html" data-i18n="nav_centers">卓越专科</a><a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a><a href="{up}status.html" data-i18n="nav_status">状态</a>{lang_sw}
 <a class="gh" href="{REPO}"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 {body}
@@ -777,7 +809,7 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
 <div class="disc"><b style="color:var(--fg)">NEXA Longevity</b> · Longevity as a Choice<br>
 <span data-i18n="footer_disc">本站内容仅提供信息整理与流程支持，不构成诊断或治疗建议，一切以执业医生意见为准。</span></div>
 <div><span data-i18n="footer_code">代码</span> <a href="{REPO}/blob/main/LICENSE">Apache-2.0</a> · <span data-i18n="footer_content">内容</span> <a href="{REPO}/blob/main/LICENSE-CONTENT">CC BY 4.0</a><br>
-<span data-i18n="footer_agent_lbl">Agent 入口：</span><a href="{up}llms.txt">llms.txt</a> · <a href="{up}skills.json">skills.json</a> · <a href="{up}.well-known/mcp.json">mcp.json</a> · <a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a> · <a href="{up}specialties/index.html" data-i18n="nav_centers">8 大中心</a> · <a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a> · <a href="{up}status.html" data-i18n="nav_status">状态</a><br>
+<span data-i18n="footer_agent_lbl">Agent 入口：</span><a href="{up}llms.txt">llms.txt</a> · <a href="{up}skills.json">skills.json</a> · <a href="{up}.well-known/mcp.json">mcp.json</a> · <a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a> · <a href="{up}specialties/index.html" data-i18n="nav_centers">卓越专科</a> · <a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a> · <a href="{up}status.html" data-i18n="nav_status">状态</a><br>
 <a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="{REPO}">GitHub</a> · <a href="{REPO}/discussions">Discussions</a> · <a href="{LINKEDIN_URL}">LinkedIn</a></div>
 </div></div></footer>
 {i18n_script}<script>{JS}</script></body></html>"""
@@ -1080,14 +1112,14 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv" data-i18n="start_kicker">Get started · Zero-install &amp; Global</div>
 <h2 class="title rv" data-i18n="start_title">两分钟接入，顾问变专家团。</h2>
-<p class="sub rv" style="margin-bottom:28px" data-i18n="start_sub">面向非技术跨境医疗顾问提供零安装模板；面向全球高需求客源地提供 16 国官方就医指南与 8 大医学中心（含阶段重点专题：血液病）。</p>
+<p class="sub rv" style="margin-bottom:28px" data-i18n="start_sub">面向非技术跨境医疗顾问提供零安装模板；面向全球高需求客源地提供 16 国官方就医指南与八大卓越专科（含阶段重点专题：血液病）。</p>
 <div class="tpl-grid rv" style="margin-top:0">
   <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4 data-i18n="tpl_claude_t">Claude Project 模板 →</h4><p data-i18n="tpl_claude_d">无需命令行，2 分钟在 Claude.ai 启用全部 Skills + 实时 MCP。</p></a>
   <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">Zero-install · 02</div><h4 data-i18n="tpl_gpt_t">ChatGPT Custom GPT 模板 →</h4><p data-i18n="tpl_gpt_d">复制系统指令并上传 llms-full.txt，面向全球跨境医疗顾问。</p></a>
   <a class="tpl" href="partner.html" style="border-color:rgba(46,230,200,.35)"><div class="k">Partner · MCP Key</div><h4 data-i18n="tpl_partner_t">申请机构注册 MCP Key →</h4><p data-i18n="tpl_partner_d">绑定机构配额、查看月度用量，优先对接 NEXA Care 跨境履约平台。</p></a>
 </div>
 <div class="tpl-grid rv" style="margin-top:14px">
-  <a class="tpl" href="specialties/index.html"><div class="k">8 Medical Centers · ★ Spotlight</div><h4 data-i18n="tpl_centers_t">8 大医学中心参考医院库 →</h4><p data-i18n="tpl_centers_d">7 大常设中心（含中医·整合与生活方式医学）+ 阶段重点：血液病，共 {total} 条核实记录。</p></a>
+  <a class="tpl" href="specialties/index.html"><div class="k">Centers of Excellence · ★ Spotlight</div><h4 data-i18n="tpl_centers_t">八大卓越专科参考医院库 →</h4><p data-i18n="tpl_centers_d">7 大常设专科（含中医·整合与生活方式医学）+ 阶段重点：血液病，共 {total} 条核实记录。</p></a>
   <a class="tpl" href="guides/index.html"><div class="k">Global · 16 Countries</div><h4 data-i18n="tpl_guides_t">全球 16 国赴华就医指南 →</h4><p data-i18n="tpl_guides_d">覆盖东盟、中亚、中东、欧亚等中国周边及友好国家官方入境与医院指南。</p></a>
   <a class="tpl" href="status.html"><div class="k">Transparency · Live</div><h4 data-i18n="tpl_status_t">系统状态与审核看板 →</h4><p data-i18n="tpl_status_d">实时探测 MCP 延迟、7 天 KV 调用量与 NEXA Care 临床审核进度。</p></a>
 </div>
@@ -1108,9 +1140,9 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" id="data" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv" data-i18n="data_kicker">Verified knowledge base &amp; governance</div>
 <h2 class="title rv" data-i18n="data_title">只收录有出处的数据。</h2>
-<p class="sub rv" style="margin-bottom:20px" data-i18n="data_sub">{VERSION} 共 8 大医学中心 {total} 条医院记录（{len(ids)} 家医院 · {len(cities)} 座城市），全部来自复旦版 2023 专科声誉排行榜与国家中医药管理局 2025 官方双中心名单；直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。</p>
+<p class="sub rv" style="margin-bottom:20px" data-i18n="data_sub">{VERSION} 共八大卓越专科 {total} 条医院记录（{len(ids)} 家医院 · {len(cities)} 座城市），全部来自复旦版 2023 专科声誉排行榜与国家中医药管理局 2025 官方双中心名单；直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。</p>
 
-<details class="fold rv"><summary><span data-i18n="data_fold_summary">展开 8 大医学中心 {len(ids)} 家医院明细与城市分布图表</span></summary>
+<details class="fold rv"><summary><span data-i18n="data_fold_summary">展开八大卓越专科 {len(ids)} 家医院明细与城市分布图表</span></summary>
 <div class="fold-body">
 <div class="data"><div class="dirs">{''.join(dirs)}</div>
 <div class="panel"><h4>城市分布 · Top 10</h4><div class="sm">{len(ids)} 家医院分布在 {len(cities)} 座城市（按记录数）</div>
@@ -1130,9 +1162,9 @@ def index_page(skills, by_dir, cities, ids):
 <div class="ver"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
 <li>8 个 P0 Skills</li><li>6 个方向 60 条医院记录，全部注明来源</li><li>医学术语表、开发规范与自动校验</li></ul></div>
 <div class="ver now"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
-<li>{len(skills)} 个 Skills + 交互式旅程回放</li><li>8 大医学中心（含中医整合 + 阶段重点血液病）{total} 条核实记录</li><li>3 个实时 MCP + 在线 Playground + 轻量注册 Key 与 KV 统计</li><li>5 语种切换（含阿语 RTL）+ 16 国就医指南 + 零安装模板</li></ul></div>
+<li>{len(skills)} 个 Skills + 交互式旅程回放</li><li>八大卓越专科（含中医整合 + 阶段重点血液病）{total} 条核实记录</li><li>3 个实时 MCP + 在线 Playground + 轻量注册 Key 与 KV 统计</li><li>5 语种切换（含阿语 RTL）+ 16 国就医指南 + 零安装模板</li></ul></div>
 <div class="ver"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
-<li>医疗类 Skills 医学审核与 NEXA Care 医生目录 MCP 对接</li><li>第 8 中心按阶段轮换推广 + 脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>2027 签证续期自动监测 + 更多周边及友好国家指南</li></ul></div>
+<li>医疗类 Skills 医学审核与 NEXA Care 医生目录 MCP 对接</li><li>第 8 卓越专科席位按阶段轮换推广 + 脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>2027 签证续期自动监测 + 更多周边及友好国家指南</li></ul></div>
 </div></div></details>
 </div></section>
 
@@ -1181,7 +1213,7 @@ def status_page(skills, by_dir, ids):
     }
     hosp_dates = sorted({str(r.get("verified_on", "")) for recs in by_dir.values() for r in recs if r.get("verified_on")})
     hosp_as_of = hosp_dates[-1] if hosp_dates else "—"
-    fresh.append(("data/hospitals/*.yaml", f"8 大医学中心医院知识库（{len(ids)} 家医院 / {sum(len(v) for v in by_dir.values())} 条记录）", hosp_as_of))
+    fresh.append(("data/hospitals/*.yaml", f"八大卓越专科医院知识库（{len(ids)} 家医院 / {sum(len(v) for v in by_dir.values())} 条记录）", hosp_as_of))
     fresh_rows = "".join(
         f'<tr><td><code>{esc(p)}</code></td><td data-i18n="{ds_key_map.get(p, "")}">{esc(lbl)}</td><td class="mono">{esc(dt)}</td></tr>'
         for p, lbl, dt in fresh
@@ -1319,7 +1351,7 @@ def write_machine_files(skills, by_dir, ids):
         f"- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): {MCP_URL}",
         f"- Partner & Registered MCP Key access: {SITE_URL}/partner.html",
         f"- Country medical travel guides ({len(GUIDE_COUNTRIES)} countries): {SITE_URL}/guides/index.html",
-        f"- 8 Medical Center directories (7 core + spotlight {SPOTLIGHT_DIRECTION}): {SITE_URL}/specialties/index.html",
+        f"- 8 Centers of Excellence directories (7 core specialties + spotlight {SPOTLIGHT_DIRECTION}): {SITE_URL}/specialties/index.html",
         f"- Status & data freshness: {SITE_URL}/status.html",
         "",
         "## Zero-Install Templates",
@@ -1341,7 +1373,7 @@ def write_machine_files(skills, by_dir, ids):
         f"## Country Medical Travel Guides ({len(GUIDE_COUNTRIES)})",
     ] + [f"- {g['country']} ({g['native']}): {SITE_URL}/guides/{g['slug']}.html" for g in GUIDE_COUNTRIES] + [
         "",
-        f"## 8 Medical Center Hospital Directories ({len(active_dirs)})",
+        f"## 8 Centers of Excellence Hospital Directories ({len(active_dirs)})",
     ] + [f"- {en} ({zh}){' [Featured Spotlight]' if key == SPOTLIGHT_DIRECTION else ''}: {SITE_URL}/specialties/{key}.html" for key, zh, en, _ in active_dirs] + [
         "",
         "## Live MCP Tools",
@@ -1355,7 +1387,7 @@ def write_machine_files(skills, by_dir, ids):
         "- `verification_guide(target_type)`",
         "",
         "## Verified Hospital Knowledge Base",
-        f"- {sum(len(v) for v in by_dir.values())} specialty records across {len(ids)} unique hospitals in {len(active_dirs)} medical centers (Fudan 2023 Hospital Specialty Reputation Rankings + NATCM 2025 Dual-Center TCM Hospitals).",
+        f"- {sum(len(v) for v in by_dir.values())} specialty records across {len(ids)} unique hospitals across {len(active_dirs)} Centers of Excellence (Fudan 2023 Hospital Specialty Reputation Rankings + NATCM 2025 Dual-Center TCM Hospitals).",
         f"- Source YAML files: {REPO}/tree/main/data/hospitals",
     ])
     (OUT / "llms-full.txt").write_text("\n".join(full) + "\n", encoding="utf-8")
@@ -1546,9 +1578,9 @@ def guide_country_page(g, visa, by_dir):
 <p class="sub" style="margin-bottom:24px"><span data-i18n="guide_s1_sub">直接生成自已核实的 mcp/data/visa.json。出发前请务必与中国驻当地使领馆复核最新政策。</span> (as_of {esc(as_of)})</p>
 {"".join(routes)}
 
-<h2 class="title" style="font-size:30px;margin-top:56px" data-i18n="guide_s2_title">2. 八大医学中心参考医院 · Reference Hospitals</h2>
-<p class="sub" style="margin-bottom:16px" data-i18n="guide_s2_sub">覆盖 7 大常驻中心（含中医·整合与生活方式医学）与当前阶段重点专题（血液病中心）。点击任意中心查看完整官方来源清单。</p>
-<table class="tbl"><thead><tr><th data-i18n="tbl_center">医学中心</th><th data-i18n="tbl_ref_hosp">参考医院（示例）</th></tr></thead><tbody>{"".join(hosp_rows)}</tbody></table>
+<h2 class="title" style="font-size:30px;margin-top:56px" data-i18n="guide_s2_title">2. 八大卓越专科参考医院 · Centers of Excellence</h2>
+<p class="sub" style="margin-bottom:16px" data-i18n="guide_s2_sub">覆盖 7 大常设专科（含中医·整合与生活方式医学）与本期阶段重点专题（血液病）。点击任意专科查看完整官方来源清单。</p>
+<table class="tbl"><thead><tr><th data-i18n="tbl_center">临床专科</th><th data-i18n="tbl_ref_hosp">参考医院（示例）</th></tr></thead><tbody>{"".join(hosp_rows)}</tbody></table>
 
 <h2 class="title" style="font-size:30px;margin-top:56px" data-i18n="guide_s3_title">3. 本行程推荐调用的 Skills</h2>
 <div class="tpl-grid">
@@ -1561,7 +1593,7 @@ def guide_country_page(g, visa, by_dir):
 <ul style="color:var(--muted);line-height:1.9">{"".join(src_items)}</ul>
 </div></section>"""
     return shell(f"Medical Travel to China for {c} Citizens ({g['zh']}) | NEXA Skills",
-                 f"Verified China entry policy, visa risks, and reference hospitals across 8 medical centers for {c} citizens traveling to China for medical care (as of {as_of}).", body, 1, canonical=f"{SITE_URL}/guides/{g['slug']}.html", json_ld=guide_ld)
+                 f"Verified China entry policy, visa risks, and reference hospitals across 8 Centers of Excellence for {c} citizens traveling to China for medical care (as of {as_of}).", body, 1, canonical=f"{SITE_URL}/guides/{g['slug']}.html", json_ld=guide_ld)
 
 
 def specialties_index_page(by_dir):
@@ -1583,16 +1615,16 @@ def specialties_index_page(by_dir):
         )
     body = f"""
 <section class="doc-hero"><div class="wrap">
-<div class="crumb"><a href="../index.html">NEXA Skills</a> / <span data-i18n="centers_crumb">8 大医学中心</span></div>
-<h1><span data-i18n="centers_h1_pre">中国 8 大医学中心</span><span class="grad" data-i18n="centers_h1_grad">参考医院目录</span></h1>
-<div class="en" data-i18n="centers_sub">7 大常驻医学中心 + 1 个阶段重点轮换专题（本期：血液病中心）</div>
-<p class="desc" data-i18n="centers_desc">7 大常设中心覆盖肿瘤、心脑血管、生殖、体检与长寿、骨科、医美及「中医·整合与生活方式医学」；第 8 中心为阶段重点轮换专题（本期：血液病中心）。全部记录取自官方权威公开名单并注明来源与核实日期，不构成临床推荐。</p>
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / <span data-i18n="centers_crumb">卓越专科</span></div>
+<h1><span data-i18n="centers_h1_pre">中国八大</span><span class="grad" data-i18n="centers_h1_grad">卓越专科医院库</span></h1>
+<div class="en" data-i18n="centers_sub">7 大常设临床专科 + 1 个阶段重点轮换专题（本期：血液病）</div>
+<p class="desc" data-i18n="centers_desc">对标国际 Centers of Excellence（卓越专科）体系：7 大常设专科覆盖肿瘤、心脑血管、生殖、体检与长寿、骨科、医美及「中医·整合与生活方式医学」；第 8 席为阶段重点轮换专题（本期：血液病）。全部记录取自官方权威公开名单，仅作参考，不构成临床推荐。</p>
 </div></section>
 <section class="block" style="padding:48px 0 80px"><div class="wrap">
 <div class="guide-grid">{"".join(cards)}</div>
 </div></section>"""
-    return shell("China 8 Medical Centers — Sourced Hospital Directories | NEXA Skills",
-                 "Verified Chinese hospital directories across 8 medical centers: oncology, cardio-cerebrovascular, reproductive medicine, check-ups & longevity, orthopedics, aesthetics, integrative & lifestyle medicine (TCM), and spotlight hematology.", body, 1, canonical=f"{SITE_URL}/specialties/index.html")
+    return shell("China 8 Centers of Excellence — Sourced Hospital Directories | NEXA Skills",
+                 "Verified Chinese hospital directories across 8 Centers of Excellence: oncology, cardio-cerebrovascular, reproductive medicine, check-ups & longevity, orthopedics, aesthetics, integrative & lifestyle medicine (TCM), and spotlight hematology.", body, 1, canonical=f"{SITE_URL}/specialties/index.html")
 
 
 def specialty_page(key, zh, en, spec, recs):
@@ -1623,8 +1655,8 @@ def specialty_page(key, zh, en, spec, recs):
         "mainEntity": {"@type": "ItemList", "itemListElement": ld_items},
     }
     spot_banner = (
-        f'<div class="route-box hi" style="margin-bottom:24px"><h3 data-i18n="spec_spot_title">★ 阶段重点专题 · 本期聚焦：血液病中心</h3>'
-        f'<p data-i18n="spec_spot_desc">第 8 医学中心为 NEXA 阶段轮换专题，本期重点推广血液病（Hematology），覆盖白血病、淋巴瘤、多发性骨髓瘤、CAR-T 与造血干细胞移植的费用核查清单与官方参考医院。</p></div>'
+        f'<div class="route-box hi" style="margin-bottom:24px"><h3 data-i18n="spec_spot_title">★ 阶段重点专题 · 本期聚焦：血液病专科</h3>'
+        f'<p data-i18n="spec_spot_desc">第 8 卓越专科席位为 NEXA 阶段轮换专题，本期重点推广血液病（Hematology），覆盖白血病、淋巴瘤、多发性骨髓瘤、CAR-T 与造血干细胞移植的费用核查清单与官方参考医院。</p></div>'
         if is_spot else ""
     )
     first_col_key = "tbl_rank" if is_ranked else "tbl_designation"
@@ -1633,7 +1665,7 @@ def specialty_page(key, zh, en, spec, recs):
     desc_zh = UI_I18N["zh"][desc_key]
     body = f"""
 <section class="doc-hero"><div class="wrap">
-<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html" data-i18n="centers_crumb">8 大医学中心</a> / {esc(key)}</div>
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html" data-i18n="centers_crumb">卓越专科</a> / {esc(key)}</div>
 <h1><span data-i18n="spec_h1_pre">中国参考医院目录：</span><span class="grad" data-i18n="dir_{key}">{esc(zh)}</span></h1>
 <div class="en">{esc(en)} · {esc(spec or "")} · {len(recs)} Verified Hospitals</div>
 <p class="desc" data-i18n="{desc_key}">{esc(desc_zh)}</p>
@@ -1648,7 +1680,7 @@ def specialty_page(key, zh, en, spec, recs):
 <table class="tbl"><thead><tr><th data-i18n="{first_col_key}">{first_col_zh}</th><th data-i18n="tbl_hospital">医院名称</th><th data-i18n="tbl_city">城市</th><th data-i18n="tbl_type">医院类型</th><th data-i18n="tbl_source">来源与核实日期</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <div class="tpl-grid" style="margin-top:36px">
   <a class="tpl" href="../skills/hospital-lookup.html"><div class="k">Skill · Lookup</div><h4 data-i18n="spec_card1_t">医生与机构档案查询 →</h4><p data-i18n="spec_card1_d">按城市、专科与类型筛选已核实医院档案。</p></a>
-  <a class="tpl" href="../skills/cost-estimate.html"><div class="k">Skill · MCP</div><h4 data-i18n="spec_card2_t">费用预估与报价漏项核查 →</h4><p data-i18n="spec_card2_d">用 MCP 检查该中心常见费用项与书面报价漏项。</p></a>
+  <a class="tpl" href="../skills/cost-estimate.html"><div class="k">Skill · MCP</div><h4 data-i18n="spec_card2_t">费用预估与报价漏项核查 →</h4><p data-i18n="spec_card2_d">用 MCP 检查该专科常见费用项与书面报价漏项。</p></a>
   <a class="tpl" href="../guides/index.html"><div class="k">Global · 16 Countries</div><h4 data-i18n="spec_card3_t">16 国赴华入境指南 →</h4><p data-i18n="spec_card3_d">查看不同国籍的免签/签证政策与就医风险。</p></a>
 </div>
 </div></section>"""
@@ -1677,7 +1709,7 @@ def partner_page():
     <div class="sm" style="margin-bottom:14px" data-i18n="p_t1_sm">免登录直接使用 · 适合个人顾问与开发者</div>
     <ul style="color:var(--muted);padding-inline-start:18px;font-size:14px;line-height:1.8;margin:0">
       <li data-i18n="p_t1_li1">35 个开源 AI Skills（CC BY 4.0）</li>
-      <li data-i18n="p_t1_li2">全部公开只读 MCP（签证、比价、8 大中心公开名单）</li>
+      <li data-i18n="p_t1_li2">全部公开只读 MCP（签证、比价、八大卓越专科名单）</li>
       <li data-i18n="p_t1_li3">零安装 Claude Project / Custom GPT 模板</li>
     </ul>
   </div>
@@ -1715,7 +1747,7 @@ def partner_page():
 
 <div class="route-box" style="margin-top:28px">
   <h3 data-i18n="partner_req_title">如何申请开通？</h3>
-  <p data-i18n="partner_req_desc">点击上方「申请注册 MCP Key」（对接 NEXA Care 审核队列），或直接通过 NEXA Longevity LinkedIn 官方主页留言提供 4 项信息：机构名称、所在国家/地区、月均跨境咨询量、重点关注医学中心。审核通过后将为您签发专属 Key。</p>
+  <p data-i18n="partner_req_desc">点击上方「申请注册 MCP Key」（对接 NEXA Care 审核队列），或直接通过 NEXA Longevity LinkedIn 官方主页留言提供 4 项信息：机构名称、所在国家/地区、月均跨境咨询量、重点关注临床专科。审核通过后将为您签发专属 Key。</p>
 </div>
 </div></section>"""
     return shell("Partner & Registered MCP Key Access | NEXA Skills",
