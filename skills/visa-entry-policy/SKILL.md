@@ -25,7 +25,7 @@ Given nationality, passport type and length of stay, list the entry routes that 
 
 - 患者有初步就医意向、开始估算行程长度时
 - 确定医院与日期后、订机票之前
-- 政策到期日临近（如单方面免签有效期截至 2026-12-31）或行程跨越到期日时
+- 政策到期日临近（如单方面免签有效期截至 2028-12-31）或行程跨越到期日时
 - 患者持双重国籍、港澳台证件或在第三国长期居留时
 
 ## 输入 · Inputs
