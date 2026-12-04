@@ -1,0 +1,185 @@
+# 血液病 · hematology — Spotlight Center (阶段重点推广专科)
+# 来源 Source: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜 · 血液学》（2024-11-16 发布）
+# https://www.fdygs.com/news2023-1.aspx
+# 核实日期 Verified: 2026-12-04
+# © NEXA Longevity · CC BY 4.0
+- id: pku-peoples
+  name_zh: 北京大学人民医院
+  name_en: Peking University People's Hospital
+  directions:
+  - hematology
+  type: public
+  city: 北京
+  province: 北京
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 1
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: cams-hematology
+  name_zh: 中国医学科学院血液病医院（研究所）
+  name_en: Institute of Hematology & Blood Diseases Hospital, Chinese Academy of Medical Sciences
+  directions:
+  - hematology
+  type: public
+  city: 天津
+  province: 天津
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 2
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: ruijin
+  name_zh: 上海交通大学医学院附属瑞金医院
+  name_en: Ruijin Hospital, Shanghai Jiao Tong University School of Medicine
+  directions:
+  - hematology
+  type: public
+  city: 上海
+  province: 上海
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 3
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: suda-first
+  name_zh: 苏州大学附属第一医院
+  name_en: The First Affiliated Hospital of Soochow University
+  directions:
+  - hematology
+  type: public
+  city: 苏州
+  province: 江苏
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 4
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: union-wuhan
+  name_zh: 华中科技大学同济医学院附属协和医院
+  name_en: Union Hospital, Tongji Medical College, Huazhong University of Science and Technology
+  directions:
+  - hematology
+  type: public
+  city: 武汉
+  province: 湖北
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 5
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: zju-first
+  name_zh: 浙江大学医学院附属第一医院
+  name_en: The First Affiliated Hospital, Zhejiang University School of Medicine
+  directions:
+  - hematology
+  type: public
+  city: 杭州
+  province: 浙江
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 6
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: nanfang
+  name_zh: 南方医科大学南方医院
+  name_en: Nanfang Hospital, Southern Medical University
+  directions:
+  - hematology
+  type: public
+  city: 广州
+  province: 广东
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 7
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: pumch
+  name_zh: 中国医学科学院北京协和医院
+  name_en: Peking Union Medical College Hospital
+  directions:
+  - hematology
+  type: public
+  city: 北京
+  province: 北京
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 8
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: amu-xinqiao
+  name_zh: 陆军军医大学第二附属医院
+  name_en: Xinqiao Hospital, Army Medical University
+  directions:
+  - hematology
+  type: public
+  city: 重庆
+  province: 重庆
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 9
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'
+- id: sdu-qilu
+  name_zh: 山东大学齐鲁医院
+  name_en: Qilu Hospital of Shandong University
+  directions:
+  - hematology
+  type: public
+  city: 济南
+  province: 山东
+  strengths:
+  - 血液学
+  ranking:
+    list: 复旦版中国医院专科声誉排行榜
+    year: 2023
+    specialty: 血液学
+    rank: 10
+  source_list: 复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》（2024-11-16 发布）
+  source_url: https://www.fdygs.com/news2023-1.aspx
+  verified_on: '2026-12-04'

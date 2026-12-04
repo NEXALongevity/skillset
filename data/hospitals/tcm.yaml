@@ -1,0 +1,181 @@
+# 中医·整合与生活方式医学 · tcm (Integrative & Lifestyle Medicine · TCM)
+# 来源 Source: 国家中医药管理局综合司《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01 发布，首批同时承担中医类国家医学中心和国家中医药传承创新中心建设任务的 11 家单位，不设先后排名）
+# http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+# 核实日期 Verified: 2026-12-04
+# © NEXA Longevity · CC BY 4.0
+- id: cacms-xiyuan
+  name_zh: 中国中医科学院西苑医院
+  name_en: Xiyuan Hospital, China Academy of Chinese Medical Sciences
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 北京
+  province: 北京
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 心血管、老年病、整合与生活方式调理
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: cacms-guanganmen
+  name_zh: 中国中医科学院广安门医院
+  name_en: Guang'anmen Hospital, China Academy of Chinese Medical Sciences
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 北京
+  province: 北京
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 中医肿瘤、内分泌代谢、国际中医药服务
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: bucm-dongzhimen
+  name_zh: 北京中医药大学东直门医院
+  name_en: Dongzhimen Hospital, Beijing University of Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 北京
+  province: 北京
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 脑病、针灸推拿、中西医整合诊疗
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: beijing-tcm-hospital
+  name_zh: 首都医科大学附属北京中医医院
+  name_en: Beijing Hospital of Traditional Chinese Medicine, Capital Medical University
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 北京
+  province: 北京
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 皮肤、脾胃、针灸与治未病管理
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: changchun-tcm-hospital
+  name_zh: 长春中医药大学附属医院
+  name_en: Affiliated Hospital of Changchun University of Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 长春
+  province: 吉林
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 慢病调理与康复医学
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: shanghai-longhua
+  name_zh: 上海中医药大学附属龙华医院
+  name_en: Longhua Hospital, Shanghai University of Traditional Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 上海
+  province: 上海
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 中医肿瘤整合治疗、骨伤与生活方式干预
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: jiangsu-tcm-hospital
+  name_zh: 江苏省中医院
+  name_en: Jiangsu Province Hospital of Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 南京
+  province: 江苏
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 消化、生殖调理与治未病健康管理
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: henan-tcm-first
+  name_zh: 河南中医药大学第一附属医院
+  name_en: The First Affiliated Hospital of Henan University of Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 郑州
+  province: 河南
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 呼吸、儿科与中西医协同诊疗
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: guangdong-tcm-hospital
+  name_zh: 广东省中医院
+  name_en: Guangdong Provincial Hospital of Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 广州
+  province: 广东
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 岭南中医、慢病管理、国际交流与大湾区整合医学
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: chengdu-tcm-hospital
+  name_zh: 成都中医药大学附属医院
+  name_en: Hospital of Chengdu University of Traditional Chinese Medicine
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 成都
+  province: 四川
+  strengths:
+  - 中医类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 针灸康复、眼科与西南整合医学
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
+- id: tibet-tibetan-medicine
+  name_zh: 西藏自治区藏医院
+  name_en: Hospital of Tibetan Medicine of Tibet Autonomous Region
+  directions:
+  - tcm
+  type: public
+  grade: 三级甲等 / Grade 3A
+  city: 拉萨
+  province: 西藏
+  strengths:
+  - 中医（民族医）类国家医学中心建设单位
+  - 国家中医药传承创新中心建设单位
+  - 藏医药传统医学与高原健康管理
+  source_list: 国家中医药管理局《关于开展中医药标准化研究转化中心建设的通知》（2025-09-01，首批 11 家双中心建设单位，不设排名）
+  source_url: http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html
+  verified_on: '2026-12-04'
