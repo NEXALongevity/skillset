@@ -355,6 +355,15 @@ if(probe){
       const tools=(data?.result?.tools||[]).map(t=>t.name);
       probe.querySelector('#probe-state').innerHTML=`<span style="color:var(--teal)">● ONLINE</span> · ${ms} ms`;
       probe.querySelector('#probe-detail').textContent=`${tools.length} tools active: ${tools.join(', ')}`;
+      try{
+        const mr=await fetch(ep.replace(/\/mcp$/,'/metrics'));
+        if(mr.ok){
+          const m=await mr.json();
+          if(typeof m.total_7d==='number'){
+            probe.querySelector('#probe-detail').textContent=`${tools.length} tools · 7d calls: ${m.total_7d} (${m.storage})`;
+          }
+        }
+      }catch(_){}
     }catch(e){
       probe.querySelector('#probe-state').innerHTML=`<span style="color:var(--pink)">● UNREACHABLE</span>`;
       probe.querySelector('#probe-detail').textContent=String(e);

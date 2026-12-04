@@ -263,8 +263,67 @@ const TOOLS = {
 const ROUTES = { "/mcp": null, "/mcp/visa": "visa", "/mcp/cost": "cost", "/mcp/credentials": "credentials" };
 const toolsFor = (group) => Object.entries(TOOLS).filter(([, t]) => !group || t.group === group);
 
+// ---------- anonymous tool-usage metrics (no PII, no IPs, no arguments) ----------
+const MEM_USAGE = new Map(); // day -> { total, tools: { [name]: count } }
+const utcDay = (offsetDays = 0) => new Date(Date.now() - offsetDays * 86400000).toISOString().slice(0, 10);
+
+function bumpBucket(bucket, toolName) {
+  const b = bucket && typeof bucket === "object" ? bucket : { total: 0, tools: {} };
+  b.total = (b.total || 0) + 1;
+  b.tools = b.tools || {};
+  b.tools[toolName] = (b.tools[toolName] || 0) + 1;
+  return b;
+}
+
+function recordToolCall(toolName, env, ctx) {
+  const day = utcDay(0);
+  if (env && env.USAGE_KV && typeof env.USAGE_KV.get === "function") {
+    const key = `usage:${day}`;
+    const p = (async () => {
+      try {
+        const cur = await env.USAGE_KV.get(key, "json");
+        const next = bumpBucket(cur, toolName);
+        await env.USAGE_KV.put(key, JSON.stringify(next), { expirationTtl: 90 * 86400 });
+      } catch (_) { /* best-effort telemetry */ }
+    })();
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(p);
+    return p;
+  }
+  MEM_USAGE.set(day, bumpBucket(MEM_USAGE.get(day), toolName));
+  return null;
+}
+
+async function readMetrics(env) {
+  const days = Array.from({ length: 7 }, (_, i) => utcDay(i));
+  const useKv = Boolean(env && env.USAGE_KV && typeof env.USAGE_KV.get === "function");
+  const daily = [];
+  const byTool = {};
+  let total = 0;
+  for (const d of days) {
+    let bucket = null;
+    if (useKv) {
+      try { bucket = await env.USAGE_KV.get(`usage:${d}`, "json"); } catch (_) {}
+    } else {
+      bucket = MEM_USAGE.get(d) || null;
+    }
+    const t = bucket?.total || 0;
+    const tools = bucket?.tools || {};
+    total += t;
+    for (const [k, v] of Object.entries(tools)) byTool[k] = (byTool[k] || 0) + v;
+    daily.push({ date: d, total: t, tools });
+  }
+  return {
+    privacy: "Anonymous per-tool call counts only. No IPs, no arguments, no PII.",
+    storage: useKv ? "kv" : "memory",
+    window_days: 7,
+    total_7d: total,
+    by_tool_7d: byTool,
+    daily,
+  };
+}
+
 // ---------- JSON-RPC ----------
-function rpc(msg, group, env) {
+function rpc(msg, group, env, ctx) {
   const { id, method, params = {} } = msg;
   const ok = (result) => ({ jsonrpc: "2.0", id, result });
   const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -279,6 +338,7 @@ function rpc(msg, group, env) {
     case "tools/call": {
       const entry = toolsFor(group).find(([n]) => n === params.name);
       if (!entry) return fail(-32602, `Unknown tool: ${params.name}`);
+      recordToolCall(entry[0], env, ctx);
       try {
         const result = entry[1].fn(params.arguments || {}, env);
         return ok({ content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result, isError: false });
@@ -294,16 +354,20 @@ function rpc(msg, group, env) {
 }
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
-const json = (body, status = 200) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS } });
+const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
 
 function landing() {
-  return json({ server: SERVER, endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials" }, transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)", tools: Object.keys(TOOLS), data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of }, docs: SITE + "/#mcp", source: "https://github.com/NEXALongevity/skillset/tree/main/mcp", license: "Code Apache-2.0; data CC BY 4.0 — attribution: NEXA Longevity", disclaimer: DISCLAIMER });
+  return json({ server: SERVER, endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", metrics: "/metrics" }, transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)", tools: Object.keys(TOOLS), data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of }, docs: SITE + "/#mcp", source: "https://github.com/NEXALongevity/skillset/tree/main/mcp", license: "Code Apache-2.0; data CC BY 4.0 — attribution: NEXA Longevity", disclaimer: DISCLAIMER });
 }
 
-export async function handle(request, env = {}) {
+export async function handle(request, env = {}, ctx = null) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (path === "/metrics") {
+    if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
+    return json(await readMetrics(env), 200, { "Cache-Control": "no-store" });
+  }
   if (path === "/apply") {
     if (request.method !== "GET" && request.method !== "HEAD") {
       return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -323,10 +387,10 @@ export async function handle(request, env = {}) {
   try { body = await request.json(); } catch (_) { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
   const group = ROUTES[path];
   if (Array.isArray(body)) {
-    const out = body.map((m) => rpc(m, group, env)).filter(Boolean);
+    const out = body.map((m) => rpc(m, group, env, ctx)).filter(Boolean);
     return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
   }
-  const res = rpc(body, group, env);
+  const res = rpc(body, group, env, ctx);
   return res ? json(res) : new Response(null, { status: 202, headers: CORS });
 }
 
