@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="600" height="160" viewBox="0 0 600 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>NEXA Skills — Horizontal Lockup (Light Surface)</title>
+  <defs>
+    <radialGradient id="nx-bg" cx="25%" cy="18%" r="90%">
+      <stop offset="0%" stop-color="#14203b"/>
+      <stop offset="100%" stop-color="#060913"/>
+    </radialGradient>
+    <linearGradient id="nx-rim" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3d8bff" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#2ee6c8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#9b7bff" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="nx-strand-a" x1="27" y1="24" x2="81" y2="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3d8bff"/>
+      <stop offset="50%" stop-color="#2ee6c8"/>
+      <stop offset="100%" stop-color="#9b7bff"/>
+    </linearGradient>
+    <linearGradient id="nx-strand-b" x1="27" y1="60" x2="81" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff7ac6" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#2ee6c8"/>
+      <stop offset="100%" stop-color="#3d8bff" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <!-- Icon Mark -->
+  <g transform="translate(26, 26)">
+    <rect x="2.7" y="2.7" width="102.6" height="102.6" rx="29.7" fill="url(#nx-bg)" stroke="url(#nx-rim)" stroke-width="3.2"/>
+    <path d="M31.05 76.95V36.18C31.05 29.16 39.42 26.73 43.47 32.67L64.53 75.33C68.58 81.27 76.95 78.84 76.95 71.82V31.05"
+          stroke="url(#nx-strand-a)" stroke-width="8.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M31.05 55.08C41.58 38.88 66.42 69.12 76.95 52.92"
+          stroke="url(#nx-strand-b)" stroke-width="5.4" stroke-linecap="round" opacity="0.92"/>
+    <circle cx="54" cy="54" r="11.9" fill="#2ee6c8" fill-opacity="0.22"/>
+    <circle cx="54" cy="54" r="5.7" fill="#eefcf9"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="164" y="99" fill="#0b1224" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="11">NEXA</text>
+  <!-- SKILLS Pill -->
+  <rect x="414" y="56" width="154" height="48" rx="24" fill="#0d9488" fill-opacity="0.10" stroke="#0d9488" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="491" y="87" text-anchor="middle" fill="#0f766e" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="22" font-weight="700" letter-spacing="4">SKILLS</text>
+</svg>
