@@ -75,4 +75,34 @@ const redirect = await worker.fetch(apply, applicationEnv);
 assert.equal(redirect.status, 302);
 assert.equal(redirect.headers.get("location"), applicationLink);
 assert.equal((await worker.fetch(new Request("https://x/apply", { method: "POST" }), applicationEnv)).status, 405);
+
+// Anonymous tool-usage metrics (memory fallback + mocked KV)
+const memMetricsRes = await worker.fetch(new Request("https://x/metrics"));
+assert.equal(memMetricsRes.status, 200);
+const memMetrics = await memMetricsRes.json();
+assert.equal(memMetrics.storage, "memory");
+assert.equal(memMetrics.window_days, 7);
+assert.ok(memMetrics.total_7d >= 10);
+assert.ok(memMetrics.by_tool_7d.visa_entry_options >= 5);
+assert.equal((await worker.fetch(new Request("https://x/metrics", { method: "POST" }))).status, 405);
+
+const kvStore = new Map();
+const mockKv = {
+  async get(k, type) { const v = kvStore.get(k); return v ? (type === "json" ? JSON.parse(v) : v) : null; },
+  async put(k, v) { kvStore.set(k, v); },
+};
+const pending = [];
+const mockCtx = { waitUntil(p) { pending.push(p); } };
+await worker.fetch(new Request("https://x/mcp", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 99, method: "tools/call", params: { name: "credential_lookup", arguments: { name: "北京协和医院" } } }),
+}), { USAGE_KV: mockKv }, mockCtx);
+await Promise.all(pending);
+const kvMetrics = await (await worker.fetch(new Request("https://x/metrics"), { USAGE_KV: mockKv })).json();
+assert.equal(kvMetrics.storage, "kv");
+assert.equal(kvMetrics.total_7d, 1);
+assert.equal(kvMetrics.by_tool_7d.credential_lookup, 1);
+assert.ok(![...kvStore.values()].some((v) => v.includes("北京协和医院")));
+
 console.log("all MCP smoke tests passed");
