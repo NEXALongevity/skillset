@@ -1,0 +1,94 @@
+name: Deploy MCP Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "mcp/**"
+      - "data/hospitals/**"
+      - ".github/workflows/deploy-mcp.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-mcp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build and test MCP Worker
+        run: |
+          pip install pyyaml
+          python3 mcp/build.py
+          node mcp/test.mjs
+
+      - name: Ensure KV namespaces (USAGE_KV & KEYS_KV) and generate deploy config
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from pathlib import Path
+
+          acc = os.environ["CLOUDFLARE_ACCOUNT_ID"].strip()
+          tok = os.environ["CLOUDFLARE_API_TOKEN"].strip()
+          base = f"https://api.cloudflare.com/client/v4/accounts/{acc}/storage/kv/namespaces"
+          headers = {"Authorization": f"Bearer {tok}", "Content-Type": "application/json"}
+
+          def api(url, method="GET", data=None):
+              req = urllib.request.Request(url, data=json.dumps(data).encode() if data else None, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=20) as r:
+                  body = json.loads(r.read().decode())
+              if not body.get("success"):
+                  raise RuntimeError(f"Cloudflare API error: {body}")
+              return body["result"]
+
+          existing = {ns["title"]: ns["id"] for ns in api(base + "?per_page=100")}
+
+          def ensure_ns(title):
+              if title in existing:
+                  print(f"Found KV namespace {title}: {existing[title]}")
+                  return existing[title]
+              res = api(base, method="POST", data={"title": title})
+              print(f"Created KV namespace {title}: {res['id']}")
+              return res["id"]
+
+          usage_id = ensure_ns("nexa-mcp-usage")
+          keys_id = ensure_ns("nexa-mcp-keys")
+
+          cfg = Path("mcp/wrangler.toml").read_text(encoding="utf-8").rstrip() + "\n\n"
+          cfg += f'[[kv_namespaces]]\nbinding = "USAGE_KV"\nid = "{usage_id}"\n\n'
+          cfg += f'[[kv_namespaces]]\nbinding = "KEYS_KV"\nid = "{keys_id}"\n'
+          Path("mcp/wrangler.deploy.toml").write_text(cfg, encoding="utf-8")
+          PY
+
+      - name: Deploy nexa-mcp to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@3 deploy --config mcp/wrangler.deploy.toml --keep-vars
+
+      - name: Post-deploy live smoke test
+        run: |
+          sleep 4
+          echo "--- Checking /metrics ---"
+          curl -sf https://mcp.nxlongevity.com/metrics | tee /tmp/metrics.json
+          grep -q '"storage": "kv"' /tmp/metrics.json
+          echo "--- Checking POST /mcp tools/list ---"
+          curl -sf -X POST https://mcp.nxlongevity.com/mcp \
+            -H 'content-type: application/json' \
+            -H 'accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q 'visa_entry_options'
+          echo "Live MCP deployment verified!"
