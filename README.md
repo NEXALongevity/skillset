@@ -123,5 +123,6 @@ cp -r skillset/skills/doctor-matching ~/.claude/skills/
 ## 社区 · Community
 
 - 💬 [GitHub Discussions](https://github.com/NEXALongevity/skillset/discussions)：提问、提需求、分享用法 · Q&A, ideas and show-and-tell
-- 🌐 NEXA LinkedIn 官方主页（即将上线）
+- 🌐 [NEXA Longevity on LinkedIn](https://www.linkedin.com/company/nxlongevity/)：全球动态与合作联系 · Global updates & partnerships
+- 🌍 [全球国家赴华就医指南](https://skills.nxlongevity.com/guides/index.html)：阿联酋、沙特、俄罗斯、哈萨克斯坦、法、西、泰、美
 - 微信交流群筹建中，开放后会在这里贴二维码 · WeChat group coming soon

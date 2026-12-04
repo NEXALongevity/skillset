@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://skills.nxlongevity.com/sitemap.xml
