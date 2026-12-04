@@ -11,8 +11,9 @@
 - Full catalog for LLMs: https://skills.nxlongevity.com/llms-full.txt
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
 - MCP discovery card: https://skills.nxlongevity.com/.well-known/mcp.json
-- Live MCP endpoint (Streamable HTTP, no auth): https://mcp.nxlongevity.com/mcp
-- Country medical travel guides: https://skills.nxlongevity.com/guides/index.html
+- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): https://mcp.nxlongevity.com/mcp
+- Country medical travel guides (16 countries): https://skills.nxlongevity.com/guides/index.html
+- Specialty hospital directories (6 specialties): https://skills.nxlongevity.com/specialties/index.html
 - Status & data freshness: https://skills.nxlongevity.com/status.html
 
 ## Zero-Install Templates

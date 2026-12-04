@@ -11,8 +11,9 @@
 - Full catalog for LLMs: https://skills.nxlongevity.com/llms-full.txt
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
 - MCP discovery card: https://skills.nxlongevity.com/.well-known/mcp.json
-- Live MCP endpoint (Streamable HTTP, no auth): https://mcp.nxlongevity.com/mcp
-- Country medical travel guides: https://skills.nxlongevity.com/guides/index.html
+- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): https://mcp.nxlongevity.com/mcp
+- Country medical travel guides (16 countries): https://skills.nxlongevity.com/guides/index.html
+- Specialty hospital directories (6 specialties): https://skills.nxlongevity.com/specialties/index.html
 - Status & data freshness: https://skills.nxlongevity.com/status.html
 
 ## Zero-Install Templates
@@ -56,7 +57,7 @@
 - [multilingual-scripts](https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/multilingual-scripts/SKILL.md) (cross-cutting): Provide reviewed, reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules. Use when drafting messages to patients.
 - [partner-hospital-due-diligence](https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/partner-hospital-due-diligence/SKILL.md) (cross-cutting): Run a structured due-diligence checklist before onboarding a partner hospital or clinic: licences and scope, international services, pricing transparency, complaint handling, data practices and site visit notes, with sources and dates. Use before any new partnership.
 
-## Country Medical Travel Guides
+## Country Medical Travel Guides (16)
 - United Arab Emirates (الإمارات العربية المتحدة): https://skills.nxlongevity.com/guides/uae.html
 - Saudi Arabia (المملكة العربية السعودية): https://skills.nxlongevity.com/guides/saudi-arabia.html
 - Russia (Россия): https://skills.nxlongevity.com/guides/russia.html
@@ -64,10 +65,26 @@
 - France (France): https://skills.nxlongevity.com/guides/france.html
 - Spain (España): https://skills.nxlongevity.com/guides/spain.html
 - Thailand (ประเทศไทย): https://skills.nxlongevity.com/guides/thailand.html
+- Singapore (Singapore · 新加坡): https://skills.nxlongevity.com/guides/singapore.html
+- Malaysia (Malaysia · 马来西亚): https://skills.nxlongevity.com/guides/malaysia.html
+- Indonesia (Indonesia): https://skills.nxlongevity.com/guides/indonesia.html
+- Vietnam (Việt Nam): https://skills.nxlongevity.com/guides/vietnam.html
+- Qatar (دولة قطر): https://skills.nxlongevity.com/guides/qatar.html
+- Uzbekistan (Oʻzbekiston · Узбекистан): https://skills.nxlongevity.com/guides/uzbekistan.html
+- Belarus (Беларусь): https://skills.nxlongevity.com/guides/belarus.html
+- Australia (Australia): https://skills.nxlongevity.com/guides/australia.html
 - United States (United States): https://skills.nxlongevity.com/guides/united-states.html
 
+## Specialty Hospital Directories (6)
+- Oncology (肿瘤): https://skills.nxlongevity.com/specialties/oncology.html
+- Cardio & cerebrovascular (心脑血管): https://skills.nxlongevity.com/specialties/cardio-cerebrovascular.html
+- Reproductive medicine (生殖): https://skills.nxlongevity.com/specialties/reproductive.html
+- Check-ups & longevity (体检与抗衰老): https://skills.nxlongevity.com/specialties/checkup-longevity.html
+- Orthopedics (骨科): https://skills.nxlongevity.com/specialties/orthopedics.html
+- Medical aesthetics (医疗美容): https://skills.nxlongevity.com/specialties/aesthetics.html
+
 ## Live MCP Tools
-Endpoint: `https://mcp.nxlongevity.com/mcp` (POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth)
+Endpoint: `https://mcp.nxlongevity.com/mcp` (POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth; optional `Authorization: Bearer <key>`)
 - `visa_entry_options(nationality, stay_days?, entry_date?, purpose?, passport_type?, destination_province?, onward_ticket?)`
 - `visa_policy_sources()`
 - `cost_checklist(direction)`

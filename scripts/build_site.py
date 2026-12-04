@@ -420,6 +420,16 @@ html[dir="rtl"] .pg-in{border-right:0;border-left:1px solid var(--panel-b)}
 .tr-box pre{margin:0;font:12px/1.6 var(--mono);color:#cfd6e6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
 .tr-guard{padding:11px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.06);font:12.5px var(--mono);color:var(--teal);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tr-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* Clean progressive disclosure folds */
+details.fold{margin-top:20px;border:1px solid var(--panel-b);border-radius:18px;background:var(--panel);overflow:hidden}
+details.fold>summary{cursor:pointer;list-style:none;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600;font-size:15px;color:var(--fg);user-select:none;transition:background .15s}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{background:rgba(255,255,255,.03)}
+details.fold>summary::after{content:"+ 展开";font:12px var(--mono);color:var(--teal);flex:none}
+details.fold[open]>summary::after{content:"− 收起"}
+details.fold[open]>summary{border-bottom:1px solid var(--panel-b)}
+details.fold>.fold-body{padding:20px 22px}
 """
 
 JS = r"""
@@ -687,7 +697,7 @@ def review_info(meta):
     return "medical_reviewed", "ok", f"已医学审核 · {by}", f"{by} · {on}"
 
 
-def shell(title, desc, body, depth=0, with_i18n=False):
+def shell(title, desc, body, depth=0, with_i18n=False, canonical=None, json_ld=None):
     up = "../" * depth
     lang_sw = ""
     i18n_script = ""
@@ -698,16 +708,19 @@ def shell(title, desc, body, depth=0, with_i18n=False):
         )
         lang_sw = f'<div class="lang-sw" aria-label="Language">{btns}</div>'
         i18n_script = f'<script id="i18n-data" type="application/json">{json.dumps(UI_I18N, ensure_ascii=False)}</script>'
+    canon_tag = f'\n<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
+    ld_tag = f'\n<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">
-<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
+<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">{canon_tag}
+<link rel="alternate" type="text/plain" title="LLMs Index" href="{SITE_URL}/llms.txt">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%233d8bff'/%3E%3Cstop offset='.5' stop-color='%232ee6c8'/%3E%3Cstop offset='1' stop-color='%239b7bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23a)'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='13' font-weight='700' text-anchor='middle' fill='%2305070d'%3ENX%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="{up}style.css"></head><body>{SVG_DEFS}
+<link rel="stylesheet" href="{up}style.css">{ld_tag}</head><body>{SVG_DEFS}
 <header class="nav"><div class="wrap">
 <a class="logo" href="{up}index.html"><span class="mark">NX</span>NEXA <small>SKILLS · {VERSION}</small></a>
-<nav><a href="{up}index.html#journey" data-i18n="nav_journey">旅程</a><a href="{up}index.html#skills" data-i18n="nav_skills">Skills</a><a href="{up}index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a><a href="{up}status.html" data-i18n="nav_status">状态</a>{lang_sw}
+<nav><a href="{up}index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="{up}index.html#skills" data-i18n="nav_skills">Skills</a><a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a><a href="{up}specialties/index.html">专科</a><a href="{up}status.html" data-i18n="nav_status">状态</a>{lang_sw}
 <a class="gh" href="{REPO}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 {body}
@@ -715,7 +728,7 @@ def shell(title, desc, body, depth=0, with_i18n=False):
 <div class="disc"><b style="color:var(--fg)">NEXA Longevity</b> · Longevity as a Choice<br>
 <span data-i18n="footer_disc">本站内容仅提供信息整理与流程支持，不构成诊断或治疗建议，一切以执业医生意见为准。</span><br>Information and workflow support only. Not medical advice.</div>
 <div>代码 <a href="{REPO}/blob/main/LICENSE">Apache-2.0</a> · 内容 <a href="{REPO}/blob/main/LICENSE-CONTENT">CC BY 4.0</a><br>
-Agent 入口：<a href="{up}llms.txt">llms.txt</a> · <a href="{up}skills.json">skills.json</a> · <a href="{up}.well-known/mcp.json">mcp.json</a> · <a href="{up}guides/index.html">Guides</a> · <a href="{up}status.html">Status</a><br>
+Agent 入口：<a href="{up}llms.txt">llms.txt</a> · <a href="{up}skills.json">skills.json</a> · <a href="{up}.well-known/mcp.json">mcp.json</a> · <a href="{up}guides/index.html">Guides</a> · <a href="{up}specialties/index.html">Specialties</a> · <a href="{up}status.html">Status</a><br>
 <a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="{REPO}">GitHub</a> · <a href="{REPO}/discussions">Discussions</a> · <a href="{LINKEDIN_URL}">LinkedIn</a></div>
 </div></div></footer>
 {i18n_script}<script>{JS}</script></body></html>"""
@@ -954,18 +967,7 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" id="mcp" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv" data-i18n="mcp_kicker">Model Context Protocol · Live</div>
 <h2 class="title rv" data-i18n="mcp_title">最新数据，MCP连接</h2>
-<p class="sub rv" data-i18n="mcp_sub">变化快的政策、需要计算的费用、必须核实的资质，交给三个免登录的 MCP 服务。每条结果都附官方来源与核实日期，不提供任何凭记忆的数据。</p>
-<div class="mcps">
-<div class="mcp rv"><div class="k">/mcp/visa</div><h4>签证与入境政策查询</h4>
-<p>按国籍和停留天数，列出单方面免签、互免协定、240 小时过境、海南 30 天与签证等入境方式，并提示免签目的未列明就医、政策到期日等风险。</p>
-<ul><li>visa_entry_options</li><li>visa_policy_sources</li></ul><code>{MCP_URL}/visa</code></div>
-<div class="mcp rv"><div class="k">/mcp/cost</div><h4>费用预估与比价</h4>
-<p>不含任何价格数据。按方向列出该问的费用项，用书面报价和用户提供的金额算出区间，逐项对比多份报价，揪出漏项。</p>
-<ul><li>cost_checklist</li><li>cost_estimate</li><li>compare_quotes</li></ul><code>{MCP_URL}/cost</code></div>
-<div class="mcp rv"><div class="k">/mcp/credentials</div><h4>医生与机构资质核验</h4>
-<p>查 NEXA 知识库（榜单来源、年份、核实日期），并给出国家卫健委执业医师查询、机构名单、国家药监局数据查询等官方核验路径。</p>
-<ul><li>credential_lookup</li><li>verification_guide</li></ul><code>{MCP_URL}/credentials</code></div>
-</div>
+<p class="sub rv" data-i18n="mcp_sub">变化快的政策、需要计算的费用、必须核实的资质，交给免登录的 MCP 服务。每条结果附官方来源与核实日期，绝不凭记忆推测。</p>
 
 <div class="pg rv" id="playground" data-endpoint="{MCP_URL}">
   <div id="mcp-pg" data-endpoint="{MCP_URL}">
@@ -1004,64 +1006,81 @@ def index_page(skills, by_dir, cities, ids):
   </div>
 </div>
 
-<div class="term rv" style="margin-top:24px"><div class="bar"><i></i><i></i><i></i><span>connect — 任意支持远程 MCP 的客户端</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}">复制命令</button></div><pre><span class="c-dim"># Claude Code / Cursor / Any Streamable HTTP MCP Client</span>
-<span class="c-t">$</span> claude mcp add --transport http nexa-travel {MCP_URL}
+<div class="term rv" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>connect — 一行接入任意 MCP 客户端（支持可选 Registered Key）</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}">复制命令</button></div><pre><span class="c-t">$</span> claude mcp add --transport http nexa-travel {MCP_URL}</pre></div>
 
-<span class="c-v">›</span> <span class="c-w">法国患者 12 月 10 日来上海做膝关节置换，住 28 天，入境怎么办？</span>
-<span class="c-b">●</span> visa_entry_options  <span class="c-t">✓</span> 单方面免签国籍符合，但目的未列就医、离境晚于 2026-12-31
-<span class="c-p">◆</span> 建议申请签证 · 来源：中国驻爱尔兰使馆通知、中国政府网 · as_of 2026-11-27</pre></div>
+<details class="fold rv"><summary>查看 3 个 MCP 独立端点与工具详情（/visa · /cost · /credentials）</summary>
+<div class="fold-body">
+<div class="mcps" style="margin-top:0">
+<div class="mcp"><div class="k">/mcp/visa</div><h4>签证与入境政策查询</h4>
+<p>按国籍和停留天数，列出单方面免签、互免协定、240 小时过境、海南 30 天与签证等入境方式，并提示就医目的与政策到期风险。</p>
+<ul><li>visa_entry_options</li><li>visa_policy_sources</li></ul><code>{MCP_URL}/visa</code></div>
+<div class="mcp"><div class="k">/mcp/cost</div><h4>费用预估与比价</h4>
+<p>不含任何价格数据。按方向列出该问的费用项，用书面报价算出区间，逐项对比多份报价并标出漏项与混用币种。</p>
+<ul><li>cost_checklist</li><li>cost_estimate</li><li>compare_quotes</li></ul><code>{MCP_URL}/cost</code></div>
+<div class="mcp"><div class="k">/mcp/credentials</div><h4>医生与机构资质核验</h4>
+<p>查 NEXA 知识库（榜单来源、年份、核实日期），并给出国家卫健委执业医师查询、机构名单与国家药监局官方核验路径。</p>
+<ul><li>credential_lookup</li><li>verification_guide</li></ul><code>{MCP_URL}/credentials</code></div>
+</div></div></details>
 </div></section>
-
-<section class="block"><div class="wrap">
-<div class="split">
-<div class="rv"><div class="kicker" data-i18n="start_kicker">Get started · Zero-install &amp; CLI</div>
-<h2 class="title" data-i18n="start_title">两分钟接入，顾问变专家团。</h2>
-<ol class="steps">
-<li><b>非技术从业者（零安装）</b>直接使用 Claude Project 或 ChatGPT Custom GPT 模板，连上免登录 MCP 即可对话。</li>
-<li><b>开发者与 AI Agent</b>一行命令接入 MCP，或直接读取 <code>/llms-full.txt</code> 与 <code>/skills.json</code>。</li>
-<li><b>拿到可复核的结果</b>每条医院与政策信息都带官方来源与核实日期，每次提交自动通过 CI 校验。</li>
-</ol></div>
-<div class="term rv"><div class="bar"><i></i><i></i><i></i><span>nexa-skills — 示例会话 example</span></div><pre>{term}</pre></div>
-</div>
-<div class="tpl-grid rv">
-  <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4>Claude Project 模板 →</h4><p>无需命令行，2 分钟在 Claude.ai 启用全部 Skills + 实时 MCP。</p></a>
-  <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">Zero-install · 02</div><h4>ChatGPT Custom GPT 模板 →</h4><p>复制系统指令并上传 llms-full.txt，面向全球跨境医疗顾问。</p></a>
-  <a class="tpl" href="guides/index.html"><div class="k">Global · 03</div><h4>全球 8 国赴华就医指南 →</h4><p>阿联酋、沙特、俄罗斯、哈萨克斯坦、法、西、泰、美官方入境与医院指南。</p></a>
-</div>
-</div></section>
-
-<section class="block" id="data"><div class="wrap">
-<div class="kicker rv" data-i18n="data_kicker">Verified knowledge base</div>
-<h2 class="title rv" data-i18n="data_title">只收录有出处的数据。</h2>
-<p class="sub rv">{VERSION} 共 {total} 条医院记录，来自复旦大学医院管理研究所《2023 年度中国医院专科声誉排行榜》。查不到就说查不到，绝不凭记忆补充。</p>
-<div class="data"><div class="dirs">{''.join(dirs)}</div>
-<div class="panel rv"><h4>城市分布 · Top 10</h4><div class="sm">{len(ids)} 家医院分布在 {len(cities)} 座城市（按记录数）</div>
-<div class="bars">{bars}</div>
-<div class="src">来源：<a href="https://www.cn-healthcare.com/article/20241116/content-585244.html">复旦版 2023 年度中国医院专科声誉排行榜</a>（健康界经授权发布）· 核实日期 2026-11-27 · 排名仅反映该榜单评价，不代表推荐。</div></div>
-</div></div></section>
 
 <section class="block" style="padding-top:40px"><div class="wrap">
-<div class="kicker rv" data-i18n="prin_kicker">Principles</div>
-<h2 class="title rv" data-i18n="prin_title">专业，从边界开始。</h2>
-<p class="sub rv">直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。代码与数据变更均经过自动校验。</p>
-<div class="prin">
-<div class="rv"><div class="k">01 / SOURCED</div><h4>来源可溯</h4><p>医院与政策信息只用官方公开资料，逐条标注来源与核实日期。</p></div>
-<div class="rv"><div class="k">02 / BOUNDED</div><h4>守医学边界</h4><p>只做信息整理与流程支持，不诊断、不推荐治疗，以执业医生意见为准。</p></div>
-<div class="rv"><div class="k">03 / TRANSPARENT</div><h4>审核透明</h4><p>如实公开医学审核进度与数据新鲜度，不把未审核内容包装成临床定论。</p></div>
-<div class="rv"><div class="k">04 / OPEN</div><h4>开源署名</h4><p>代码 Apache-2.0，内容 CC BY 4.0，自由使用，署名 NEXA Longevity。</p></div>
-</div></div></section>
+<div class="kicker rv" data-i18n="start_kicker">Get started · Zero-install &amp; Global</div>
+<h2 class="title rv" data-i18n="start_title">两分钟接入，顾问变专家团。</h2>
+<p class="sub rv" style="margin-bottom:28px">面向非技术跨境医疗顾问提供零安装模板；面向全球高需求客源地提供 16 国官方就医指南与 6 大专科医院库。</p>
+<div class="tpl-grid rv" style="margin-top:0">
+  <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4>Claude Project 模板 →</h4><p>无需命令行，2 分钟在 Claude.ai 启用全部 Skills + 实时 MCP。</p></a>
+  <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">Zero-install · 02</div><h4>ChatGPT Custom GPT 模板 →</h4><p>复制系统指令并上传 llms-full.txt，面向全球跨境医疗顾问。</p></a>
+  <a class="tpl" href="guides/index.html"><div class="k">Global · 16 Countries</div><h4>全球 16 国赴华就医指南 →</h4><p>覆盖东盟、中亚、中东、欧亚等中国周边及友好国家官方入境与医院指南。</p></a>
+</div>
+<div class="tpl-grid rv" style="margin-top:14px">
+  <a class="tpl" href="specialties/index.html"><div class="k">Specialties · 6 Fields</div><h4>6 大专科参考医院库 →</h4><p>肿瘤、心脑血管、生殖、体检抗衰、骨科、医美 60 条核实记录。</p></a>
+  <a class="tpl" href="status.html"><div class="k">Transparency · Live</div><h4>系统状态与审核看板 →</h4><p>实时探测 MCP 延迟、7 天调用量与 NEXA Care 临床审核进度。</p></a>
+  <a class="tpl" href="llms-full.txt"><div class="k">AI-Native · llms.txt</div><h4>Agent 机器可读全量索引 →</h4><p>直接投喂给任何大模型或 Agent，一键理解全部 Skills 与 MCP。</p></a>
+</div>
 
-<section class="block" id="roadmap" style="padding-top:40px"><div class="wrap">
-<div class="kicker rv" data-i18n="road_kicker">Roadmap</div>
-<h2 class="title rv" data-i18n="road_title">这只是开始。</h2>
-<div class="road three" style="margin-top:40px">
-<div class="ver rv"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
+<details class="fold rv"><summary>开发者 CLI 接入步骤与示例会话</summary>
+<div class="fold-body">
+<div class="split">
+<div>
+<ol class="steps">
+<li><b>一行接入实时 MCP</b>免登录，或绑定注册 Key 解锁机构配额与用量统计。</li>
+<li><b>克隆全部 Skills</b>放进 Claude Code、Cursor 或任何支持 Agent Skills 的工具。</li>
+<li><b>拿到可复核的结果</b>每条信息均带官方来源与核实日期，CI 自动校验。</li>
+</ol></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>nexa-skills — 示例会话 example</span></div><pre>{term}</pre></div>
+</div></div></details>
+</div></section>
+
+<section class="block" id="data" style="padding-top:40px"><div class="wrap">
+<div class="kicker rv" data-i18n="data_kicker">Verified knowledge base &amp; governance</div>
+<h2 class="title rv" data-i18n="data_title">只收录有出处的数据。</h2>
+<p class="sub rv" style="margin-bottom:20px">{VERSION} 共 {total} 条医院记录（{len(ids)} 家医院 · {len(cities)} 座城市），取自复旦版《2023 年度中国医院专科声誉排行榜》；直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。</p>
+
+<details class="fold rv"><summary>展开 6 大专科 {len(ids)} 家医院明细与城市分布图表</summary>
+<div class="fold-body">
+<div class="data"><div class="dirs">{''.join(dirs)}</div>
+<div class="panel"><h4>城市分布 · Top 10</h4><div class="sm">{len(ids)} 家医院分布在 {len(cities)} 座城市（按记录数）</div>
+<div class="bars">{bars}</div>
+<div class="src">来源：<a href="https://www.cn-healthcare.com/article/20241116/content-585244.html">复旦版 2023 年度中国医院专科声誉排行榜</a>（健康界经授权发布）· 核实日期 2026-11-27 · 排名仅反映该榜单评价，不代表推荐。</div></div>
+</div></div></details>
+
+<details class="fold rv" id="roadmap"><summary>查看医学边界原则与 v0.1–v0.3 演进路线图</summary>
+<div class="fold-body">
+<div class="prin">
+<div><div class="k">01 / SOURCED</div><h4>来源可溯</h4><p>医院与政策信息只用官方公开资料，逐条标注来源与核实日期。</p></div>
+<div><div class="k">02 / BOUNDED</div><h4>守医学边界</h4><p>只做信息整理与流程支持，不诊断、不推荐治疗，以执业医生意见为准。</p></div>
+<div><div class="k">03 / TRANSPARENT</div><h4>审核透明</h4><p>如实公开医学审核进度与数据新鲜度，不把未审核内容包装成临床定论。</p></div>
+<div><div class="k">04 / OPEN</div><h4>开源署名</h4><p>代码 Apache-2.0，内容 CC BY 4.0，自由使用，署名 NEXA Longevity。</p></div>
+</div>
+<div class="road three" style="margin-top:24px">
+<div class="ver"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
 <li>8 个 P0 Skills</li><li>6 个方向 {total} 条医院记录，全部注明来源</li><li>医学术语表、开发规范与自动校验</li></ul></div>
-<div class="ver now rv"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
-<li>{len(skills)} 个 Skills 覆盖全旅程五阶段</li><li>3 个实时 MCP + 在线 Playground + Agent 可读端点</li><li>5 语种切换（中 / 英 / 阿 RTL / 俄 / 西）与 8 国就医指南</li><li>零安装 Claude / Custom GPT 模板与透明度看板</li></ul></div>
-<div class="ver rv"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
-<li>医疗类 Skills 医学审核与医生目录 MCP 对接</li><li>中医方向、脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>法语、繁体中文与更多国家就医指南</li></ul></div>
-</div></div></section>
+<div class="ver now"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
+<li>{len(skills)} 个 Skills + 交互式旅程回放</li><li>3 个实时 MCP + 在线 Playground + 轻量注册 Key</li><li>5 语种切换（含阿语 RTL）+ 16 国就医指南 + 6 专科页</li><li>零安装模板 + Agent 机器可读端点与 JSON-LD</li></ul></div>
+<div class="ver"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
+<li>医疗类 Skills 医学审核与 NEXA Care 医生目录 MCP 对接</li><li>中医方向、脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>更多周边及友好国家指南与语种</li></ul></div>
+</div></div></details>
+</div></section>
 
 <section class="block" style="padding-top:20px"><div class="wrap"><div class="band rv">
 <h2 data-i18n="cta_title">一起定义跨境医疗的标准</h2>
@@ -1070,8 +1089,28 @@ def index_page(skills, by_dir, cities, ids):
 <p style="margin-top:18px;font-size:13px;color:var(--dim)">海外社群：GitHub Discussions · <a href="{LINKEDIN_URL}" style="color:var(--teal)">NEXA LinkedIn</a> · 国内微信交流群筹建中</p>
 </div></div></section>
 """
+    home_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": "NEXA Medical Travel Skills",
+                "url": f"{SITE_URL}/",
+                "description": "Open-source AI Skills and free read-only MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.",
+                "inLanguage": ["zh-CN", "en", "ar", "ru", "es"],
+                "publisher": {"@type": "Organization", "name": "NEXA Longevity", "url": "https://nxlongevity.com", "sameAs": [REPO, LINKEDIN_URL]},
+            },
+            {
+                "@type": "WebAPI",
+                "name": "NEXA Medical Travel MCP",
+                "url": MCP_URL,
+                "documentation": f"{SITE_URL}/.well-known/mcp.json",
+                "provider": {"@type": "Organization", "name": "NEXA Longevity", "url": "https://nxlongevity.com"},
+            },
+        ],
+    }
     return shell("NEXA Skills · 跨境医疗旅游 Skills 库 | AI Skills for medical travel to China",
-                 "Open-source AI Skills & live MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", body, 0, with_i18n=True)
+                 "Open-source AI Skills & live MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", body, 0, with_i18n=True, canonical=f"{SITE_URL}/", json_ld=home_ld)
 
 
 def status_page(skills, by_dir, ids):
@@ -1214,8 +1253,9 @@ def write_machine_files(skills, by_dir, ids):
         f"- Full catalog for LLMs: {SITE_URL}/llms-full.txt",
         f"- Skills JSON manifest: {SITE_URL}/skills.json",
         f"- MCP discovery card: {SITE_URL}/.well-known/mcp.json",
-        f"- Live MCP endpoint (Streamable HTTP, no auth): {MCP_URL}",
-        f"- Country medical travel guides: {SITE_URL}/guides/index.html",
+        f"- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): {MCP_URL}",
+        f"- Country medical travel guides ({len(GUIDE_COUNTRIES)} countries): {SITE_URL}/guides/index.html",
+        f"- Specialty hospital directories (6 specialties): {SITE_URL}/specialties/index.html",
         f"- Status & data freshness: {SITE_URL}/status.html",
         "",
         "## Zero-Install Templates",
@@ -1230,14 +1270,18 @@ def write_machine_files(skills, by_dir, ids):
     (OUT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 
     # 4. /llms-full.txt
+    active_dirs = [d for d in DIRECTIONS if by_dir.get(d[0])]
     full = list(llms)
     full.extend([
         "",
-        "## Country Medical Travel Guides",
+        f"## Country Medical Travel Guides ({len(GUIDE_COUNTRIES)})",
     ] + [f"- {g['country']} ({g['native']}): {SITE_URL}/guides/{g['slug']}.html" for g in GUIDE_COUNTRIES] + [
         "",
+        f"## Specialty Hospital Directories ({len(active_dirs)})",
+    ] + [f"- {en} ({zh}): {SITE_URL}/specialties/{key}.html" for key, zh, en, _ in active_dirs] + [
+        "",
         "## Live MCP Tools",
-        f"Endpoint: `{MCP_URL}` (POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth)",
+        f"Endpoint: `{MCP_URL}` (POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth; optional `Authorization: Bearer <key>`)",
         "- `visa_entry_options(nationality, stay_days?, entry_date?, purpose?, passport_type?, destination_province?, onward_ticket?)`",
         "- `visa_policy_sources()`",
         "- `cost_checklist(direction)`",
@@ -1257,7 +1301,10 @@ def write_machine_files(skills, by_dir, ids):
         f"{SITE_URL}/",
         f"{SITE_URL}/status.html",
         f"{SITE_URL}/guides/index.html",
+        f"{SITE_URL}/specialties/index.html",
     ] + [f"{SITE_URL}/guides/{g['slug']}.html" for g in GUIDE_COUNTRIES] + [
+        f"{SITE_URL}/specialties/{key}.html" for key, _, _, _ in active_dirs
+    ] + [
         f"{SITE_URL}/skills/{s['name']}.html" for s in skills
     ]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -1296,14 +1343,14 @@ def guides_index_page(visa):
 <section class="doc-hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">NEXA Skills</a> / Global Country Guides</div>
 <h1>全球赴华就医<span class="grad">国家指南</span></h1>
-<div class="en">Sourced China Medical Travel &amp; Entry Guides · Verified as of {esc(visa["as_of"])}</div>
-<p class="desc">面向全球高需求跨境医疗客源地的结构化指南：每页直接由已核实的 <code>mcp/data/visa.json</code> 与 <code>data/hospitals/</code> 自动生成，全部标注官方来源与核实日期，绝不凭记忆推测。</p>
+<div class="en">{len(GUIDE_COUNTRIES)} Sourced China Medical Travel &amp; Entry Guides · Verified as of {esc(visa["as_of"])}</div>
+<p class="desc">重点覆盖中国周边邻国、东盟、中亚、中东及友好国家的结构化赴华就医指南：每页直接由已核实的 <code>mcp/data/visa.json</code> 与 <code>data/hospitals/</code> 自动生成，全部标注官方来源与核实日期。</p>
 </div></section>
 <section class="block" style="padding:48px 0 80px"><div class="wrap">
 <div class="guide-grid">{"".join(cards)}</div>
 </div></section>"""
-    return shell("China Medical Travel Guides by Country | NEXA Skills",
-                 "Sourced China medical travel entry policy and hospital guides for UAE, Saudi Arabia, Russia, Kazakhstan, France, Spain, Thailand, and US citizens.", body, 1)
+    return shell(f"China Medical Travel Guides ({len(GUIDE_COUNTRIES)} Countries) | NEXA Skills",
+                 "Sourced China medical travel entry policy and hospital guides for Singapore, Malaysia, Thailand, Indonesia, Vietnam, UAE, Saudi Arabia, Qatar, Russia, Kazakhstan, Uzbekistan, Belarus, Australia, France, Spain, and US citizens.", body, 1, canonical=f"{SITE_URL}/guides/index.html")
 
 
 def guide_country_page(g, visa, by_dir):
@@ -1314,10 +1361,12 @@ def guide_country_page(g, visa, by_dir):
     m_map = {x["country"]: x for x in visa["mutual_exemption_ordinary"]}
     routes = []
     used_src_ids = set()
+    faq_answer = f"As of {as_of}, {c} citizens should check official Chinese embassy visa requirements for planned medical treatment."
 
     if c in m_map:
         m = m_map[c]
         used_src_ids.add(m["source"])
+        faq_answer = f"As of {as_of}, {c} holds a mutual visa exemption agreement with China for ordinary passports (in force since {m['in_force_since']}). Always confirm with the Chinese embassy whether planned hospitalisation or longer treatment requires a dedicated visa."
         routes.append(
             f'<div class="route-box hi"><h3>Mutual Visa Exemption (Ordinary Passport) · 普通护照互免签证</h3>'
             f'<p>In force since <b>{esc(m["in_force_since"])}</b>. {esc(m["max_days_note"])}</p>'
@@ -1327,12 +1376,14 @@ def guide_country_page(g, visa, by_dir):
         u = u_map[c]
         used_src_ids.add(u["source"])
         purposes = ", ".join(u.get("purposes", []))
+        faq_answer = f"As of {as_of}, {c} is eligible for China's unilateral {u['max_days']}-day visa-free policy (valid until {u['valid_until']}), but published purposes ({purposes}) do not explicitly list medical treatment; applying for a visa is advised for planned clinical care."
         routes.append(
             f'<div class="route-box hi"><h3>Unilateral Visa-Free Policy · 单方面免签（最长 {u["max_days"]} 天）</h3>'
             f'<p>Valid until <b>{esc(u["valid_until"])}</b>. Published eligible purposes: <code>{esc(purposes)}</code>.</p>'
             f'<p style="margin-top:8px;color:#ffb86b">⚠ Medical-trip risk: Published unilateral visa-free purposes do not explicitly list medical treatment, and trips crossing {esc(u["valid_until"])} require confirming policy renewal or applying for a visa in advance.</p></div>'
         )
     if not routes:
+        faq_answer = f"As of {as_of}, {c} is not on China's unilateral or ordinary-passport mutual visa-exemption lists in this dataset. Citizens should apply for a visa with hospital invitation documents (or verify 240-hour transit eligibility for short stopovers)."
         routes.append(
             f'<div class="route-box warn"><h3>Visa Required · 需提前申办赴华签证</h3>'
             f'<p>{esc(c)} is not listed on China\'s unilateral or ordinary-passport mutual visa-exemption lists in this dataset (as of {esc(as_of)}). Apply for an appropriate visa via the Chinese embassy, consulate, or official Visa Application Service Center with hospital invitation documents.</p></div>'
@@ -1361,9 +1412,26 @@ def guide_country_page(g, visa, by_dir):
         if not recs:
             continue
         top3 = " · ".join(f'{esc(r["name_zh"])} ({esc(r["city"])})' for r in recs[:3])
-        hosp_rows.append(f'<tr><td><b>{esc(en)}</b><br><span style="color:var(--dim);font-size:12px">{esc(zh)}</span></td><td>{top3}</td></tr>')
+        hosp_rows.append(f'<tr><td><a href="../specialties/{key}.html" style="color:var(--teal);text-decoration:none"><b>{esc(en)}</b></a><br><span style="color:var(--dim);font-size:12px">{esc(zh)}</span></td><td>{top3}</td></tr>')
 
     mcp_prompt = f'Use NEXA MCP ({MCP_URL}) tool visa_entry_options for nationality "{c}" (purpose: medical) and help prepare a cross-border medical travel checklist for China.'
+    guide_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "name": f"Medical Travel to China for {c} Citizens",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f"Do {c} citizens need a visa for medical travel to China?",
+                "acceptedAnswer": {"@type": "Answer", "text": faq_answer},
+            },
+            {
+                "@type": "Question",
+                "name": "How can AI agents verify China entry policies and hospital credentials?",
+                "acceptedAnswer": {"@type": "Answer", "text": f"Connect to the free read-only NEXA Medical Travel MCP server at {MCP_URL} (tools: visa_entry_options, credential_lookup, cost_checklist)."},
+            },
+        ],
+    }
     body = f"""
 <section class="doc-hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html">Country Guides</a> / {esc(c)}</div>
@@ -1381,7 +1449,7 @@ def guide_country_page(g, visa, by_dir):
 {"".join(routes)}
 
 <h2 class="title" style="font-size:30px;margin-top:56px">2. Verified Top Hospitals by Specialty · 六大专科参考医院</h2>
-<p class="sub" style="margin-bottom:16px">Top 3 per specialty from Fudan 2023 Hospital Specialty Reputation Ranking (60 records across 51 hospitals in <code>data/hospitals/</code>). Rankings reflect the published list, not a clinical recommendation.</p>
+<p class="sub" style="margin-bottom:16px">Top 3 per specialty from Fudan 2023 Hospital Specialty Reputation Ranking (60 records across 51 hospitals). Click any specialty for the full sourced Top 10 list.</p>
 <table class="tbl"><thead><tr><th>Specialty</th><th>Reference Hospitals (Top 3 in dataset)</th></tr></thead><tbody>{"".join(hosp_rows)}</tbody></table>
 
 <h2 class="title" style="font-size:30px;margin-top:56px">3. Recommended NEXA Skills for This Trip · 推荐调用的 Skills</h2>
@@ -1395,7 +1463,81 @@ def guide_country_page(g, visa, by_dir):
 <ul style="color:var(--muted);line-height:1.9">{"".join(src_items)}</ul>
 </div></section>"""
     return shell(f"Medical Travel to China for {c} Citizens ({g['zh']}) | NEXA Skills",
-                 f"Verified China entry policy, visa risks, and reference hospitals for {c} citizens traveling to China for medical care (as of {as_of}).", body, 1)
+                 f"Verified China entry policy, visa risks, and reference hospitals for {c} citizens traveling to China for medical care (as of {as_of}).", body, 1, canonical=f"{SITE_URL}/guides/{g['slug']}.html", json_ld=guide_ld)
+
+
+def specialties_index_page(by_dir):
+    cards = []
+    for key, zh, en, spec in DIRECTIONS:
+        recs = by_dir.get(key)
+        if not recs:
+            continue
+        cities = sorted({r["city"] for r in recs})
+        cards.append(
+            f'<a class="guide-card" href="{key}.html">'
+            f'<div class="top"><span class="reg">{len(recs)} Hospitals</span><span class="tag">{esc(spec or "")}</span></div>'
+            f'<h3>{esc(en)}</h3><div class="nat">{esc(zh)}</div>'
+            f'<p>Top {len(recs)} sourced Chinese hospitals across {", ".join(cities[:4])}{"…" if len(cities) > 4 else ""} (Fudan 2023 Ranking).</p>'
+            f'<div class="go">查看全部 {len(recs)} 家参考医院 →</div></a>'
+        )
+    body = f"""
+<section class="doc-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / Specialties</div>
+<h1>中国六大专科<span class="grad">参考医院目录</span></h1>
+<div class="en">Verified Chinese Specialty Hospital Directories · Fudan 2023 Ranking</div>
+<p class="desc">全部记录取自公开权威榜单并逐条标注官方出处与核实日期，供国际患者与跨境医疗顾问参考，不构成临床推荐。</p>
+</div></section>
+<section class="block" style="padding:48px 0 80px"><div class="wrap">
+<div class="guide-grid">{"".join(cards)}</div>
+</div></section>"""
+    return shell("China Specialty Hospital Directories (6 Specialties) | NEXA Skills",
+                 "Verified Chinese hospital directories across oncology, cardio-cerebrovascular, reproductive medicine, check-ups & longevity, orthopedics, and medical aesthetics.", body, 1, canonical=f"{SITE_URL}/specialties/index.html")
+
+
+def specialty_page(key, zh, en, spec, recs):
+    rows = []
+    ld_items = []
+    for r in recs:
+        rank = r["ranking"]["rank"]
+        name_en = r.get("name_en") or ""
+        src_url = r.get("source_url") or ""
+        ver = str(r.get("verified_on") or "")
+        rows.append(
+            f'<tr><td class="mono">#{rank:02d}</td>'
+            f'<td><b>{esc(r["name_zh"])}</b><br><span style="color:var(--dim);font-size:12.5px">{esc(name_en)}</span></td>'
+            f'<td>{esc(r["city"])}</td><td class="mono">{esc(r.get("type",""))}</td>'
+            f'<td class="mono"><a href="{esc(src_url)}" style="color:var(--teal)">Source</a> · {esc(ver)}</td></tr>'
+        )
+        ld_items.append({"@type": "ListItem", "position": rank, "name": f'{r["name_zh"]} ({name_en})' if name_en else r["name_zh"]})
+    prompt = f'Use NEXA MCP ({MCP_URL}) tool cost_checklist(direction="{key}") and credential_lookup to prepare a sourced {en.lower()} care plan in China.'
+    spec_ld = {
+        "@context": "https://schema.org",
+        "@type": "MedicalWebPage",
+        "name": f"Top Chinese {en} Hospitals ({zh}) — Sourced Reference List",
+        "url": f"{SITE_URL}/specialties/{key}.html",
+        "mainEntity": {"@type": "ItemList", "itemListElement": ld_items},
+    }
+    body = f"""
+<section class="doc-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html">Specialties</a> / {esc(key)}</div>
+<h1>China <span class="grad">{esc(en)}</span> Hospitals</h1>
+<div class="en">{esc(zh)} · 复旦版 2023 年度专科声誉排行榜「{esc(spec or "")}」Top {len(recs)}</div>
+<p class="desc">本页列出 NEXA 开源知识库 <code>data/hospitals/{esc(key)}.yaml</code> 中的 {len(recs)} 条已核实医院记录。排名仅反映原榜单评价，不构成医疗推荐；医疗决定请咨询执业医生。</p>
+<div class="copy-row" style="margin-top:20px">
+  <a class="btn primary" href="../index.html#playground">⚡ Live MCP Playground →</a>
+  <button type="button" class="copy-btn" data-copy="{esc(prompt)}">复制 AI 专科费用清单提示词</button>
+</div>
+</div></section>
+<section class="block" style="padding:48px 0 80px"><div class="wrap">
+<table class="tbl"><thead><tr><th>Rank</th><th>Hospital</th><th>City</th><th>Type</th><th>Source &amp; Verified</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<div class="tpl-grid" style="margin-top:36px">
+  <a class="tpl" href="../skills/hospital-lookup.html"><div class="k">Skill · Lookup</div><h4>Hospital &amp; Doctor Lookup →</h4><p>按城市、专科与类型筛选已核实医院档案。</p></a>
+  <a class="tpl" href="../skills/cost-estimate.html"><div class="k">Skill · MCP</div><h4>Cost Estimate &amp; Quote Check →</h4><p>用 MCP 检查该专科常见费用项与报价漏项。</p></a>
+  <a class="tpl" href="../guides/index.html"><div class="k">Global · 16 Countries</div><h4>16 国赴华入境指南 →</h4><p>查看不同国籍的免签/签证政策与就医风险。</p></a>
+</div>
+</div></section>"""
+    return shell(f"Top Chinese {en} Hospitals ({zh}) | NEXA Skills",
+                 f"Sourced list of top {len(recs)} Chinese {en.lower()} hospitals from Fudan 2023 ranking with official sources, verified dates, and MCP tools.", body, 1, canonical=f"{SITE_URL}/specialties/{key}.html", json_ld=spec_ld)
 
 
 def main():
@@ -1403,6 +1545,7 @@ def main():
         shutil.rmtree(OUT)
     (OUT / "skills").mkdir(parents=True)
     (OUT / "guides").mkdir(parents=True)
+    (OUT / "specialties").mkdir(parents=True)
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
     (OUT / "CNAME").write_text("skills.nxlongevity.com\n")
     (OUT / ".nojekyll").write_text("")
@@ -1414,10 +1557,17 @@ def main():
     (OUT / "guides" / "index.html").write_text(guides_index_page(visa), encoding="utf-8")
     for g in GUIDE_COUNTRIES:
         (OUT / "guides" / f'{g["slug"]}.html').write_text(guide_country_page(g, visa, by_dir), encoding="utf-8")
+    (OUT / "specialties" / "index.html").write_text(specialties_index_page(by_dir), encoding="utf-8")
+    spec_count = 0
+    for key, zh, en, spec in DIRECTIONS:
+        recs = by_dir.get(key)
+        if recs:
+            (OUT / "specialties" / f"{key}.html").write_text(specialty_page(key, zh, en, spec, recs), encoding="utf-8")
+            spec_count += 1
     (OUT / "index.html").write_text(index_page(skills, by_dir, cities, ids), encoding="utf-8")
     (OUT / "status.html").write_text(status_page(skills, by_dir, ids), encoding="utf-8")
     write_machine_files(skills, by_dir, ids)
-    print(f"Built {len(skills)} skill pages, {len(GUIDE_COUNTRIES)} country guides, status.html, sitemap, machine endpoints, {sum(len(v) for v in by_dir.values())} records, {len(ids)} hospitals")
+    print(f"Built {len(skills)} skill pages, {len(GUIDE_COUNTRIES)} country guides, {spec_count} specialty pages, status.html, sitemap, machine endpoints, {sum(len(v) for v in by_dir.values())} records, {len(ids)} hospitals")
 
 
 if __name__ == "__main__":
