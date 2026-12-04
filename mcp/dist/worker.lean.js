@@ -3,7 +3,37 @@ const PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"];
 const DISCLAIMER =
 "Information only, not medical, legal or immigration advice. Verify with the official source before acting. 仅供参考，以官方与执业医生意见为准。";
 const SITE = "https://skills.nxlongevity.com";
+const TERMS_URL = "https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md";
 const CARE_ORIGIN = "https://care.nxlongevity.com";
+const careCache = new Map();
+async function careGet(env, path, params) {
+const base = env && typeof env.CARE_MCP_BASE === "string" ? env.CARE_MCP_BASE.trim() : "";
+if (!base) return null;
+let u;
+try {
+u = new URL(base.replace(/\/+$/, "") + path);
+} catch (_) {
+return { error: "care_unavailable" };
+}
+for (const [k, v] of Object.entries(params || {})) {
+if (v !== undefined && v !== null && v !== "") u.searchParams.set(k, String(v));
+}
+const key = u.toString();
+const hit = careCache.get(key);
+if (hit && Date.now() - hit.at < 300000) return hit.body;
+try {
+const r = await fetch(key, {
+headers: { Accept: "application/json", "X-NEXA-Client": "nexa-mcp/" + SERVER.version },
+cf: { cacheTtl: 300 },
+});
+if (!r.ok) return { error: "care_unavailable", status: r.status };
+const body = await r.json();
+careCache.set(key, { at: Date.now(), body });
+return body;
+} catch (_) {
+return { error: "care_unavailable" };
+}
+}
 const DATA_URL = "https://raw.githubusercontent.com/NEXALongevity/skillset/main/mcp/dist/data.json";
 let DATA = globalThis.__NEXA_DATA || null;
 let loadedAt = 0;
@@ -220,6 +250,169 @@ return url
 ? { status: "available", application_url: url, next: "Submit the application in NEXA Care. NEXA reviews requests before granting access." }
 : { status: "unavailable", application_url: null, next: "Applications are not currently available. Contact NEXA to discuss access." };
 }
+const DIRECTIONS = [
+"oncology",
+"cardio-cerebrovascular",
+"reproductive",
+"checkup-longevity",
+"tcm",
+"hematology",
+"orthopedics",
+"aesthetics",
+];
+const CONSULT_LOCALES = ["en", "zh", "id", "ar", "fr", "es", "ru"];
+function consultLink(lang) {
+const u = new URL("/start", CARE_ORIGIN);
+u.searchParams.set("lang", CONSULT_LOCALES.includes(lang) ? lang : "en");
+u.searchParams.set("source", "nexa-mcp");
+u.searchParams.set("medium", "mcp");
+return u.toString();
+}
+function snapshotHospitals(a) {
+const q = norm(a.query);
+const city = norm(a.city);
+const dir = a.direction ? norm(a.direction).replace(/ /g, "-") : null;
+if (dir && !DIRECTIONS.includes(dir)) {
+throw new Error(`Unknown direction '${a.direction}'. Use one of: ${DIRECTIONS.join(", ")}`);
+}
+const byId = new Map();
+for (const h of DATA.hospitals) {
+const cur = byId.get(h.id);
+if (!cur) {
+byId.set(h.id, {
+...h,
+directions: [...(h.directions || [])],
+rankings: h.ranking ? [h.ranking] : [],
+strengths: [...(h.strengths || [])],
+});
+continue;
+}
+for (const d of h.directions || []) if (!cur.directions.includes(d)) cur.directions.push(d);
+if (h.ranking) cur.rankings.push(h.ranking);
+for (const s of h.strengths || []) if (!cur.strengths.includes(s)) cur.strengths.push(s);
+}
+let rows = [...byId.values()];
+if (dir) rows = rows.filter((h) => h.directions.includes(dir));
+if (city) rows = rows.filter((h) => norm(h.city).includes(city) || norm(h.province).includes(city));
+if (a.type) rows = rows.filter((h) => norm(h.type) === norm(a.type));
+if (q) {
+rows = rows.filter(
+(h) =>
+norm(h.name_zh).includes(q) ||
+norm(h.name_en).includes(q) ||
+norm(h.id).includes(q) ||
+h.strengths.some((s) => norm(s).includes(q)),
+);
+}
+const bestRank = (h) => {
+const ranks = h.rankings.map((r) => r.rank).filter((n) => typeof n === "number");
+return ranks.length ? Math.min(...ranks) : 999;
+};
+rows.sort((x, y) => bestRank(x) - bestRank(y) || String(x.id).localeCompare(String(y.id)));
+const limit = Math.max(1, Math.min(50, Number(a.limit || 10)));
+return rows.slice(0, limit).map((h) => ({
+id: h.id,
+name_zh: h.name_zh,
+name_en: h.name_en,
+city: h.city,
+province: h.province || null,
+type: h.type,
+directions: h.directions,
+rankings: h.rankings,
+strengths: h.strengths,
+source_list: h.source_list,
+source_url: h.source_url,
+verified_on: h.verified_on,
+}));
+}
+async function hospitalSearch(a, env) {
+const dir = a.direction ? norm(a.direction).replace(/ /g, "-") : undefined;
+if (dir && !DIRECTIONS.includes(dir)) {
+throw new Error(`Unknown direction '${a.direction}'. Use one of: ${DIRECTIONS.join(", ")}`);
+}
+const locale = CONSULT_LOCALES.includes(a.locale) ? a.locale : "en";
+const care = await careGet(env, "/records", {
+kind: "institution",
+locale,
+q: a.query,
+city: a.city,
+direction: dir,
+limit: a.limit || 10,
+});
+if (care && !care.error && Array.isArray(care.items)) {
+return {
+data_source: "NEXA Care",
+license: "NEXA MCP Terms of Use (not CC BY)",
+terms: TERMS_URL,
+as_of: care.asOf || null,
+count: care.items.length,
+truncated: Boolean(care.truncated),
+results: care.items,
+consult: consultLink(locale),
+disclaimer: DISCLAIMER,
+};
+}
+const results = snapshotHospitals(a);
+return {
+data_source: "NEXA open knowledge base (snapshot)",
+license: "CC BY 4.0 — attribution: NEXA Longevity",
+as_of: DATA.hospitals_as_of,
+count: results.length,
+results,
+care_status: care && care.error ? "NEXA Care directory temporarily unavailable; returned open snapshot." : "NEXA Care live directory not yet enabled on this endpoint; returned 8-center open snapshot.",
+consult: consultLink(locale),
+disclaimer: DISCLAIMER,
+};
+}
+async function doctorSearch(a, env) {
+const dir = a.direction ? norm(a.direction).replace(/ /g, "-") : undefined;
+if (dir && !DIRECTIONS.includes(dir)) {
+throw new Error(`Unknown direction '${a.direction}'. Use one of: ${DIRECTIONS.join(", ")}`);
+}
+const locale = CONSULT_LOCALES.includes(a.locale) ? a.locale : "en";
+const care = await careGet(env, "/records", {
+kind: "doctor",
+locale,
+q: a.query,
+direction: dir,
+city: a.city,
+hospital: a.hospital,
+});
+if (care && !care.error && Array.isArray(care.items)) {
+return {
+data_source: "NEXA Care",
+license: "NEXA MCP Terms of Use (not CC BY)",
+terms: TERMS_URL,
+as_of: care.asOf || null,
+count: care.items.length,
+truncated: Boolean(care.truncated),
+results: care.items,
+consult: consultLink(locale),
+disclaimer: DISCLAIMER,
+};
+}
+return {
+data_source: "NEXA Care",
+license: "NEXA MCP Terms of Use (not CC BY)",
+terms: TERMS_URL,
+count: 0,
+results: [],
+note: care && care.error
+? "NEXA Care doctor directory is temporarily unavailable. Request a matched specialist directly via NEXA Care."
+: "NEXA Care doctor directory is not yet enabled on this MCP endpoint. Doctor records are maintained exclusively in NEXA Care; submit a request via the consultation link for a matched specialist.",
+consult: consultLink(locale),
+disclaimer: DISCLAIMER,
+};
+}
+function nexaConsultation(a) {
+const lang = CONSULT_LOCALES.includes(a.language) ? a.language : "en";
+return {
+url: consultLink(lang),
+language: lang,
+privacy: "This MCP server does not collect, store or forward patient information. Enter case details only on https://care.nxlongevity.com.",
+disclaimer: DISCLAIMER,
+};
+}
 const S = (props, required = []) => ({ type: "object", properties: props, required, additionalProperties: false });
 const TOOLS = {
 visa_entry_options: { group: "visa", fn: visaEntryOptions, description: "List China entry routes that may apply (unilateral visa-free, mutual exemption, 240-hour transit, Hainan 30-day, visa) for a nationality and stay length, with official sources, as-of date and medical-trip risks.", inputSchema: S({ nationality: { type: "string", description: "Passport country, English or Chinese name" }, passport_type: { type: "string", enum: ["ordinary", "diplomatic", "service", "official"], default: "ordinary" }, stay_days: { type: "integer", minimum: 1, description: "Total days in China including recovery and buffer" }, entry_date: { type: "string", description: "YYYY-MM-DD" }, purpose: { type: "string", description: "medical / check-up / wellness / companion / tourism" }, onward_ticket: { type: "boolean", description: "Holds an interline ticket to a third country" }, destination_province: { type: "string" } }, ["nationality"]) },
@@ -228,10 +421,13 @@ cost_checklist: { group: "cost", fn: costChecklist, description: "List the cost 
 cost_estimate: { group: "cost", fn: costEstimate, description: "Compute a transparent low/high cost range from user-supplied or quoted amounts, with contingency, optional user-supplied FX, pending items and checklist gaps. Holds no price data.", inputSchema: S({ items: { type: "array", items: { type: "object", properties: { category: { type: "string", enum: ["medical", "travel", "service", "other"] }, name: { type: "string" }, amount: { type: "number" }, amount_min: { type: "number" }, amount_max: { type: "number" }, currency: { type: "string" }, source: { type: "string" } }, required: ["name"] } }, direction: { type: "string" }, stay_days: { type: "integer" }, contingency_pct: { type: "number", default: 15 }, fx: { type: "object", properties: { from: { type: "string" }, to: { type: "string" }, rate: { type: "number" }, date: { type: "string" } } } }, ["items"]) },
 compare_quotes: { group: "cost", fn: compareQuotes, description: "Compare two or more provider quotes item by item, showing gaps and different scopes.", inputSchema: S({ quotes: { type: "array", items: { type: "object", properties: { label: { type: "string" }, currency: { type: "string" }, items: { type: "array", items: { type: "object", properties: { name: { type: "string" }, amount: { type: "number" }, included: { type: "boolean" } }, required: ["name"] } } }, required: ["label", "items"] } }, direction: { type: "string" } }, ["quotes"]) },
 credential_lookup: { group: "credentials", fn: credentialLookup, description: "Look up a hospital in the NEXA knowledge base (public ranking source, year, verified date).", inputSchema: S({ name: { type: "string", description: "Hospital name, Chinese or English" }, direction: { type: "string" } }, ["name"]) },
+hospital_search: { group: "directory", fn: hospitalSearch, description: "Search Chinese hospitals by name, city, specialty direction or type. Served from NEXA Care when enabled, otherwise from the 8-center open NEXA knowledge base. Every result carries its source and verified date.", inputSchema: S({ query: { type: "string", description: "Hospital name or specialty, Chinese or English (optional)" }, city: { type: "string", description: "City or province" }, direction: { type: "string", enum: DIRECTIONS }, type: { type: "string", enum: ["public", "private", "foreign"] }, locale: { type: "string", enum: CONSULT_LOCALES, default: "en" }, limit: { type: "integer", minimum: 1, maximum: 50, default: 10 } }) },
+doctor_search: { group: "directory", fn: doctorSearch, description: "Search doctors in the NEXA Care directory by name, specialty direction, city or hospital. Only published doctors explicitly cleared for public MCP use are returned.", inputSchema: S({ query: { type: "string" }, direction: { type: "string", enum: DIRECTIONS }, city: { type: "string" }, hospital: { type: "string", description: "Hospital name or id" }, locale: { type: "string", enum: CONSULT_LOCALES, default: "en" } }) },
+nexa_consultation_link: { group: "directory", fn: nexaConsultation, description: "Return the NEXA Care page where a patient can request a doctor match, second opinion or treatment arrangement in China. Collects no patient data.", inputSchema: S({ language: { type: "string", enum: CONSULT_LOCALES, default: "en" } }) },
 verification_guide: { group: "credentials", fn: verificationGuide, description: "Return official channels (NHC physician registry, facility lists, NMPA drug/device database) and steps to verify a doctor, facility, aesthetic scope, drug or device.", inputSchema: S({ target_type: { type: "string", description: "doctor, nurse, facility, aesthetic_doctor, aesthetic_facility, drug, device (comma-separate several)" } }, ["target_type"]) },
 mcp_access_application: { group: "access", fn: accessApplication, description: "Get the NEXA Care application link for reviewed MCP access. Call only when the user wants to apply. Takes no applicant or patient information.", inputSchema: S({}) },
 };
-const ROUTES = { "/mcp": null, "/mcp/visa": "visa", "/mcp/cost": "cost", "/mcp/credentials": "credentials" };
+const ROUTES = { "/mcp": null, "/mcp/visa": "visa", "/mcp/cost": "cost", "/mcp/credentials": "credentials", "/mcp/directory": "directory" };
 const toolsFor = (group) => Object.entries(TOOLS).filter(([, t]) => !group || t.group === group);
 const MEM_USAGE = new Map(); // day -> { total, tools: { [name]: count } }
 const MEM_KEY_USAGE = new Map(); // `${keyId}:${month}` -> { id, org, tier, month, total, tools }
@@ -346,7 +542,7 @@ by_tool_7d: byTool,
 daily,
 };
 }
-function rpc(msg, group, env, ctx, auth = null) {
+async function rpc(msg, group, env, ctx, auth = null) {
 const { id, method, params = {} } = msg;
 const ok = (result) => ({ jsonrpc: "2.0", id, result });
 const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -357,13 +553,13 @@ return ok({ protocolVersion: pv, capabilities: { tools: { listChanged: false } }
 }
 case "ping": return ok({});
 case "tools/list":
-return ok({ tools: toolsFor(group).map(([name, t]) => ({ name, description: t.description, inputSchema: t.inputSchema, annotations: { readOnlyHint: true, openWorldHint: false } })) });
+return ok({ tools: toolsFor(group).map(([name, t]) => ({ name, description: t.description, inputSchema: t.inputSchema, annotations: { readOnlyHint: true, openWorldHint: t.group === "directory" } })) });
 case "tools/call": {
 const entry = toolsFor(group).find(([n]) => n === params.name);
 if (!entry) return fail(-32602, `Unknown tool: ${params.name}`);
 recordToolCall(entry[0], env, ctx, auth);
 try {
-const result = entry[1].fn(params.arguments || {}, env);
+const result = await entry[1].fn(params.arguments || {}, env);
 return ok({ content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result, isError: false });
 } catch (e) {
 return ok({ content: [{ type: "text", text: String(e.message || e) }], isError: true });
@@ -377,8 +573,21 @@ return method && method.startsWith("notifications/") ? null : fail(-32601, `Meth
 }
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
-function landing() {
-return json({ server: SERVER, endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", metrics: "/metrics", key_metrics: "/metrics/me" }, transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)", auth: "Optional Authorization: Bearer <key> for registered quota & usage tracking", tools: Object.keys(TOOLS), data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of }, docs: SITE + "/#mcp", source: "https://github.com/NEXALongevity/skillset/tree/main/mcp", license: "Code Apache-2.0; data CC BY 4.0 — attribution: NEXA Longevity", disclaimer: DISCLAIMER });
+function landing(env = {}) {
+const careEnabled = Boolean(env && typeof env.CARE_MCP_BASE === "string" && env.CARE_MCP_BASE.trim());
+return json({
+server: SERVER,
+endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", directory: "/mcp/directory", metrics: "/metrics", key_metrics: "/metrics/me" },
+transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)",
+auth: "Optional Authorization: Bearer <key> for registered quota & usage tracking",
+tools: Object.keys(TOOLS),
+data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of, care_directory: careEnabled ? "enabled" : "not enabled" },
+docs: SITE + "/#mcp",
+source: "https://github.com/NEXALongevity/skillset/tree/main/mcp",
+license: "Code Apache-2.0. Open knowledge-base data CC BY 4.0 (attribution: NEXA Longevity). NEXA Care directory results are provided under the MCP Terms of Use, not CC BY.",
+terms: TERMS_URL,
+disclaimer: DISCLAIMER,
+});
 }
 export async function handle(request, env = {}, ctx = null) {
 const url = new URL(request.url);
@@ -405,7 +614,7 @@ return target
 : json(accessApplication({}, env), 503);
 }
 try { await ensureData(); } catch (e) { return json({ error: String(e.message || e) }, 503); }
-if (path === "/" || path === "/health") return landing();
+if (path === "/" || path === "/health") return landing(env);
 if (!(path in ROUTES)) return json({ error: "Not found" }, 404);
 if (request.method === "GET") return new Response("This MCP endpoint does not offer an SSE stream. POST JSON-RPC messages.", { status: 405, headers: { Allow: "POST", ...CORS } });
 if (request.method === "DELETE") return new Response(null, { status: 204, headers: CORS });
@@ -429,10 +638,10 @@ apply_url: applicationUrl(env.MCP_ACCESS_APPLICATION_URL) || `${SITE}/#mcp`,
 }
 const group = ROUTES[path];
 if (Array.isArray(body)) {
-const out = body.map((m) => rpc(m, group, env, ctx, auth)).filter(Boolean);
+const out = (await Promise.all(body.map((m) => rpc(m, group, env, ctx, auth)))).filter(Boolean);
 return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
 }
-const res = rpc(body, group, env, ctx, auth);
+const res = await rpc(body, group, env, ctx, auth);
 return res ? json(res) : new Response(null, { status: 202, headers: CORS });
 }
 export default { fetch: handle };

@@ -10,14 +10,19 @@ A free, read-only [Model Context Protocol](https://modelcontextprotocol.io) serv
 | `/mcp/visa` | `visa_entry_options`, `visa_policy_sources` |
 | `/mcp/cost` | `cost_checklist`, `cost_estimate`, `compare_quotes` |
 | `/mcp/credentials` | `credential_lookup`, `verification_guide` |
+| `/mcp/directory` | `hospital_search`, `doctor_search`, `nexa_consultation_link` |
 
 ## What each server does, and does not do
 
-**Visa & entry policy.** Matches a nationality and stay length against China's unilateral visa-free list, the MFA mutual visa-exemption list (ordinary passports), the 240-hour transit and Hainan 30-day policies, and always returns "apply for a visa" as a fallback. Flags that published visa-free purposes do not list medical treatment, and warns when a stay crosses a policy end date. Data in [`data/visa.json`](data/visa.json), every entry linked to an official source, `as_of` 2026-11-27. Nationalities not in the dataset are reported as not covered, never guessed.
+**Visa & entry policy.** Matches a nationality and stay length against China's unilateral visa-free list, the MFA mutual visa-exemption list (ordinary passports), the 240-hour transit and Hainan 30-day policies, and always returns "apply for a visa" as a fallback. Flags that published visa-free purposes do not list medical treatment, and warns when a stay crosses a policy end date. Data in [`data/visa.json`](data/visa.json), every entry linked to an official source. Nationalities not in the dataset are reported as not covered, never guessed.
 
 **Cost estimate & quote comparison.** Holds **no prices**. It lists the cost items to ask about per direction, computes a low/high range from supplied amounts, and distinguishes priced, bundled, excluded, unpriced and missing items in comparisons. Listed totals exclude explicitly excluded items. Mixed currencies are flagged and kept separate.
 
 **Doctor & facility credential check.** Looks a hospital up in the NEXA knowledge base (public ranking source, year, verified date) and returns the official channels to verify a doctor, facility, aesthetic scope, drug or device (NHC physician registry, NHC facility lists, NMPA database). It does not perform the official lookup itself.
+
+**Hospital & doctor directory.** NEXA Care is the master database for doctors and hospitals. When the Worker has `CARE_MCP_BASE` set, `hospital_search` and `doctor_search` read Care's MCP view, which returns only published records cleared for public MCP use (public source or rights-holder permission). Until then, or if Care is unreachable, `hospital_search` falls back to the 8-center open snapshot in `data/hospitals` and `doctor_search` returns no results. Care results are covered by the [MCP Terms of Use](TERMS.md), not CC BY, and are never copied into this repository.
+
+**NEXA consultation link.** `nexa_consultation_link` returns the NEXA Care page where the patient submits their own request. This server never receives or forwards patient information.
 
 ## Connect
 
@@ -67,4 +72,4 @@ Public anonymous calls remain free without login. For registered partners (usage
 
 ## Licence
 
-Code Apache-2.0, data CC BY 4.0. Attribution: Based on NEXA Medical Travel Skills by NEXA Longevity (nxlongevity.com). Information only; not medical, legal or immigration advice.
+Code Apache-2.0; open knowledge-base data CC BY 4.0; NEXA Care directory results under the [MCP Terms of Use](TERMS.md). Attribution: Based on NEXA Medical Travel Skills by NEXA Longevity (nxlongevity.com). Information only; not medical, legal or immigration advice.

@@ -11,7 +11,7 @@ const init = await call("/mcp", { jsonrpc: "2.0", id: 0, method: "initialize", p
 assert.equal(init.result.serverInfo.name, "nexa-medical-travel");
 assert.equal(await call("/mcp", { jsonrpc: "2.0", method: "notifications/initialized" }), null);
 const all = await call("/mcp", { jsonrpc: "2.0", id: 2, method: "tools/list" });
-assert.equal(all.result.tools.length, 8);
+assert.equal(all.result.tools.length, 11);
 const visaOnly = await call("/mcp/visa", { jsonrpc: "2.0", id: 3, method: "tools/list" });
 assert.deepEqual(visaOnly.result.tools.map((t) => t.name), ["visa_entry_options", "visa_policy_sources"]);
 
@@ -146,5 +146,52 @@ const keyRes2 = await worker.fetch(new Request("https://x/mcp", {
   body: JSON.stringify({ jsonrpc: "2.0", id: 102, method: "tools/call", params: { name: "cost_checklist", arguments: { direction: "oncology" } } }),
 }), keyEnv);
 assert.equal(keyRes2.status, 429);
+
+// Directory tools: 8-center open snapshot (Care not enabled)
+const dirOnly = await call("/mcp/directory", { jsonrpc: "2.0", id: 201, method: "tools/list" });
+assert.deepEqual(dirOnly.result.tools.map((t) => t.name), ["hospital_search", "doctor_search", "nexa_consultation_link"]);
+let h = (await tool("hospital_search", { direction: "orthopedics", limit: 3 })).structuredContent;
+assert.equal(h.data_source, "NEXA open knowledge base (snapshot)");
+assert.equal(h.results.length, 3);
+assert.equal(Math.min(...h.results[0].rankings.map((r) => r.rank)), 1);
+h = (await tool("hospital_search", { direction: "hematology", limit: 3 })).structuredContent;
+assert.equal(h.results.length, 3);
+h = (await tool("hospital_search", { direction: "tcm", limit: 3 })).structuredContent;
+assert.equal(h.results.length, 3);
+h = (await tool("hospital_search", { query: "zhongshan-fudan" })).structuredContent;
+assert.equal(h.count, 1);
+assert.ok(h.results[0].directions.length >= 2, "merged across directions");
+assert.ok(h.consult.startsWith("https://care.nxlongevity.com/start?lang=en"));
+let d = (await tool("doctor_search", { direction: "oncology" })).structuredContent;
+assert.equal(d.count, 0);
+assert.ok(d.note.includes("not yet enabled"));
+const link = (await tool("nexa_consultation_link", { language: "ru" })).structuredContent;
+assert.ok(link.url.includes("lang=ru") && link.url.includes("source=nexa-mcp") && link.privacy.includes("does not collect"));
+assert.equal((await tool("hospital_search", { direction: "dental" })).isError, true);
+
+// Directory tools: NEXA Care enabled (mocked) + 503 fallback
+const realFetch = globalThis.fetch;
+const seen = [];
+globalThis.fetch = async (u) => {
+  seen.push(String(u));
+  return new Response(JSON.stringify({ items: [{ id: "c1", kind: "doctor", title: "Dr Test", exposure: "public_source" }], truncated: false, asOf: "2026-12-04" }), { status: 200 });
+};
+try {
+  const careEnv = { CARE_MCP_BASE: "https://care.example/api/china-health/v1/mcp" };
+  d = (await tool("doctor_search", { query: "test", direction: "oncology" }, "/mcp", careEnv)).structuredContent;
+  assert.equal(d.data_source, "NEXA Care");
+  assert.equal(d.results[0].title, "Dr Test");
+  assert.ok(seen[0].startsWith("https://care.example/api/china-health/v1/mcp/records?kind=doctor"));
+  globalThis.fetch = async () => new Response("down", { status: 503 });
+  h = (await tool("hospital_search", { city: "上海" }, "/mcp", careEnv)).structuredContent;
+  assert.equal(h.data_source, "NEXA open knowledge base (snapshot)");
+  assert.ok(h.care_status.includes("unavailable"));
+  const landingInfo = await (await worker.fetch(new Request("https://x/"), careEnv)).json();
+  assert.equal(landingInfo.endpoints.directory, "/mcp/directory");
+  assert.equal(landingInfo.data_as_of.care_directory, "enabled");
+  assert.ok(landingInfo.terms.includes("TERMS.md"));
+} finally {
+  globalThis.fetch = realFetch;
+}
 
 console.log("all MCP smoke tests passed");
