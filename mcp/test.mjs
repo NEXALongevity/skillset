@@ -182,6 +182,10 @@ try {
   assert.equal(d.data_source, "NEXA Care");
   assert.equal(d.results[0].title, "Dr Test");
   assert.ok(seen[0].startsWith("https://care.example/api/china-health/v1/mcp/records?kind=doctor"));
+  globalThis.fetch = async () => new Response(JSON.stringify({ items: [], truncated: false, asOf: "2026-12-05" }), { status: 200 });
+  h = (await tool("hospital_search", { city: "北京" }, "/mcp", careEnv)).structuredContent;
+  assert.equal(h.data_source, "NEXA open knowledge base (snapshot)");
+  assert.ok(h.count > 0 && h.care_status.includes("0 matching published institutions"));
   globalThis.fetch = async () => new Response("down", { status: 503 });
   h = (await tool("hospital_search", { city: "上海" }, "/mcp", careEnv)).structuredContent;
   assert.equal(h.data_source, "NEXA open knowledge base (snapshot)");

@@ -374,7 +374,7 @@ async function hospitalSearch(a, env) {
     direction: dir,
     limit: a.limit || 10,
   });
-  if (care && !care.error && Array.isArray(care.items)) {
+  if (care && !care.error && Array.isArray(care.items) && care.items.length > 0) {
     return {
       data_source: "NEXA Care",
       license: "NEXA MCP Terms of Use (not CC BY)",
@@ -388,13 +388,18 @@ async function hospitalSearch(a, env) {
     };
   }
   const results = snapshotHospitals(a);
+  const careEmpty = Boolean(care && !care.error && Array.isArray(care.items) && care.items.length === 0);
   return {
     data_source: "NEXA open knowledge base (snapshot)",
     license: "CC BY 4.0 — attribution: NEXA Longevity",
     as_of: DATA.hospitals_as_of,
     count: results.length,
     results,
-    care_status: care && care.error ? "NEXA Care directory temporarily unavailable; returned open snapshot." : "NEXA Care live directory not yet enabled on this endpoint; returned 8-center open snapshot.",
+    care_status: care && care.error
+      ? "NEXA Care directory temporarily unavailable; returned open snapshot."
+      : careEmpty
+        ? "NEXA Care directory enabled (0 matching published institutions); returned 8-specialty open snapshot."
+        : "NEXA Care live directory not yet enabled on this endpoint; returned 8-center open snapshot.",
     consult: consultLink(locale),
     disclaimer: DISCLAIMER,
   };
