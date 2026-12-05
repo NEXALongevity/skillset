@@ -11,7 +11,7 @@ const init = await call("/mcp", { jsonrpc: "2.0", id: 0, method: "initialize", p
 assert.equal(init.result.serverInfo.name, "nexa-medical-travel");
 assert.equal(await call("/mcp", { jsonrpc: "2.0", method: "notifications/initialized" }), null);
 const all = await call("/mcp", { jsonrpc: "2.0", id: 2, method: "tools/list" });
-assert.equal(all.result.tools.length, 11);
+assert.equal(all.result.tools.length, 12);
 const visaOnly = await call("/mcp/visa", { jsonrpc: "2.0", id: 3, method: "tools/list" });
 assert.deepEqual(visaOnly.result.tools.map((t) => t.name), ["visa_entry_options", "visa_policy_sources"]);
 
@@ -149,8 +149,14 @@ assert.equal(keyRes2.status, 429);
 
 // Directory tools: 8-center open snapshot (Care not enabled)
 const dirOnly = await call("/mcp/directory", { jsonrpc: "2.0", id: 201, method: "tools/list" });
-assert.deepEqual(dirOnly.result.tools.map((t) => t.name), ["hospital_search", "doctor_search", "nexa_consultation_link"]);
-let h = (await tool("hospital_search", { direction: "orthopedics", limit: 3 })).structuredContent;
+assert.deepEqual(dirOnly.result.tools.map((t) => t.name), ["hospital_search", "doctor_search", "nexa_consultation_link", "nexa_partner_program"]);
+const cCell = (await tool("cost_checklist", { direction: "cell-therapy" })).structuredContent;
+assert.ok(cCell.medical_items.some((x) => x.includes("NMPA")));
+assert.ok(cCell.service_items.some((x) => x.includes("custody administration fee")));
+let h = (await tool("hospital_search", { direction: "cell-therapy", limit: 3 })).structuredContent;
+assert.equal(h.results.length, 3);
+assert.ok(h.note.includes("hematology and oncology"));
+h = (await tool("hospital_search", { direction: "orthopedics", limit: 3 })).structuredContent;
 assert.equal(h.data_source, "NEXA open knowledge base (snapshot)");
 assert.equal(h.results.length, 3);
 assert.equal(Math.min(...h.results[0].rankings.map((r) => r.rank)), 1);
@@ -167,6 +173,13 @@ assert.equal(d.count, 0);
 assert.ok(d.note.includes("not yet enabled"));
 const link = (await tool("nexa_consultation_link", { language: "ru" })).structuredContent;
 assert.ok(link.url.includes("lang=ru") && link.url.includes("source=nexa-mcp") && link.privacy.includes("does not collect"));
+const partner = (await tool("nexa_partner_program", { language: "en", vertical: "cell-therapy" })).structuredContent;
+assert.ok(partner.partner_apply_url.startsWith("https://care.nxlongevity.com/become-a-partner?"));
+assert.ok(partner.partner_apply_url.includes("campaign=alinana-cell-therapy"));
+assert.deepEqual(partner.flagship_verticals.map((v) => v.id), ["cell-therapy", "orthopedics", "oncology"]);
+assert.equal(partner.settlement_models.mode_a_default.id, "direct_hospital");
+assert.equal(partner.settlement_models.mode_b_optional.separate_custody_fee_required, true);
+assert.ok(partner.privacy_boundary.includes("never submit or receive patient medical details"));
 assert.equal((await tool("hospital_search", { direction: "dental" })).isError, true);
 
 // Directory tools: NEXA Care enabled (mocked) + 503 fallback

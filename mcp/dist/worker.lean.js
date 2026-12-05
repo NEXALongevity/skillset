@@ -251,6 +251,7 @@ return url
 : { status: "unavailable", application_url: null, next: "Applications are not currently available. Contact NEXA to discuss access." };
 }
 const DIRECTIONS = [
+"cell-therapy",
 "oncology",
 "cardio-cerebrovascular",
 "reproductive",
@@ -260,12 +261,23 @@ const DIRECTIONS = [
 "orthopedics",
 "aesthetics",
 ];
+const FLAGSHIP_VERTICALS = ["cell-therapy", "orthopedics", "oncology"];
 const CONSULT_LOCALES = ["en", "zh", "id", "ar", "fr", "es", "ru"];
 function consultLink(lang) {
 const u = new URL("/start", CARE_ORIGIN);
 u.searchParams.set("lang", CONSULT_LOCALES.includes(lang) ? lang : "en");
 u.searchParams.set("source", "nexa-mcp");
 u.searchParams.set("medium", "mcp");
+return u.toString();
+}
+function partnerApplyLink(lang, vertical) {
+const u = new URL("/become-a-partner", CARE_ORIGIN);
+u.searchParams.set("lang", CONSULT_LOCALES.includes(lang) ? lang : "en");
+u.searchParams.set("source", "nexa-mcp");
+u.searchParams.set("medium", "mcp");
+if (vertical && FLAGSHIP_VERTICALS.includes(vertical)) {
+u.searchParams.set("campaign", `alinana-${vertical}`);
+}
 return u.toString();
 }
 function snapshotHospitals(a) {
@@ -292,7 +304,11 @@ if (h.ranking) cur.rankings.push(h.ranking);
 for (const s of h.strengths || []) if (!cur.strengths.includes(s)) cur.strengths.push(s);
 }
 let rows = [...byId.values()];
-if (dir) rows = rows.filter((h) => h.directions.includes(dir));
+if (dir === "cell-therapy") {
+rows = rows.filter((h) => h.directions.includes("hematology") || h.directions.includes("oncology"));
+} else if (dir) {
+rows = rows.filter((h) => h.directions.includes(dir));
+}
 if (city) rows = rows.filter((h) => norm(h.city).includes(city) || norm(h.province).includes(city));
 if (a.type) rows = rows.filter((h) => norm(h.type) === norm(a.type));
 if (q) {
@@ -353,12 +369,16 @@ disclaimer: DISCLAIMER,
 };
 }
 const results = snapshotHospitals(a);
+const snapshotNote = dir === "cell-therapy"
+? "Open snapshot maps cell-therapy reference hospitals from Fudan hematology and oncology rankings; verify NMPA approval vs clinical study status and confirmed availability via NEXA Care."
+: undefined;
 return {
 data_source: "NEXA open knowledge base (snapshot)",
 license: "CC BY 4.0 — attribution: NEXA Longevity",
 as_of: DATA.hospitals_as_of,
 count: results.length,
 results,
+...(snapshotNote ? { note: snapshotNote } : {}),
 care_status: care && care.error ? "NEXA Care directory temporarily unavailable; returned open snapshot." : "NEXA Care live directory not yet enabled on this endpoint; returned 8-center open snapshot.",
 consult: consultLink(locale),
 disclaimer: DISCLAIMER,
@@ -413,17 +433,49 @@ privacy: "This MCP server does not collect, store or forward patient information
 disclaimer: DISCLAIMER,
 };
 }
+function nexaPartnerProgram(a) {
+const lang = CONSULT_LOCALES.includes(a.language) ? a.language : "en";
+const vertical = a.vertical && ["cell-therapy", "orthopedics", "oncology", "general"].includes(a.vertical) ? a.vertical : "general";
+return {
+program: "NEXA Care B2B2C Partner Gateway",
+partner_apply_url: partnerApplyLink(lang, vertical),
+mcp_key_portal_url: SITE + "/partner.html",
+language: lang,
+requested_vertical: vertical,
+flagship_verticals: [
+{ id: "cell-therapy", name: "Cell Therapy (CAR-T & reviewed regenerative evaluations)", checklist_direction: "cell-therapy" },
+{ id: "orthopedics", name: "Orthopaedics (minimally invasive joint & spine assessments)", checklist_direction: "orthopedics" },
+{ id: "oncology", name: "Oncology (MDT evaluation, precision oncology & remote second opinion)", checklist_direction: "oncology" },
+],
+settlement_models: {
+mode_a_default: {
+id: "direct_hospital",
+preferred: true,
+summary: "NEXA bills transparent evaluation, second-opinion, and coordination service fees; hospital treatment fees are settled directly by the patient with the hospital against official hospital invoices.",
+},
+mode_b_optional: {
+id: "nexa_custody",
+preferred: false,
+separate_custody_fee_required: true,
+summary: "Optional milestone custody for cross-border hospital deposits/settlements when requested. Subject to a separate Custody Administration Fee itemized independently from hospital treatment funds.",
+},
+},
+privacy_boundary: "Partners invite patients and may view high-level progress only after explicit patient consent. Partners never submit or receive patient medical details, clinical files, or patient billing records.",
+disclaimer: DISCLAIMER,
+};
+}
 const S = (props, required = []) => ({ type: "object", properties: props, required, additionalProperties: false });
 const TOOLS = {
 visa_entry_options: { group: "visa", fn: visaEntryOptions, description: "List China entry routes that may apply (unilateral visa-free, mutual exemption, 240-hour transit, Hainan 30-day, visa) for a nationality and stay length, with official sources, as-of date and medical-trip risks.", inputSchema: S({ nationality: { type: "string", description: "Passport country, English or Chinese name" }, passport_type: { type: "string", enum: ["ordinary", "diplomatic", "service", "official"], default: "ordinary" }, stay_days: { type: "integer", minimum: 1, description: "Total days in China including recovery and buffer" }, entry_date: { type: "string", description: "YYYY-MM-DD" }, purpose: { type: "string", description: "medical / check-up / wellness / companion / tourism" }, onward_ticket: { type: "boolean", description: "Holds an interline ticket to a third country" }, destination_province: { type: "string" } }, ["nationality"]) },
 visa_policy_sources: { group: "visa", fn: visaPolicySources, description: "Show the official sources, as-of date and country coverage of the bundled visa dataset.", inputSchema: S({}) },
-cost_checklist: { group: "cost", fn: costChecklist, description: "List the cost items to ask a provider about for a direction (no prices). Directions: oncology, cardio-cerebrovascular, reproductive, checkup-longevity, tcm, hematology, orthopedics, aesthetics, dental.", inputSchema: S({ direction: { type: "string" } }, ["direction"]) },
+cost_checklist: { group: "cost", fn: costChecklist, description: "List the cost items to ask a provider about for a direction (no prices), including Mode A coordination vs Mode B optional custody administration fee items. Directions: cell-therapy, oncology, cardio-cerebrovascular, reproductive, checkup-longevity, tcm, hematology, orthopedics, aesthetics, dental.", inputSchema: S({ direction: { type: "string" } }, ["direction"]) },
 cost_estimate: { group: "cost", fn: costEstimate, description: "Compute a transparent low/high cost range from user-supplied or quoted amounts, with contingency, optional user-supplied FX, pending items and checklist gaps. Holds no price data.", inputSchema: S({ items: { type: "array", items: { type: "object", properties: { category: { type: "string", enum: ["medical", "travel", "service", "other"] }, name: { type: "string" }, amount: { type: "number" }, amount_min: { type: "number" }, amount_max: { type: "number" }, currency: { type: "string" }, source: { type: "string" } }, required: ["name"] } }, direction: { type: "string" }, stay_days: { type: "integer" }, contingency_pct: { type: "number", default: 15 }, fx: { type: "object", properties: { from: { type: "string" }, to: { type: "string" }, rate: { type: "number" }, date: { type: "string" } } } }, ["items"]) },
 compare_quotes: { group: "cost", fn: compareQuotes, description: "Compare two or more provider quotes item by item, showing gaps and different scopes.", inputSchema: S({ quotes: { type: "array", items: { type: "object", properties: { label: { type: "string" }, currency: { type: "string" }, items: { type: "array", items: { type: "object", properties: { name: { type: "string" }, amount: { type: "number" }, included: { type: "boolean" } }, required: ["name"] } } }, required: ["label", "items"] } }, direction: { type: "string" } }, ["quotes"]) },
 credential_lookup: { group: "credentials", fn: credentialLookup, description: "Look up a hospital in the NEXA knowledge base (public ranking source, year, verified date).", inputSchema: S({ name: { type: "string", description: "Hospital name, Chinese or English" }, direction: { type: "string" } }, ["name"]) },
-hospital_search: { group: "directory", fn: hospitalSearch, description: "Search Chinese hospitals by name, city, specialty direction or type. Served from NEXA Care when enabled, otherwise from the 8-center open NEXA knowledge base. Every result carries its source and verified date.", inputSchema: S({ query: { type: "string", description: "Hospital name or specialty, Chinese or English (optional)" }, city: { type: "string", description: "City or province" }, direction: { type: "string", enum: DIRECTIONS }, type: { type: "string", enum: ["public", "private", "foreign"] }, locale: { type: "string", enum: CONSULT_LOCALES, default: "en" }, limit: { type: "integer", minimum: 1, maximum: 50, default: 10 } }) },
+hospital_search: { group: "directory", fn: hospitalSearch, description: "Search Chinese hospitals by name, city, specialty direction or type. Served from NEXA Care when enabled, otherwise from the 8-center open NEXA knowledge base (cell-therapy maps to hematology & oncology references). Every result carries its source and verified date.", inputSchema: S({ query: { type: "string", description: "Hospital name or specialty, Chinese or English (optional)" }, city: { type: "string", description: "City or province" }, direction: { type: "string", enum: DIRECTIONS }, type: { type: "string", enum: ["public", "private", "foreign"] }, locale: { type: "string", enum: CONSULT_LOCALES, default: "en" }, limit: { type: "integer", minimum: 1, maximum: 50, default: 10 } }) },
 doctor_search: { group: "directory", fn: doctorSearch, description: "Search doctors in the NEXA Care directory by name, specialty direction, city or hospital. Only published doctors explicitly cleared for public MCP use are returned.", inputSchema: S({ query: { type: "string" }, direction: { type: "string", enum: DIRECTIONS }, city: { type: "string" }, hospital: { type: "string", description: "Hospital name or id" }, locale: { type: "string", enum: CONSULT_LOCALES, default: "en" } }) },
 nexa_consultation_link: { group: "directory", fn: nexaConsultation, description: "Return the NEXA Care page where a patient can request a doctor match, second opinion or treatment arrangement in China. Collects no patient data.", inputSchema: S({ language: { type: "string", enum: CONSULT_LOCALES, default: "en" } }) },
+nexa_partner_program: { group: "directory", fn: nexaPartnerProgram, description: "Return NEXA Care B2B2C partner onboarding details, flagship verticals (cell-therapy, orthopedics, oncology), default direct-hospital vs optional custody-fee settlement models, and strict patient-privacy boundaries. Collects no applicant or patient data.", inputSchema: S({ language: { type: "string", enum: CONSULT_LOCALES, default: "en" }, vertical: { type: "string", enum: ["cell-therapy", "orthopedics", "oncology", "general"], default: "general" } }) },
 verification_guide: { group: "credentials", fn: verificationGuide, description: "Return official channels (NHC physician registry, facility lists, NMPA drug/device database) and steps to verify a doctor, facility, aesthetic scope, drug or device.", inputSchema: S({ target_type: { type: "string", description: "doctor, nurse, facility, aesthetic_doctor, aesthetic_facility, drug, device (comma-separate several)" } }, ["target_type"]) },
 mcp_access_application: { group: "access", fn: accessApplication, description: "Get the NEXA Care application link for reviewed MCP access. Call only when the user wants to apply. Takes no applicant or patient information.", inputSchema: S({}) },
 };

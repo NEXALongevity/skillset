@@ -1,6 +1,6 @@
 {
- "as_of": "2026-12-04",
- "note": "Item names only. No prices: every amount must come from a written quote or the user.",
+ "as_of": "2026-12-05",
+ "note": "Item names only. No prices: every amount must come from a written quote or the user. Default NEXA settlement (Mode A) bills evaluation/coordination fees while hospital treatment is paid directly to the hospital; optional milestone custody (Mode B) carries a separate custody administration fee.",
  "common": {
   "travel": [
    "机票 Flights",
@@ -14,12 +14,25 @@
    "通讯 Phone/eSIM"
   ],
   "service": [
-   "协调服务费 Coordination fee",
+   "协调服务费（模式 A 默认：评估/二诊/赴华协调，治疗费直付医院） Coordination fee (Mode A default: evaluation, second opinion & coordination; treatment paid directly to hospital)",
+   "可选托管服务费（模式 B 按需：仅在选用里程碑代管医院预付款时另行计收，与医院治疗款严格分账） Optional custody administration fee (Mode B optional: charged separately only when milestone custody is selected; separated from hospital treatment funds)",
    "病历翻译 Record translation",
    "报告翻译 Report translation"
   ]
  },
  "directions": {
+  "cell-therapy": [
+   "合规路径与监管资质核验（NMPA 获批上市产品 vs 国家备案临床研究/IIT） Regulatory status check (NMPA-approved product vs registered clinical study/IIT)",
+   "多学科会诊与适应症/入组评估 MDT consultation & eligibility screening",
+   "靶点/生物标志物检测与基线影像 Target/biomarker testing & baseline imaging",
+   "细胞采集/单采费 Apheresis / cell collection",
+   "GMP 细胞制备与放行质检费 GMP cell manufacturing & release QC",
+   "清淋/预处理方案（如适用） Lymphodepletion / conditioning (if applicable)",
+   "细胞回输与层流/专科住院监护 Cell infusion & laminar-flow / inpatient monitoring",
+   "CRS / ICANS / 免疫相关并发症应急预案 CRS / ICANS / immune complication contingency",
+   "回输后随访与疗效/安全监测 Post-infusion follow-up & safety/efficacy monitoring",
+   "制备未达放行标准或取消治疗的分账与退费条款 Out-of-spec manufacturing / cancellation refund & settlement terms"
+  ],
   "oncology": [
    "门诊诊查费 Consultation",
    "病理会诊 Pathology review",
