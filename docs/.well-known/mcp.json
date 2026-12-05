@@ -1,19 +1,21 @@
 {
   "name": "nexa-medical-travel-mcp",
   "display_name": "NEXA Medical Travel MCP",
-  "description": "Free, read-only MCP server for cross-border medical travel to China: visa & entry policy, cost checklists & quote comparison, and hospital/doctor credential verification channels.",
+  "version": "0.3.0",
+  "description": "Free, read-only MCP server for cross-border medical travel to China: visa & entry policy, cost checklists & quote comparison, official credential verification channels, hospital/doctor directory, and zero-PII NEXA Care consultation links.",
   "provider": {
     "name": "NEXA Longevity",
     "url": "https://nxlongevity.com"
   },
   "transport": "streamable-http",
-  "authentication": "none",
+  "authentication": "none (optional Bearer key for registered partner quotas)",
   "endpoint": "https://mcp.nxlongevity.com/mcp",
   "routes": {
     "all": "https://mcp.nxlongevity.com/mcp",
     "visa": "https://mcp.nxlongevity.com/mcp/visa",
     "cost": "https://mcp.nxlongevity.com/mcp/cost",
-    "credentials": "https://mcp.nxlongevity.com/mcp/credentials"
+    "credentials": "https://mcp.nxlongevity.com/mcp/credentials",
+    "directory": "https://mcp.nxlongevity.com/mcp/directory"
   },
   "tools": [
     "visa_entry_options",
@@ -22,9 +24,17 @@
     "cost_estimate",
     "compare_quotes",
     "credential_lookup",
-    "verification_guide"
+    "hospital_search",
+    "doctor_search",
+    "nexa_consultation_link",
+    "verification_guide",
+    "mcp_access_application"
   ],
+  "health": "https://mcp.nxlongevity.com/health",
+  "metrics": "https://mcp.nxlongevity.com/metrics",
+  "partner_access": "https://skills.nxlongevity.com/partner.html",
   "documentation": "https://skills.nxlongevity.com/#mcp",
   "status": "https://skills.nxlongevity.com/status.html",
-  "license": "Apache-2.0 / CC-BY-4.0"
+  "terms": "https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md",
+  "license": "Apache-2.0 (code) / CC-BY-4.0 (open data) / MCP Terms (NEXA Care directory)"
 }

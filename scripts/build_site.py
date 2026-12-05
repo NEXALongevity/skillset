@@ -243,8 +243,8 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .filters button.on,.filters button:hover{color:var(--fg);border-color:var(--teal)}
 .card.hide{display:none}
 .badge{font:10px var(--mono);letter-spacing:.1em;color:#05070d;background:var(--grad);padding:3px 7px;border-radius:6px;margin-left:6px}
-.mcps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-@media(max-width:900px){.mcps{grid-template-columns:1fr}}
+.mcps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+@media(max-width:860px){.mcps{grid-template-columns:1fr}}
 .mcp{padding:26px;border-radius:20px;background:var(--panel);border:1px solid var(--panel-b);display:flex;flex-direction:column;min-width:0}
 .mcp .k{font:11px var(--mono);letter-spacing:.12em;color:var(--teal)}
 .mcp h4{margin:10px 0 6px;font-size:20px}.mcp p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px;flex:1}
@@ -589,6 +589,12 @@ if(pg){
       {label:'肿瘤 Oncology',v:{direction:'oncology'}},
       {label:'骨科 Orthopedics',v:{direction:'orthopedics'}},
       {label:'生殖 Reproductive',v:{direction:'reproductive'}}
+    ],
+    hospital_search:[
+      {label:'上海 · 肿瘤',v:{city:'上海',direction:'oncology',limit:5}},
+      {label:'北京 · 血液病 ★',v:{city:'北京',direction:'hematology',limit:5}},
+      {label:'中医双中心 TCM',v:{city:'',direction:'tcm',limit:5}},
+      {label:'广州 · 综合检索',v:{city:'广州',direction:'',limit:5}}
     ]
   };
   const fieldsEl=pg.querySelector('#pg-fields');
@@ -606,6 +612,11 @@ if(pg){
     }else if(tool==='credential_lookup'){
       const v=vals||presets.credential_lookup[0].v;
       fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${v.name||''}"></div>`;
+    }else if(tool==='hospital_search'){
+      const v=vals||presets.hospital_search[0].v;
+      const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
+      fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${v.city||''}" placeholder="上海 / 北京 / 广州"></div>`+
+        `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
     }else{
       const v=vals||presets.cost_checklist[0].v;
       const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
@@ -625,6 +636,12 @@ if(pg){
       return a;
     }
     if(tool==='credential_lookup')return{name:(pg.querySelector('#f-name')?.value||'').trim()};
+    if(tool==='hospital_search'){
+      const a={limit:5};
+      const c=(pg.querySelector('#f-city')?.value||'').trim();if(c)a.city=c;
+      const d=(pg.querySelector('#f-hdir')?.value||'').trim();if(d)a.direction=d;
+      return a;
+    }
     return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
   }
 
@@ -995,7 +1012,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="stats">
 <div class="stat"><b class="grad">{len(skills)}</b><span data-i18n="stat_skills">Skills · 即插即用</span></div>
 <div class="stat"><b>{len(ids)}</b><span data-i18n="stat_hosp">家医院 · {len(cities)} 座城市</span></div>
-<div class="stat"><b>3</b><span data-i18n="stat_mcp">个 MCP 实时服务</span></div>
+<div class="stat"><b>11</b><span data-i18n="stat_mcp">个 MCP 实时工具</span></div>
 <div class="stat"><b>100%</b><span data-i18n="stat_src">数据注明来源与核实日期</span></div>
 </div></div></section>
 
@@ -1061,9 +1078,10 @@ def index_page(skills, by_dir, cities, ids):
 <div class="pg rv" id="playground" data-endpoint="{MCP_URL}">
   <div id="mcp-pg" data-endpoint="{MCP_URL}">
     <div class="pg-head">
-      <div class="pg-title"><span class="dot"></span>Live MCP Playground · {MCP_URL}</div>
+      <div class="pg-title"><span class="dot"></span>Live MCP Playground · v0.3.0 · {MCP_URL}</div>
       <div class="pg-tabs">
         <button type="button" class="on" data-tool="visa_entry_options">visa_entry_options</button>
+        <button type="button" data-tool="hospital_search">hospital_search</button>
         <button type="button" data-tool="credential_lookup">credential_lookup</button>
         <button type="button" data-tool="cost_checklist">cost_checklist</button>
       </div>
@@ -1095,9 +1113,9 @@ def index_page(skills, by_dir, cities, ids):
   </div>
 </div>
 
-<div class="term rv" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>connect — Streamable HTTP MCP (optional Bearer key)</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button></div><pre><span class="c-t">$</span> claude mcp add --transport http nexa-travel {MCP_URL}</pre></div>
+<div class="term rv" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>connect — Streamable HTTP MCP v0.3.0 (11 tools, optional Bearer key)</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button></div><pre><span class="c-t">$</span> claude mcp add --transport http nexa-travel {MCP_URL}</pre></div>
 
-<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 3 个 MCP 独立端点与工具详情（/visa · /cost · /credentials）</span></summary>
+<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情（/visa · /cost · /credentials · /directory）</span></summary>
 <div class="fold-body">
 <div class="mcps" style="margin-top:0">
 <div class="mcp"><div class="k">/mcp/visa</div><h4 data-i18n="mcp_visa_title">签证与入境政策查询</h4>
@@ -1109,6 +1127,9 @@ def index_page(skills, by_dir, cities, ids):
 <div class="mcp"><div class="k">/mcp/credentials</div><h4 data-i18n="mcp_cred_title">医生与机构资质核验</h4>
 <p data-i18n="mcp_cred_desc">查 NEXA 知识库（榜单来源、年份、核实日期），并给出国家卫健委执业医师查询、机构名单与国家药监局官方核验路径。</p>
 <ul><li>credential_lookup</li><li>verification_guide</li></ul><code>{MCP_URL}/credentials</code></div>
+<div class="mcp"><div class="k">/mcp/directory</div><h4 data-i18n="mcp_dir_title">医院/医生目录与 Care 咨询</h4>
+<p data-i18n="mcp_dir_desc">按专科、城市或关键词检索医院与医生目录（未接通 Care 实时库时自动回退至八大卓越专科公开快照），并生成零隐私直连 NEXA Care 的咨询入口。</p>
+<ul><li>hospital_search</li><li>doctor_search</li><li>nexa_consultation_link</li></ul><code>{MCP_URL}/directory</code></div>
 </div></div></details>
 </div></section>
 
@@ -1278,7 +1299,8 @@ def write_machine_files(skills, by_dir, ids):
             "skills": len(skills),
             "hospital_records": sum(len(v) for v in by_dir.values()),
             "unique_hospitals": len(ids),
-            "mcp_services": 3,
+            "mcp_services": 4,
+            "mcp_tools": 11,
         },
         "skills": [],
     }
@@ -1310,16 +1332,18 @@ def write_machine_files(skills, by_dir, ids):
     mcp_card = {
         "name": "nexa-medical-travel-mcp",
         "display_name": "NEXA Medical Travel MCP",
-        "description": "Free, read-only MCP server for cross-border medical travel to China: visa & entry policy, cost checklists & quote comparison, and hospital/doctor credential verification channels.",
+        "version": "0.3.0",
+        "description": "Free, read-only MCP server for cross-border medical travel to China: visa & entry policy, cost checklists & quote comparison, official credential verification channels, hospital/doctor directory, and zero-PII NEXA Care consultation links.",
         "provider": {"name": "NEXA Longevity", "url": "https://nxlongevity.com"},
         "transport": "streamable-http",
-        "authentication": "none",
+        "authentication": "none (optional Bearer key for registered partner quotas)",
         "endpoint": MCP_URL,
         "routes": {
             "all": MCP_URL,
             "visa": f"{MCP_URL}/visa",
             "cost": f"{MCP_URL}/cost",
             "credentials": f"{MCP_URL}/credentials",
+            "directory": f"{MCP_URL}/directory",
         },
         "tools": [
             "visa_entry_options",
@@ -1328,11 +1352,19 @@ def write_machine_files(skills, by_dir, ids):
             "cost_estimate",
             "compare_quotes",
             "credential_lookup",
+            "hospital_search",
+            "doctor_search",
+            "nexa_consultation_link",
             "verification_guide",
+            "mcp_access_application",
         ],
+        "health": "https://mcp.nxlongevity.com/health",
+        "metrics": "https://mcp.nxlongevity.com/metrics",
+        "partner_access": f"{SITE_URL}/partner.html",
         "documentation": f"{SITE_URL}/#mcp",
         "status": f"{SITE_URL}/status.html",
-        "license": "Apache-2.0 / CC-BY-4.0",
+        "terms": f"{REPO}/blob/main/mcp/TERMS.md",
+        "license": "Apache-2.0 (code) / CC-BY-4.0 (open data) / MCP Terms (NEXA Care directory)",
     }
     (wk / "mcp.json").write_text(json.dumps(mcp_card, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -1340,7 +1372,7 @@ def write_machine_files(skills, by_dir, ids):
     llms = [
         "# NEXA Medical Travel Skills",
         "",
-        "> Open-source AI Skills (CC BY 4.0) and free read-only MCP infrastructure for cross-border medical travel to China, maintained by NEXA Longevity.",
+        "> Open-source AI Skills (CC BY 4.0) and free read-only MCP infrastructure (v0.3.0, 11 tools) for cross-border medical travel to China, maintained by NEXA Longevity.",
         "",
         "## Core Boundaries",
         "- Information and workflow support ONLY. Never diagnose, prescribe, or recommend treatments. Always defer medical decisions to a licensed physician.",
@@ -1350,8 +1382,9 @@ def write_machine_files(skills, by_dir, ids):
         "## Machine-Readable Endpoints",
         f"- Full catalog for LLMs: {SITE_URL}/llms-full.txt",
         f"- Skills JSON manifest: {SITE_URL}/skills.json",
-        f"- MCP discovery card: {SITE_URL}/.well-known/mcp.json",
+        f"- MCP discovery card (v0.3.0, 11 tools): {SITE_URL}/.well-known/mcp.json",
         f"- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): {MCP_URL}",
+        f"- MCP Terms of Use (for NEXA Care directory results): {REPO}/blob/main/mcp/TERMS.md",
         f"- Partner & Registered MCP Key access: {SITE_URL}/partner.html",
         f"- Country medical travel guides ({len(GUIDE_COUNTRIES)} countries): {SITE_URL}/guides/index.html",
         f"- 8 Centers of Excellence directories (7 core specialties + spotlight {SPOTLIGHT_DIRECTION}): {SITE_URL}/specialties/index.html",
@@ -1379,8 +1412,8 @@ def write_machine_files(skills, by_dir, ids):
         f"## 8 Centers of Excellence Hospital Directories ({len(active_dirs)})",
     ] + [f"- {en} ({zh}){' [Featured Spotlight]' if key == SPOTLIGHT_DIRECTION else ''}: {SITE_URL}/specialties/{key}.html" for key, zh, en, _ in active_dirs] + [
         "",
-        "## Live MCP Tools",
-        f"Endpoint: `{MCP_URL}` (POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth; optional `Authorization: Bearer <key>`)",
+        "## Live MCP Tools (v0.3.0 · 11 tools across 4 routes)",
+        f"Endpoint: `{MCP_URL}` (routes: `/mcp`, `/mcp/visa`, `/mcp/cost`, `/mcp/credentials`, `/mcp/directory`; POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth; optional `Authorization: Bearer <key>`)",
         "- `visa_entry_options(nationality, stay_days?, entry_date?, purpose?, passport_type?, destination_province?, onward_ticket?)`",
         "- `visa_policy_sources()`",
         "- `cost_checklist(direction)`",
@@ -1388,6 +1421,10 @@ def write_machine_files(skills, by_dir, ids):
         "- `compare_quotes(quotes, direction?)`",
         "- `credential_lookup(name, direction?)`",
         "- `verification_guide(target_type)`",
+        "- `hospital_search(query?, city?, direction?, type?, locale?, limit?)`",
+        "- `doctor_search(query?, direction?, city?, hospital?, locale?)`",
+        "- `nexa_consultation_link(lang?)`",
+        "- `mcp_access_application()`",
         "",
         "## Verified Hospital Knowledge Base",
         f"- {sum(len(v) for v in by_dir.values())} specialty records across {len(ids)} unique hospitals across {len(active_dirs)} Centers of Excellence (Fudan 2023 Hospital Specialty Reputation Rankings + NATCM 2025 Dual-Center TCM Hospitals).",

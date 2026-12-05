@@ -37,6 +37,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MCP_ACCESS_APPLICATION_URL: ${{ vars.MCP_ACCESS_APPLICATION_URL }}
+          CARE_MCP_BASE: ${{ vars.CARE_MCP_BASE }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
@@ -71,6 +73,18 @@ jobs:
           cfg = Path("mcp/wrangler.toml").read_text(encoding="utf-8").rstrip() + "\n\n"
           cfg += f'[[kv_namespaces]]\nbinding = "USAGE_KV"\nid = "{usage_id}"\n\n'
           cfg += f'[[kv_namespaces]]\nbinding = "KEYS_KV"\nid = "{keys_id}"\n'
+
+          extra_vars = {}
+          for k in ("MCP_ACCESS_APPLICATION_URL", "CARE_MCP_BASE"):
+              val = (os.environ.get(k) or "").strip()
+              if val:
+                  extra_vars[k] = val
+                  print(f"Configured Worker var: {k}")
+          if extra_vars:
+              cfg += "\n[vars]\n"
+              for k, val in extra_vars.items():
+                  cfg += f'{k} = {json.dumps(val)}\n'
+
           Path("mcp/wrangler.deploy.toml").write_text(cfg, encoding="utf-8")
           PY
 

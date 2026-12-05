@@ -1,6 +1,6 @@
 # NEXA Medical Travel Skills
 
-> Open-source AI Skills (CC BY 4.0) and free read-only MCP infrastructure for cross-border medical travel to China, maintained by NEXA Longevity.
+> Open-source AI Skills (CC BY 4.0) and free read-only MCP infrastructure (v0.3.0, 11 tools) for cross-border medical travel to China, maintained by NEXA Longevity.
 
 ## Core Boundaries
 - Information and workflow support ONLY. Never diagnose, prescribe, or recommend treatments. Always defer medical decisions to a licensed physician.
@@ -10,8 +10,9 @@
 ## Machine-Readable Endpoints
 - Full catalog for LLMs: https://skills.nxlongevity.com/llms-full.txt
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
-- MCP discovery card: https://skills.nxlongevity.com/.well-known/mcp.json
+- MCP discovery card (v0.3.0, 11 tools): https://skills.nxlongevity.com/.well-known/mcp.json
 - Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): https://mcp.nxlongevity.com/mcp
+- MCP Terms of Use (for NEXA Care directory results): https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md
 - Partner & Registered MCP Key access: https://skills.nxlongevity.com/partner.html
 - Country medical travel guides (16 countries): https://skills.nxlongevity.com/guides/index.html
 - 8 Centers of Excellence directories (7 core specialties + spotlight hematology): https://skills.nxlongevity.com/specialties/index.html

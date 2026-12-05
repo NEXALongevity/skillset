@@ -150,8 +150,8 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .filters button.on,.filters button:hover{color:var(--fg);border-color:var(--teal)}
 .card.hide{display:none}
 .badge{font:10px var(--mono);letter-spacing:.1em;color:#05070d;background:var(--grad);padding:3px 7px;border-radius:6px;margin-left:6px}
-.mcps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-@media(max-width:900px){.mcps{grid-template-columns:1fr}}
+.mcps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+@media(max-width:860px){.mcps{grid-template-columns:1fr}}
 .mcp{padding:26px;border-radius:20px;background:var(--panel);border:1px solid var(--panel-b);display:flex;flex-direction:column;min-width:0}
 .mcp .k{font:11px var(--mono);letter-spacing:.12em;color:var(--teal)}
 .mcp h4{margin:10px 0 6px;font-size:20px}.mcp p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px;flex:1}

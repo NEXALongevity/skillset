@@ -276,6 +276,12 @@ if(pg){
       {label:'肿瘤 Oncology',v:{direction:'oncology'}},
       {label:'骨科 Orthopedics',v:{direction:'orthopedics'}},
       {label:'生殖 Reproductive',v:{direction:'reproductive'}}
+    ],
+    hospital_search:[
+      {label:'上海 · 肿瘤',v:{city:'上海',direction:'oncology',limit:5}},
+      {label:'北京 · 血液病 ★',v:{city:'北京',direction:'hematology',limit:5}},
+      {label:'中医双中心 TCM',v:{city:'',direction:'tcm',limit:5}},
+      {label:'广州 · 综合检索',v:{city:'广州',direction:'',limit:5}}
     ]
   };
   const fieldsEl=pg.querySelector('#pg-fields');
@@ -293,6 +299,11 @@ if(pg){
     }else if(tool==='credential_lookup'){
       const v=vals||presets.credential_lookup[0].v;
       fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${v.name||''}"></div>`;
+    }else if(tool==='hospital_search'){
+      const v=vals||presets.hospital_search[0].v;
+      const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
+      fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${v.city||''}" placeholder="上海 / 北京 / 广州"></div>`+
+        `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
     }else{
       const v=vals||presets.cost_checklist[0].v;
       const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
@@ -312,6 +323,12 @@ if(pg){
       return a;
     }
     if(tool==='credential_lookup')return{name:(pg.querySelector('#f-name')?.value||'').trim()};
+    if(tool==='hospital_search'){
+      const a={limit:5};
+      const c=(pg.querySelector('#f-city')?.value||'').trim();if(c)a.city=c;
+      const d=(pg.querySelector('#f-hdir')?.value||'').trim();if(d)a.direction=d;
+      return a;
+    }
     return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
   }
 

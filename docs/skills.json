@@ -12,7 +12,8 @@
     "skills": 35,
     "hospital_records": 81,
     "unique_hospitals": 67,
-    "mcp_services": 3
+    "mcp_services": 4,
+    "mcp_tools": 11
   },
   "skills": [
     {
