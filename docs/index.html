@@ -27,7 +27,7 @@
 <div class="stats">
 <div class="stat"><b class="grad">35</b><span data-i18n="stat_skills">Skills · 即插即用</span></div>
 <div class="stat"><b>67</b><span data-i18n="stat_hosp">家医院 · 22 座城市</span></div>
-<div class="stat"><b>3</b><span data-i18n="stat_mcp">个 MCP 实时服务</span></div>
+<div class="stat"><b>11</b><span data-i18n="stat_mcp">个 MCP 实时工具</span></div>
 <div class="stat"><b>100%</b><span data-i18n="stat_src">数据注明来源与核实日期</span></div>
 </div></div></section>
 
@@ -93,9 +93,10 @@
 <div class="pg rv" id="playground" data-endpoint="https://mcp.nxlongevity.com/mcp">
   <div id="mcp-pg" data-endpoint="https://mcp.nxlongevity.com/mcp">
     <div class="pg-head">
-      <div class="pg-title"><span class="dot"></span>Live MCP Playground · https://mcp.nxlongevity.com/mcp</div>
+      <div class="pg-title"><span class="dot"></span>Live MCP Playground · v0.3.0 · https://mcp.nxlongevity.com/mcp</div>
       <div class="pg-tabs">
         <button type="button" class="on" data-tool="visa_entry_options">visa_entry_options</button>
+        <button type="button" data-tool="hospital_search">hospital_search</button>
         <button type="button" data-tool="credential_lookup">credential_lookup</button>
         <button type="button" data-tool="cost_checklist">cost_checklist</button>
       </div>
@@ -127,9 +128,9 @@
   </div>
 </div>
 
-<div class="term rv" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>connect — Streamable HTTP MCP (optional Bearer key)</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button></div><pre><span class="c-t">$</span> claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp</pre></div>
+<div class="term rv" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>connect — Streamable HTTP MCP v0.3.0 (11 tools, optional Bearer key)</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button></div><pre><span class="c-t">$</span> claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp</pre></div>
 
-<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 3 个 MCP 独立端点与工具详情（/visa · /cost · /credentials）</span></summary>
+<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情（/visa · /cost · /credentials · /directory）</span></summary>
 <div class="fold-body">
 <div class="mcps" style="margin-top:0">
 <div class="mcp"><div class="k">/mcp/visa</div><h4 data-i18n="mcp_visa_title">签证与入境政策查询</h4>
@@ -141,6 +142,9 @@
 <div class="mcp"><div class="k">/mcp/credentials</div><h4 data-i18n="mcp_cred_title">医生与机构资质核验</h4>
 <p data-i18n="mcp_cred_desc">查 NEXA 知识库（榜单来源、年份、核实日期），并给出国家卫健委执业医师查询、机构名单与国家药监局官方核验路径。</p>
 <ul><li>credential_lookup</li><li>verification_guide</li></ul><code>https://mcp.nxlongevity.com/mcp/credentials</code></div>
+<div class="mcp"><div class="k">/mcp/directory</div><h4 data-i18n="mcp_dir_title">医院/医生目录与 Care 咨询</h4>
+<p data-i18n="mcp_dir_desc">按专科、城市或关键词检索医院与医生目录（未接通 Care 实时库时自动回退至八大卓越专科公开快照），并生成零隐私直连 NEXA Care 的咨询入口。</p>
+<ul><li>hospital_search</li><li>doctor_search</li><li>nexa_consultation_link</li></ul><code>https://mcp.nxlongevity.com/mcp/directory</code></div>
 </div></div></details>
 </div></section>
 
@@ -359,6 +363,12 @@ if(pg){
       {label:'肿瘤 Oncology',v:{direction:'oncology'}},
       {label:'骨科 Orthopedics',v:{direction:'orthopedics'}},
       {label:'生殖 Reproductive',v:{direction:'reproductive'}}
+    ],
+    hospital_search:[
+      {label:'上海 · 肿瘤',v:{city:'上海',direction:'oncology',limit:5}},
+      {label:'北京 · 血液病 ★',v:{city:'北京',direction:'hematology',limit:5}},
+      {label:'中医双中心 TCM',v:{city:'',direction:'tcm',limit:5}},
+      {label:'广州 · 综合检索',v:{city:'广州',direction:'',limit:5}}
     ]
   };
   const fieldsEl=pg.querySelector('#pg-fields');
@@ -376,6 +386,11 @@ if(pg){
     }else if(tool==='credential_lookup'){
       const v=vals||presets.credential_lookup[0].v;
       fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${v.name||''}"></div>`;
+    }else if(tool==='hospital_search'){
+      const v=vals||presets.hospital_search[0].v;
+      const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
+      fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${v.city||''}" placeholder="上海 / 北京 / 广州"></div>`+
+        `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
     }else{
       const v=vals||presets.cost_checklist[0].v;
       const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
@@ -395,6 +410,12 @@ if(pg){
       return a;
     }
     if(tool==='credential_lookup')return{name:(pg.querySelector('#f-name')?.value||'').trim()};
+    if(tool==='hospital_search'){
+      const a={limit:5};
+      const c=(pg.querySelector('#f-city')?.value||'').trim();if(c)a.city=c;
+      const d=(pg.querySelector('#f-hdir')?.value||'').trim();if(d)a.direction=d;
+      return a;
+    }
     return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
   }
 

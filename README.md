@@ -56,19 +56,20 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 
 睡眠管理由易见康按自身节奏推进，不在本库范围内。
 
-## MCP · 实时信息与计算
+## MCP · 实时信息与计算（v0.3.0 · 11 个工具）
 
-Skill 引流，MCP 连接。三个只读 MCP 服务部署在 Cloudflare，免登录，每条结果附官方来源与核实日期：
+Skill 引流，MCP 连接。四个只读 MCP 分端点部署在 Cloudflare，免登录，每条结果附官方来源与核实日期：
 
 - 签证与入境政策查询：`https://mcp.nxlongevity.com/mcp/visa`
 - 费用预估与比价（不含任何价格数据，只做计算与漏项检查）：`https://mcp.nxlongevity.com/mcp/cost`
 - 医生与机构资质核验（知识库 + 官方核验渠道）：`https://mcp.nxlongevity.com/mcp/credentials`
+- 医院/医生目录与 NEXA Care 咨询入口：`https://mcp.nxlongevity.com/mcp/directory`
 
 ```bash
 claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 ```
 
-详见 [mcp/README.md](mcp/README.md)。
+详见 [mcp/README.md](mcp/README.md) 与 [mcp/TERMS.md](mcp/TERMS.md)。
 
 基础 MCP 可直接使用。受限能力的申请入口将在 NEXA Care 专用表单及内部审核流程就绪后开放。详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
 
