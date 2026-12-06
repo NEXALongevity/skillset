@@ -8,6 +8,12 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 
 ---
 
+## 在线体验 · Try it online
+
+- **[Quote comparison demo](https://skills.nxlongevity.com/?utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_demo#trace)**. Open fictional Case 02 and select **Line-by-Line Quote Audit** to see how two written quotes can cover different services.
+- **[Live Playground](https://skills.nxlongevity.com/#playground)**. Try a public cost checklist, entry-policy lookup, or credential verification tool.
+- **[Workflow feedback](https://github.com/NEXALongevity/skillset/issues/25)**. Tell us which quoted item you regularly have to clarify, or share a reproducible example with fictional inputs.
+
 ## 适用对象 · Who it is for
 
 - 跨境医疗从业人员与医疗顾问（首要使用者）
