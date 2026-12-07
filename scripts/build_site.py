@@ -336,8 +336,9 @@ footer a{color:var(--muted)}
 .pg-in{padding:20px;border-right:1px solid var(--panel-b);display:flex;flex-direction:column;gap:14px}
 @media(max-width:900px){.pg-in{border-right:0;border-bottom:1px solid var(--panel-b)}}
 .pg-field label{display:block;font:11.5px var(--mono);color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
-.pg-field input,.pg-field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03);color:var(--fg);font:14px var(--mono);outline:none}
-.pg-field input:focus,.pg-field select:focus{border-color:var(--teal)}
+.pg-field input,.pg-field select,.pg-field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03);color:var(--fg);font:13.5px var(--mono);outline:none}
+.pg-field textarea{min-height:142px;resize:vertical;line-height:1.5;font-size:12px}
+.pg-field input:focus,.pg-field select:focus,.pg-field textarea:focus{border-color:var(--teal)}
 .pg-field select option{background:#0a0f1c;color:var(--fg)}
 .pg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pg-presets{display:flex;flex-wrap:wrap;gap:6px}
@@ -520,6 +521,14 @@ if(trEl&&trDataEl){
       else{stopPlay();}
     },2200);
   });
+  const usp=new URLSearchParams(location.search);
+  const qCase=usp.get('case');
+  if(qCase){
+    const idx=cases.findIndex((c,i)=>c.id===qCase||String(i+1)===qCase);
+    if(idx>=0){cIdx=idx;trEl.querySelectorAll('.pg-tabs button').forEach((x,i)=>x.classList.toggle('on',i===cIdx));}
+  }
+  const qStep=parseInt(usp.get('step'),10);
+  if(!isNaN(qStep)&&qStep>=1&&qStep<=cases[cIdx].steps.length)sIdx=qStep-1;
   renderTrace();
 }
 
@@ -595,6 +604,10 @@ if(pg){
       {label:'北京 · 血液病 ★',v:{city:'北京',direction:'hematology',limit:5}},
       {label:'中医双中心 TCM',v:{city:'',direction:'tcm',limit:5}},
       {label:'广州 · 综合检索',v:{city:'广州',direction:'',limit:5}}
+    ],
+    compare_quotes:[
+      {label:'骨科 A/B（排除复诊 / 康复未定价）',v:{direction:'orthopedics',quotes:[{label:'Quote A',currency:'CNY',items:[{name:'Procedure',amount:80000},{name:'Rehabilitation',included:true},{name:'Follow-up',included:false}]},{label:'Quote B',currency:'CNY',items:[{name:'Procedure',amount:70000},{name:'Rehabilitation'},{name:'Follow-up',included:true}]}]}},
+      {label:'混币种 CNY vs USD（Case 02）',v:{direction:'orthopedics',quotes:[{label:'Hospital A',currency:'CNY',items:[{name:'Knee Arthroplasty',amount:95000},{name:'Implant',amount:28000}]},{label:'Hospital B',currency:'USD',items:[{name:'Knee Arthroplasty',amount:14500},{name:'Implant',included:true},{name:'Physiotherapy',included:true},{name:'ICU Contingency'}]}]}}
     ]
   };
   const fieldsEl=pg.querySelector('#pg-fields');
@@ -617,6 +630,10 @@ if(pg){
       const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
       fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${v.city||''}" placeholder="上海 / 北京 / 广州"></div>`+
         `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
+    }else if(tool==='compare_quotes'){
+      const v=vals||presets.compare_quotes[0].v;
+      fieldsEl.innerHTML=`<div class="pg-field"><label>Fictional Quotes JSON (可编辑虚构报价输入)</label><textarea id="f-quotes" spellcheck="false"></textarea></div>`;
+      const ta=fieldsEl.querySelector('#f-quotes');if(ta)ta.value=JSON.stringify(v,null,2);
     }else{
       const v=vals||presets.cost_checklist[0].v;
       const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
@@ -642,6 +659,10 @@ if(pg){
       const d=(pg.querySelector('#f-hdir')?.value||'').trim();if(d)a.direction=d;
       return a;
     }
+    if(tool==='compare_quotes'){
+      try{return JSON.parse(pg.querySelector('#f-quotes')?.value||'{}');}
+      catch(e){throw new Error('Invalid JSON: '+e.message);}
+    }
     return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
   }
 
@@ -657,7 +678,10 @@ if(pg){
   }
 
   async function runCall(){
-    const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:buildArgs()}};
+    let args;
+    try{args=buildArgs();}
+    catch(e){statusEl.className='pg-pill err';statusEl.textContent='JSON Error';outEl.textContent=String(e);return;}
+    const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:args}};
     lastReq=payload;
     if(curlBtn)curlBtn.dataset.copy=`curl -s -X POST ${endpoint} -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '${JSON.stringify(payload)}'`;
     statusEl.className='pg-pill';statusEl.textContent='Calling live MCP…';
@@ -684,6 +708,11 @@ if(pg){
     view=b.dataset.v;renderOut();
   }));
   pg.querySelector('#pg-run').addEventListener('click',runCall);
+  const qTool=new URLSearchParams(location.search).get('tool');
+  if(qTool&&presets[qTool]){
+    tool=qTool;
+    pg.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tool===tool));
+  }
   renderForm();
   runCall();
 }
@@ -1081,9 +1110,10 @@ def index_page(skills, by_dir, cities, ids):
       <div class="pg-title"><span class="dot"></span>Live MCP Playground · v0.3.0 · {MCP_URL}</div>
       <div class="pg-tabs">
         <button type="button" class="on" data-tool="visa_entry_options">visa_entry_options</button>
+        <button type="button" data-tool="compare_quotes">compare_quotes</button>
+        <button type="button" data-tool="cost_checklist">cost_checklist</button>
         <button type="button" data-tool="hospital_search">hospital_search</button>
         <button type="button" data-tool="credential_lookup">credential_lookup</button>
-        <button type="button" data-tool="cost_checklist">cost_checklist</button>
       </div>
     </div>
     <div class="pg-body">
