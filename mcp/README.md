@@ -57,7 +57,9 @@ When you update data, change `as_of`, cite the official source URL, and keep the
 
 `GET /metrics` exposes a 7-day rolling count of tool calls by tool name (`{ total_7d, by_tool_7d, daily }`). It records **only the UTC date and tool name** — never IPs, request arguments, or PII.
 
-`GET /metrics/campaigns?days=14` exposes aggregated campaign and funnel counts (`pageview`, `playground_run`, `trace_interact`, `apply_click`) received via `POST /beacon` from `https://skills.nxlongevity.com`, grouped by `utm_source`, `utm_campaign`, `utm_content`, and route `path`. Strictly zero IPs, zero cookies, zero user-agents, and zero PII.
+`GET /metrics/campaigns?days=14` exposes aggregated campaign and funnel counts (`pageview`, `playground_run`, `trace_interact`, `apply_click`) received via `POST /beacon` from `https://skills.nxlongevity.com`, grouped by `utm_source`, `utm_campaign`, `utm_content`, and route `path`. Strictly zero IPs, zero cookies, zero user-agents, and zero PII. When the Worker secret `METRICS_ADMIN_TOKEN` is set, `/metrics/campaigns` requires `Authorization: Bearer <METRICS_ADMIN_TOKEN>` (for server-to-server reads by NEXA Care Admin).
+
+`GET /apply` redirects to `MCP_ACCESS_APPLICATION_URL` with `source=skillset&medium=mcp` and optionally forwards only sanitized `utm_source` and `utm_campaign` (dropping all other query parameters so no PII is ever forwarded).
 
 To persist counts across Cloudflare Worker isolates, attach a Cloudflare KV namespace bound as `USAGE_KV` in the `nexa-mcp` Worker settings (90-day TTL per daily bucket). Without `USAGE_KV`, the Worker falls back gracefully to an in-memory counter.
 

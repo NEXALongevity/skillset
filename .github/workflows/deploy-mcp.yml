@@ -94,6 +94,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@3 deploy --config mcp/wrangler.deploy.toml --keep-vars
 
+      - name: Sync optional METRICS_ADMIN_TOKEN Worker secret
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          METRICS_ADMIN_TOKEN: ${{ secrets.METRICS_ADMIN_TOKEN }}
+        run: |
+          if [ -n "${METRICS_ADMIN_TOKEN:-}" ]; then
+            printf '%s' "$METRICS_ADMIN_TOKEN" | npx --yes wrangler@3 secret put METRICS_ADMIN_TOKEN --config mcp/wrangler.deploy.toml
+            echo "Synced METRICS_ADMIN_TOKEN Worker secret."
+          else
+            echo "METRICS_ADMIN_TOKEN not set; skipping secret sync."
+          fi
+
       - name: Post-deploy live smoke test
         run: |
           sleep 4

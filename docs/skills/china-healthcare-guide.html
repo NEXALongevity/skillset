@@ -182,6 +182,18 @@ const nxTrack=(()=>{
     }catch(_){}
   }
   send('pageview');
+  const cleanTag=v=>String(v||'').trim().toLowerCase().replace(/[^a-z0-9._-]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,48);
+  const us=cleanTag(utm.s),uc=cleanTag(utm.c);
+  if((us&&us!=='direct'&&us!=='none')||(uc&&uc!=='none')){
+    document.querySelectorAll('a[href*="mcp.nxlongevity.com/apply"]').forEach(a=>{
+      try{
+        const u=new URL(a.href);
+        if(us&&us!=='direct'&&us!=='none')u.searchParams.set('utm_source',us);
+        if(uc&&uc!=='none')u.searchParams.set('utm_campaign',uc);
+        a.href=u.toString();
+      }catch(_){}
+    });
+  }
   document.addEventListener('click',e=>{
     const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
     if(!a)return;
