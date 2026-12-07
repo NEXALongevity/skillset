@@ -6,14 +6,14 @@ All cases are strictly fictional ("虚构病例 / Fictional case") and follow NE
 TRACE_CASES = [
     {
         "id": "uae-oncology",
-        "tab": "Case 01 · UAE Oncology (Shanghai)",
+        "tab": "Case 01 · UAE Oncology · 肿瘤第二意见",
         "badge": "虚构病例 · Fictional Case",
         "prompt": "52-year-old patient from UAE with newly diagnosed colon adenocarcinoma wants a second opinion in Shanghai (21-day stay).",
         "steps": [
             {
                 "stage": "02 · ASSESS",
                 "skill": "needs-assessment",
-                "title": "Triage & Intake Profile",
+                "title": "Triage & Intake Profile · 初步需求评估",
                 "mcp": None,
                 "ms": 310,
                 "input": {
@@ -33,7 +33,7 @@ TRACE_CASES = [
             {
                 "stage": "02 · ASSESS",
                 "skill": "second-opinion-prep",
-                "title": "Clinical Dossier & Doctor Questions",
+                "title": "Clinical Dossier & Doctor Questions · 病历与提问清单",
                 "mcp": None,
                 "ms": 480,
                 "input": {
@@ -50,14 +50,14 @@ TRACE_CASES = [
             {
                 "stage": "03 · MATCH",
                 "skill": "credential-verification",
-                "title": "Sourced Hospital & Official Verification Channels",
+                "title": "Sourced Hospital & Verification Channels · 医院与官方核验",
                 "mcp": "credential_lookup",
                 "ms": 94,
                 "input": {"tool": "credential_lookup", "arguments": {"name": "复旦大学附属肿瘤医院"}},
                 "output": {
                     "matched": "复旦大学附属肿瘤医院 (Fudan University Shanghai Cancer Center)",
                     "source": "Fudan 2023 Specialty Reputation Ranking · Oncology #2",
-                    "verified_on": "2026-11-27",
+                    "verified_on": "2026-12-04",
                     "official_verify": "NHC Physician Registry + NHC Medical Institution Lookup",
                 },
                 "guardrail": "100% sourced from verified dataset · Ranking is reference only, not endorsement",
@@ -65,7 +65,7 @@ TRACE_CASES = [
             {
                 "stage": "04 · TRAVEL",
                 "skill": "visa-entry-policy",
-                "title": "Live Visa & Entry Risk Check",
+                "title": "Live Visa & Entry Risk Check · 签证与入境核查",
                 "mcp": "visa_entry_options",
                 "ms": 82,
                 "input": {
@@ -75,14 +75,14 @@ TRACE_CASES = [
                 "output": {
                     "route": "Mutual Visa Exemption (ordinary passport, in_force_since 2018-01-16)",
                     "medical_risk": "Confirm with Chinese Embassy whether planned hospital care or extended stay requires a visa/residence formality.",
-                    "as_of": "2026-11-27",
+                    "as_of": "2026-12-04",
                 },
                 "guardrail": "Deterministic MCP lookup · Official MFA source cited · No guessing",
             },
             {
                 "stage": "04 · TRAVEL",
                 "skill": "china-payment-readiness",
-                "title": "Overseas Card & Hospital Payment Prep",
+                "title": "Overseas Card & Hospital Payment Prep · 来华支付准备",
                 "mcp": None,
                 "ms": 260,
                 "input": {"cards": ["UAE Visa/Mastercard"], "mainland_sim": False},
@@ -98,7 +98,7 @@ TRACE_CASES = [
             {
                 "stage": "05 · RECOVER",
                 "skill": "return-followup-handover",
-                "title": "Return-Home Physician Handover Pack",
+                "title": "Return-Home Physician Handover Pack · 回国随访交接",
                 "mcp": None,
                 "ms": 340,
                 "input": {"destination": "Dubai oncologist", "language": "EN + ZH"},
@@ -115,28 +115,28 @@ TRACE_CASES = [
     },
     {
         "id": "france-ortho",
-        "tab": "Case 02 · France Orthopedics (Quote & Visa)",
+        "tab": "Case 02 · France Orthopedics · 案例 02 骨科报价",
         "badge": "虚构病例 · Fictional Case",
         "prompt": "64-year-old patient from France planning knee replacement in Shanghai on 2026-12-10 for 28 days, comparing two written hospital quotes.",
         "steps": [
             {
                 "stage": "02 · ASSESS",
                 "skill": "needs-assessment",
-                "title": "Elective Orthopedics Intake",
+                "title": "Elective Orthopedics Intake · 骨科需求评估",
                 "mcp": None,
                 "ms": 290,
                 "input": {"nationality": "France", "direction": "orthopedics", "stay_days": 28},
                 "output": {
                     "status": "suitable_to_proceed",
                     "direction": "orthopedics",
-                    "key_checks": ["Written quote completeness", "Visa expiry boundary (2026-12-31)", "Post-op flight fitness"],
+                    "key_checks": ["Written quote scope & currency alignment", "Medical-purpose visa requirement & 30-day buffer", "Post-op flight fitness"],
                 },
                 "guardrail": "Non-urgent elective screening · No surgical recommendation",
             },
             {
                 "stage": "03 · MATCH",
                 "skill": "cost-estimate",
-                "title": "Line-by-Line Quote Audit (Zero Fabricated Prices)",
+                "title": "Line-by-Line Quote Audit · 逐项报价核对",
                 "mcp": "compare_quotes",
                 "ms": 76,
                 "input": {
@@ -159,7 +159,7 @@ TRACE_CASES = [
             {
                 "stage": "04 · TRAVEL",
                 "skill": "visa-entry-policy",
-                "title": "Policy End-Date & Medical Purpose Warning",
+                "title": "Medical Purpose & Stay-Buffer Check · 签证边界核查",
                 "mcp": "visa_entry_options",
                 "ms": 88,
                 "input": {
@@ -167,18 +167,19 @@ TRACE_CASES = [
                     "arguments": {"nationality": "France", "stay_days": 28, "entry_date": "2026-12-10", "purpose": "medical"},
                 },
                 "output": {
+                    "route": "Unilateral 30-day visa-free (extended until 2028-12-31 per MFA 2026-12-01 notice)",
                     "risks": [
-                        "Unilateral 30-day visa-free list does NOT explicitly list medical treatment",
-                        "Estimated exit (2027-01-07) crosses current policy valid_until (2026-12-31)",
+                        "Published unilateral visa-free purposes do NOT explicitly list medical treatment",
+                        "28-day surgical trip leaves only 2 days of buffer under a 30-day limit — post-op recovery delay would exceed stay limit",
                     ],
-                    "recommendation": "Apply for a visa in advance · Verified as_of 2026-11-27",
+                    "recommendation": "Apply for a formal visa in advance · Verified as_of 2026-12-04",
                 },
-                "guardrail": "Catches date-boundary risk automatically · Official embassy source cited",
+                "guardrail": "Catches medical-purpose & stay-buffer risks automatically · Official MFA source cited",
             },
             {
                 "stage": "05 · RECOVER",
                 "skill": "post-op-recovery-itinerary",
-                "title": "Post-Op Mobility & Flight-Clearance Questions",
+                "title": "Post-Op Mobility & Flight Questions · 术后康复与乘机清单",
                 "mcp": None,
                 "ms": 315,
                 "input": {"procedure": "knee arthroplasty", "flight_duration": "12h long-haul"},

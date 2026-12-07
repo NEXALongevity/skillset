@@ -43,7 +43,7 @@
     <div class="tr-head">
       <div class="pg-title"><span class="dot"></span><span data-i18n="trace_title">Agent Journey Trace Replay · 端到端执行回放</span></div>
       <div class="pg-tabs">
-        <button type="button" class="on">Case 01 · UAE Oncology (Shanghai)</button><button type="button">Case 02 · France Orthopedics (Quote &amp; Visa)</button>
+        <button type="button" class="on">Case 01 · UAE Oncology · 肿瘤第二意见</button><button type="button">Case 02 · France Orthopedics · 案例 02 骨科报价</button>
       </div>
     </div>
     <div class="tr-prompt">
@@ -74,7 +74,7 @@
     </div>
   </div>
 </div>
-<script id="trace-data" type="application/json">[{"id": "uae-oncology", "tab": "Case 01 · UAE Oncology (Shanghai)", "badge": "虚构病例 · Fictional Case", "prompt": "52-year-old patient from UAE with newly diagnosed colon adenocarcinoma wants a second opinion in Shanghai (21-day stay).", "steps": [{"stage": "02 · ASSESS", "skill": "needs-assessment", "title": "Triage & Intake Profile", "mcp": null, "ms": 310, "input": {"nationality": "United Arab Emirates", "direction": "oncology", "red_flags": "none reported (stable outpatient)", "goal": "second opinion & treatment plan review"}, "output": {"status": "suitable_to_proceed", "direction": "oncology", "required_next": ["second-opinion-prep", "compliance-check"], "privacy_note": "Remind coordinator to redact passport number & full name before sharing."}, "guardrail": "No diagnosis made · Emergency red-flag screen passed · Consent check queued"}, {"stage": "02 · ASSESS", "skill": "second-opinion-prep", "title": "Clinical Dossier & Doctor Questions", "mcp": null, "ms": 480, "input": {"records": ["Pathology biopsy PDF", "CT chest/abdomen/pelvis", "CEA lab panel"], "missing_check": true}, "output": {"dossier_ready": ["Bilingual timeline (EN/ZH)", "DICOM imaging checklist", "Pathology block confirmation"], "missing_items": ["Molecular markers (RAS/BRAF/MSI) — ask home oncologist"], "questions_for_doctor": 6}, "guardrail": "Organizes records & questions only · Does not recommend chemo or surgery"}, {"stage": "03 · MATCH", "skill": "credential-verification", "title": "Sourced Hospital & Official Verification Channels", "mcp": "credential_lookup", "ms": 94, "input": {"tool": "credential_lookup", "arguments": {"name": "复旦大学附属肿瘤医院"}}, "output": {"matched": "复旦大学附属肿瘤医院 (Fudan University Shanghai Cancer Center)", "source": "Fudan 2023 Specialty Reputation Ranking · Oncology #2", "verified_on": "2026-11-27", "official_verify": "NHC Physician Registry + NHC Medical Institution Lookup"}, "guardrail": "100% sourced from verified dataset · Ranking is reference only, not endorsement"}, {"stage": "04 · TRAVEL", "skill": "visa-entry-policy", "title": "Live Visa & Entry Risk Check", "mcp": "visa_entry_options", "ms": 82, "input": {"tool": "visa_entry_options", "arguments": {"nationality": "United Arab Emirates", "stay_days": 21, "purpose": "medical"}}, "output": {"route": "Mutual Visa Exemption (ordinary passport, in_force_since 2018-01-16)", "medical_risk": "Confirm with Chinese Embassy whether planned hospital care or extended stay requires a visa/residence formality.", "as_of": "2026-11-27"}, "guardrail": "Deterministic MCP lookup · Official MFA source cited · No guessing"}, {"stage": "04 · TRAVEL", "skill": "china-payment-readiness", "title": "Overseas Card & Hospital Payment Prep", "mcp": null, "ms": 260, "input": {"cards": ["UAE Visa/Mastercard"], "mainland_sim": false}, "output": {"checklist": ["Bind international card to Alipay & WeChat Pay before flight", "Verify single-transaction limit & hospital international dept POS acceptance", "Prepare written itemized receipt request for insurer reimbursement"]}, "guardrail": "Practical logistics only · No unpublished hospital pricing"}, {"stage": "05 · RECOVER", "skill": "return-followup-handover", "title": "Return-Home Physician Handover Pack", "mcp": null, "ms": 340, "input": {"destination": "Dubai oncologist", "language": "EN + ZH"}, "output": {"deliverables": ["Bilingual consultation summary & medication list (INN generic names)", "Follow-up lab/imaging timeline", "Standard NEXA medical disclaimer attached"]}, "guardrail": "Supports continuity of care · Final clinical decisions remain with licensed physicians"}]}, {"id": "france-ortho", "tab": "Case 02 · France Orthopedics (Quote & Visa)", "badge": "虚构病例 · Fictional Case", "prompt": "64-year-old patient from France planning knee replacement in Shanghai on 2026-12-10 for 28 days, comparing two written hospital quotes.", "steps": [{"stage": "02 · ASSESS", "skill": "needs-assessment", "title": "Elective Orthopedics Intake", "mcp": null, "ms": 290, "input": {"nationality": "France", "direction": "orthopedics", "stay_days": 28}, "output": {"status": "suitable_to_proceed", "direction": "orthopedics", "key_checks": ["Written quote completeness", "Visa expiry boundary (2026-12-31)", "Post-op flight fitness"]}, "guardrail": "Non-urgent elective screening · No surgical recommendation"}, {"stage": "03 · MATCH", "skill": "cost-estimate", "title": "Line-by-Line Quote Audit (Zero Fabricated Prices)", "mcp": "compare_quotes", "ms": 76, "input": {"tool": "compare_quotes", "arguments": {"direction": "orthopedics", "quotes": ["Hospital A (CNY, 4 items)", "Hospital B (USD, 6 items)"]}}, "output": {"flags": ["Mixed currencies detected (CNY vs USD) — request FX basis before comparing totals", "Hospital A missing: prosthesis/implant specification, post-op physiotherapy", "Hospital B unpriced: ICU/complication contingency"], "prices_invented": 0}, "guardrail": "Deterministic calculation only · Exposes hidden omissions without inventing prices"}, {"stage": "04 · TRAVEL", "skill": "visa-entry-policy", "title": "Policy End-Date & Medical Purpose Warning", "mcp": "visa_entry_options", "ms": 88, "input": {"tool": "visa_entry_options", "arguments": {"nationality": "France", "stay_days": 28, "entry_date": "2026-12-10", "purpose": "medical"}}, "output": {"risks": ["Unilateral 30-day visa-free list does NOT explicitly list medical treatment", "Estimated exit (2027-01-07) crosses current policy valid_until (2026-12-31)"], "recommendation": "Apply for a visa in advance · Verified as_of 2026-11-27"}, "guardrail": "Catches date-boundary risk automatically · Official embassy source cited"}, {"stage": "05 · RECOVER", "skill": "post-op-recovery-itinerary", "title": "Post-Op Mobility & Flight-Clearance Questions", "mcp": null, "ms": 315, "input": {"procedure": "knee arthroplasty", "flight_duration": "12h long-haul"}, "output": {"questions_for_surgeon": ["Minimum days before long-haul flight clearance & DVT prophylaxis plan", "Wheelchair / airport assistance documentation", "Red-flag symptoms requiring immediate local evaluation before departure"]}, "guardrail": "Prepares surgeon checklist only · Surgeon determines fit-to-fly date"}]}]</script>
+<script id="trace-data" type="application/json">[{"id": "uae-oncology", "tab": "Case 01 · UAE Oncology · 肿瘤第二意见", "badge": "虚构病例 · Fictional Case", "prompt": "52-year-old patient from UAE with newly diagnosed colon adenocarcinoma wants a second opinion in Shanghai (21-day stay).", "steps": [{"stage": "02 · ASSESS", "skill": "needs-assessment", "title": "Triage & Intake Profile · 初步需求评估", "mcp": null, "ms": 310, "input": {"nationality": "United Arab Emirates", "direction": "oncology", "red_flags": "none reported (stable outpatient)", "goal": "second opinion & treatment plan review"}, "output": {"status": "suitable_to_proceed", "direction": "oncology", "required_next": ["second-opinion-prep", "compliance-check"], "privacy_note": "Remind coordinator to redact passport number & full name before sharing."}, "guardrail": "No diagnosis made · Emergency red-flag screen passed · Consent check queued"}, {"stage": "02 · ASSESS", "skill": "second-opinion-prep", "title": "Clinical Dossier & Doctor Questions · 病历与提问清单", "mcp": null, "ms": 480, "input": {"records": ["Pathology biopsy PDF", "CT chest/abdomen/pelvis", "CEA lab panel"], "missing_check": true}, "output": {"dossier_ready": ["Bilingual timeline (EN/ZH)", "DICOM imaging checklist", "Pathology block confirmation"], "missing_items": ["Molecular markers (RAS/BRAF/MSI) — ask home oncologist"], "questions_for_doctor": 6}, "guardrail": "Organizes records & questions only · Does not recommend chemo or surgery"}, {"stage": "03 · MATCH", "skill": "credential-verification", "title": "Sourced Hospital & Verification Channels · 医院与官方核验", "mcp": "credential_lookup", "ms": 94, "input": {"tool": "credential_lookup", "arguments": {"name": "复旦大学附属肿瘤医院"}}, "output": {"matched": "复旦大学附属肿瘤医院 (Fudan University Shanghai Cancer Center)", "source": "Fudan 2023 Specialty Reputation Ranking · Oncology #2", "verified_on": "2026-12-04", "official_verify": "NHC Physician Registry + NHC Medical Institution Lookup"}, "guardrail": "100% sourced from verified dataset · Ranking is reference only, not endorsement"}, {"stage": "04 · TRAVEL", "skill": "visa-entry-policy", "title": "Live Visa & Entry Risk Check · 签证与入境核查", "mcp": "visa_entry_options", "ms": 82, "input": {"tool": "visa_entry_options", "arguments": {"nationality": "United Arab Emirates", "stay_days": 21, "purpose": "medical"}}, "output": {"route": "Mutual Visa Exemption (ordinary passport, in_force_since 2018-01-16)", "medical_risk": "Confirm with Chinese Embassy whether planned hospital care or extended stay requires a visa/residence formality.", "as_of": "2026-12-04"}, "guardrail": "Deterministic MCP lookup · Official MFA source cited · No guessing"}, {"stage": "04 · TRAVEL", "skill": "china-payment-readiness", "title": "Overseas Card & Hospital Payment Prep · 来华支付准备", "mcp": null, "ms": 260, "input": {"cards": ["UAE Visa/Mastercard"], "mainland_sim": false}, "output": {"checklist": ["Bind international card to Alipay & WeChat Pay before flight", "Verify single-transaction limit & hospital international dept POS acceptance", "Prepare written itemized receipt request for insurer reimbursement"]}, "guardrail": "Practical logistics only · No unpublished hospital pricing"}, {"stage": "05 · RECOVER", "skill": "return-followup-handover", "title": "Return-Home Physician Handover Pack · 回国随访交接", "mcp": null, "ms": 340, "input": {"destination": "Dubai oncologist", "language": "EN + ZH"}, "output": {"deliverables": ["Bilingual consultation summary & medication list (INN generic names)", "Follow-up lab/imaging timeline", "Standard NEXA medical disclaimer attached"]}, "guardrail": "Supports continuity of care · Final clinical decisions remain with licensed physicians"}]}, {"id": "france-ortho", "tab": "Case 02 · France Orthopedics · 案例 02 骨科报价", "badge": "虚构病例 · Fictional Case", "prompt": "64-year-old patient from France planning knee replacement in Shanghai on 2026-12-10 for 28 days, comparing two written hospital quotes.", "steps": [{"stage": "02 · ASSESS", "skill": "needs-assessment", "title": "Elective Orthopedics Intake · 骨科需求评估", "mcp": null, "ms": 290, "input": {"nationality": "France", "direction": "orthopedics", "stay_days": 28}, "output": {"status": "suitable_to_proceed", "direction": "orthopedics", "key_checks": ["Written quote scope & currency alignment", "Medical-purpose visa requirement & 30-day buffer", "Post-op flight fitness"]}, "guardrail": "Non-urgent elective screening · No surgical recommendation"}, {"stage": "03 · MATCH", "skill": "cost-estimate", "title": "Line-by-Line Quote Audit · 逐项报价核对", "mcp": "compare_quotes", "ms": 76, "input": {"tool": "compare_quotes", "arguments": {"direction": "orthopedics", "quotes": ["Hospital A (CNY, 4 items)", "Hospital B (USD, 6 items)"]}}, "output": {"flags": ["Mixed currencies detected (CNY vs USD) — request FX basis before comparing totals", "Hospital A missing: prosthesis/implant specification, post-op physiotherapy", "Hospital B unpriced: ICU/complication contingency"], "prices_invented": 0}, "guardrail": "Deterministic calculation only · Exposes hidden omissions without inventing prices"}, {"stage": "04 · TRAVEL", "skill": "visa-entry-policy", "title": "Medical Purpose & Stay-Buffer Check · 签证边界核查", "mcp": "visa_entry_options", "ms": 88, "input": {"tool": "visa_entry_options", "arguments": {"nationality": "France", "stay_days": 28, "entry_date": "2026-12-10", "purpose": "medical"}}, "output": {"route": "Unilateral 30-day visa-free (extended until 2028-12-31 per MFA 2026-12-01 notice)", "risks": ["Published unilateral visa-free purposes do NOT explicitly list medical treatment", "28-day surgical trip leaves only 2 days of buffer under a 30-day limit — post-op recovery delay would exceed stay limit"], "recommendation": "Apply for a formal visa in advance · Verified as_of 2026-12-04"}, "guardrail": "Catches medical-purpose & stay-buffer risks automatically · Official MFA source cited"}, {"stage": "05 · RECOVER", "skill": "post-op-recovery-itinerary", "title": "Post-Op Mobility & Flight Questions · 术后康复与乘机清单", "mcp": null, "ms": 315, "input": {"procedure": "knee arthroplasty", "flight_duration": "12h long-haul"}, "output": {"questions_for_surgeon": ["Minimum days before long-haul flight clearance & DVT prophylaxis plan", "Wheelchair / airport assistance documentation", "Red-flag symptoms requiring immediate local evaluation before departure"]}, "guardrail": "Prepares surgeon checklist only · Surgeon determines fit-to-fly date"}]}]</script>
 </div></section>
 
 <section class="block" id="skills" style="padding-top:40px"><div class="wrap">
@@ -96,9 +96,10 @@
       <div class="pg-title"><span class="dot"></span>Live MCP Playground · v0.3.0 · https://mcp.nxlongevity.com/mcp</div>
       <div class="pg-tabs">
         <button type="button" class="on" data-tool="visa_entry_options">visa_entry_options</button>
+        <button type="button" data-tool="compare_quotes">compare_quotes</button>
+        <button type="button" data-tool="cost_checklist">cost_checklist</button>
         <button type="button" data-tool="hospital_search">hospital_search</button>
         <button type="button" data-tool="credential_lookup">credential_lookup</button>
-        <button type="button" data-tool="cost_checklist">cost_checklist</button>
       </div>
     </div>
     <div class="pg-body">
@@ -294,6 +295,14 @@ if(trEl&&trDataEl){
       else{stopPlay();}
     },2200);
   });
+  const usp=new URLSearchParams(location.search);
+  const qCase=usp.get('case');
+  if(qCase){
+    const idx=cases.findIndex((c,i)=>c.id===qCase||String(i+1)===qCase);
+    if(idx>=0){cIdx=idx;trEl.querySelectorAll('.pg-tabs button').forEach((x,i)=>x.classList.toggle('on',i===cIdx));}
+  }
+  const qStep=parseInt(usp.get('step'),10);
+  if(!isNaN(qStep)&&qStep>=1&&qStep<=cases[cIdx].steps.length)sIdx=qStep-1;
   renderTrace();
 }
 
@@ -369,6 +378,10 @@ if(pg){
       {label:'北京 · 血液病 ★',v:{city:'北京',direction:'hematology',limit:5}},
       {label:'中医双中心 TCM',v:{city:'',direction:'tcm',limit:5}},
       {label:'广州 · 综合检索',v:{city:'广州',direction:'',limit:5}}
+    ],
+    compare_quotes:[
+      {label:'骨科 A/B（排除复诊 / 康复未定价）',v:{direction:'orthopedics',quotes:[{label:'Quote A',currency:'CNY',items:[{name:'Procedure',amount:80000},{name:'Rehabilitation',included:true},{name:'Follow-up',included:false}]},{label:'Quote B',currency:'CNY',items:[{name:'Procedure',amount:70000},{name:'Rehabilitation'},{name:'Follow-up',included:true}]}]}},
+      {label:'混币种 CNY vs USD（Case 02）',v:{direction:'orthopedics',quotes:[{label:'Hospital A',currency:'CNY',items:[{name:'Knee Arthroplasty',amount:95000},{name:'Implant',amount:28000}]},{label:'Hospital B',currency:'USD',items:[{name:'Knee Arthroplasty',amount:14500},{name:'Implant',included:true},{name:'Physiotherapy',included:true},{name:'ICU Contingency'}]}]}}
     ]
   };
   const fieldsEl=pg.querySelector('#pg-fields');
@@ -391,6 +404,10 @@ if(pg){
       const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
       fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${v.city||''}" placeholder="上海 / 北京 / 广州"></div>`+
         `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
+    }else if(tool==='compare_quotes'){
+      const v=vals||presets.compare_quotes[0].v;
+      fieldsEl.innerHTML=`<div class="pg-field"><label>Fictional Quotes JSON (可编辑虚构报价输入)</label><textarea id="f-quotes" spellcheck="false"></textarea></div>`;
+      const ta=fieldsEl.querySelector('#f-quotes');if(ta)ta.value=JSON.stringify(v,null,2);
     }else{
       const v=vals||presets.cost_checklist[0].v;
       const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
@@ -416,6 +433,10 @@ if(pg){
       const d=(pg.querySelector('#f-hdir')?.value||'').trim();if(d)a.direction=d;
       return a;
     }
+    if(tool==='compare_quotes'){
+      try{return JSON.parse(pg.querySelector('#f-quotes')?.value||'{}');}
+      catch(e){throw new Error('Invalid JSON: '+e.message);}
+    }
     return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
   }
 
@@ -431,7 +452,10 @@ if(pg){
   }
 
   async function runCall(){
-    const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:buildArgs()}};
+    let args;
+    try{args=buildArgs();}
+    catch(e){statusEl.className='pg-pill err';statusEl.textContent='JSON Error';outEl.textContent=String(e);return;}
+    const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:args}};
     lastReq=payload;
     if(curlBtn)curlBtn.dataset.copy=`curl -s -X POST ${endpoint} -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '${JSON.stringify(payload)}'`;
     statusEl.className='pg-pill';statusEl.textContent='Calling live MCP…';
@@ -458,6 +482,11 @@ if(pg){
     view=b.dataset.v;renderOut();
   }));
   pg.querySelector('#pg-run').addEventListener('click',runCall);
+  const qTool=new URLSearchParams(location.search).get('tool');
+  if(qTool&&presets[qTool]){
+    tool=qTool;
+    pg.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tool===tool));
+  }
   renderForm();
   runCall();
 }

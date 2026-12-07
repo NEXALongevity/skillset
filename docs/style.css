@@ -243,8 +243,9 @@ footer a{color:var(--muted)}
 .pg-in{padding:20px;border-right:1px solid var(--panel-b);display:flex;flex-direction:column;gap:14px}
 @media(max-width:900px){.pg-in{border-right:0;border-bottom:1px solid var(--panel-b)}}
 .pg-field label{display:block;font:11.5px var(--mono);color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
-.pg-field input,.pg-field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03);color:var(--fg);font:14px var(--mono);outline:none}
-.pg-field input:focus,.pg-field select:focus{border-color:var(--teal)}
+.pg-field input,.pg-field select,.pg-field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03);color:var(--fg);font:13.5px var(--mono);outline:none}
+.pg-field textarea{min-height:142px;resize:vertical;line-height:1.5;font-size:12px}
+.pg-field input:focus,.pg-field select:focus,.pg-field textarea:focus{border-color:var(--teal)}
 .pg-field select option{background:#0a0f1c;color:var(--fg)}
 .pg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pg-presets{display:flex;flex-wrap:wrap;gap:6px}
