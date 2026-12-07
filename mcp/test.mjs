@@ -192,10 +192,56 @@ try {
   assert.ok(h.care_status.includes("unavailable"));
   const landingInfo = await (await worker.fetch(new Request("https://x/"), careEnv)).json();
   assert.equal(landingInfo.endpoints.directory, "/mcp/directory");
+  assert.equal(landingInfo.endpoints.campaigns, "/metrics/campaigns");
   assert.equal(landingInfo.data_as_of.care_directory, "enabled");
   assert.ok(landingInfo.terms.includes("TERMS.md"));
 } finally {
   globalThis.fetch = realFetch;
 }
+
+// Zero-PII UTM campaign attribution radar (/beacon + /metrics/campaigns)
+assert.equal((await worker.fetch(new Request("https://x/beacon", { method: "GET" }))).status, 405);
+assert.equal((await worker.fetch(new Request("https://x/beacon", {
+  method: "POST",
+  headers: { origin: "https://evil.example", "content-type": "text/plain" },
+  body: JSON.stringify({ event: "pageview", utm_source: "linkedin" }),
+}))).status, 403);
+assert.equal((await worker.fetch(new Request("https://x/beacon", {
+  method: "POST",
+  headers: { origin: "https://skills.nxlongevity.com", "content-type": "text/plain" },
+  body: JSON.stringify({ event: "bogus_event" }),
+}))).status, 400);
+assert.equal((await worker.fetch(new Request("https://x/beacon", {
+  method: "POST",
+  headers: { origin: "https://skills.nxlongevity.com", "content-type": "text/plain" },
+  body: JSON.stringify({ event: "pageview", utm_source: "LinkedIn", utm_campaign: "v030_launch", utm_content: "founder_post", path: "/?utm_source=linkedin" }),
+}))).status, 204);
+const memCamp = await (await worker.fetch(new Request("https://x/metrics/campaigns?days=7"))).json();
+assert.equal(memCamp.storage, "memory");
+assert.equal(memCamp.window_days, 7);
+assert.equal(memCamp.total_events, 1);
+assert.equal(memCamp.by_event.pageview, 1);
+assert.equal(memCamp.by_source.linkedin, 1);
+assert.equal(memCamp.by_campaign.v030_launch, 1);
+assert.equal(memCamp.by_content.founder_post, 1);
+assert.equal(memCamp.by_path["/"], 1);
+assert.equal((await worker.fetch(new Request("https://x/metrics/campaigns", { method: "POST" }))).status, 405);
+
+const campPending = [];
+const campCtx = { waitUntil(p) { campPending.push(p); } };
+assert.equal((await worker.fetch(new Request("https://x/beacon", {
+  method: "POST",
+  headers: { origin: "https://skills.nxlongevity.com", "content-type": "text/plain" },
+  body: JSON.stringify({ event: "playground_run", utm_source: "hn", utm_campaign: "show_hn", path: "/index.html" }),
+}), { USAGE_KV: mockKv }, campCtx)).status, 204);
+await Promise.all(campPending);
+const kvCamp = await (await worker.fetch(new Request("https://x/metrics/campaigns?days=14"), { USAGE_KV: mockKv })).json();
+assert.equal(kvCamp.storage, "kv");
+assert.equal(kvCamp.window_days, 14);
+assert.equal(kvCamp.total_events, 1);
+assert.equal(kvCamp.by_event.playground_run, 1);
+assert.equal(kvCamp.by_source.hn, 1);
+assert.equal(kvCamp.by_campaign.show_hn, 1);
+assert.equal(kvCamp.by_path["/index.html"], 1);
 
 console.log("all MCP smoke tests passed");

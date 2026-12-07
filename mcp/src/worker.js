@@ -595,6 +595,108 @@ async function readMetrics(env) {
   };
 }
 
+// ---------- zero-PII UTM campaign attribution radar (no IPs, no cookies, no user-agents, no PII) ----------
+const MEM_CAMP = new Map(); // day -> { total, events, sources, campaigns, contents, paths }
+const ALLOWED_BEACON_ORIGINS = new Set(["https://skills.nxlongevity.com"]);
+const ALLOWED_BEACON_EVENTS = new Set(["pageview", "playground_run", "trace_interact", "apply_click"]);
+const MAX_CAMP_DIM_KEYS = 150;
+
+function cleanBeaconTag(val, fallback = "none") {
+  if (typeof val !== "string") return fallback;
+  const s = val.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").slice(0, 48);
+  return s || fallback;
+}
+
+function cleanBeaconPath(val) {
+  if (typeof val !== "string") return "/";
+  let p = val.trim().split(/[?#]/)[0];
+  if (!p.startsWith("/")) p = "/" + p;
+  p = p.replace(/\/+/g, "/").replace(/[^a-zA-Z0-9._/-]/g, "").slice(0, 64);
+  return p || "/";
+}
+
+function bumpCampDim(map, key) {
+  const k = (Object.prototype.hasOwnProperty.call(map, key) || Object.keys(map).length < MAX_CAMP_DIM_KEYS) ? key : "_other";
+  map[k] = (map[k] || 0) + 1;
+}
+
+function bumpCampBucket(bucket, evt) {
+  const b = bucket && typeof bucket === "object"
+    ? {
+        total: bucket.total || 0,
+        events: { ...(bucket.events || {}) },
+        sources: { ...(bucket.sources || {}) },
+        campaigns: { ...(bucket.campaigns || {}) },
+        contents: { ...(bucket.contents || {}) },
+        paths: { ...(bucket.paths || {}) },
+      }
+    : { total: 0, events: {}, sources: {}, campaigns: {}, contents: {}, paths: {} };
+  b.total += 1;
+  bumpCampDim(b.events, evt.event);
+  bumpCampDim(b.sources, evt.source);
+  if (evt.campaign !== "none") bumpCampDim(b.campaigns, evt.campaign);
+  if (evt.content !== "none") bumpCampDim(b.contents, evt.content);
+  bumpCampDim(b.paths, evt.path);
+  return b;
+}
+
+function recordCampaignEvent(evt, env, ctx) {
+  const day = utcDay(0);
+  if (env && env.USAGE_KV && typeof env.USAGE_KV.get === "function") {
+    const dayKey = `camp:${day}`;
+    const task = (async () => {
+      try {
+        const cur = await env.USAGE_KV.get(dayKey, "json");
+        await env.USAGE_KV.put(dayKey, JSON.stringify(bumpCampBucket(cur, evt)), { expirationTtl: 90 * 86400 });
+      } catch (_) {}
+    })();
+    if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(task);
+    return task;
+  }
+  MEM_CAMP.set(day, bumpCampBucket(MEM_CAMP.get(day), evt));
+  return null;
+}
+
+async function readCampaignMetrics(env, daysParam) {
+  const win = Math.min(30, Math.max(1, parseInt(daysParam || "14", 10) || 14));
+  const days = Array.from({ length: win }, (_, i) => utcDay(i));
+  const useKv = Boolean(env && env.USAGE_KV && typeof env.USAGE_KV.get === "function");
+  const daily = [];
+  const byEvent = {}, bySource = {}, byCampaign = {}, byContent = {}, byPath = {};
+  let total = 0;
+  const merge = (dst, src) => {
+    for (const [k, v] of Object.entries(src || {})) dst[k] = (dst[k] || 0) + v;
+  };
+  for (const d of days) {
+    let bucket = null;
+    if (useKv) {
+      try { bucket = await env.USAGE_KV.get(`camp:${d}`, "json"); } catch (_) {}
+    } else {
+      bucket = MEM_CAMP.get(d) || null;
+    }
+    const t = bucket?.total || 0;
+    total += t;
+    merge(byEvent, bucket?.events);
+    merge(bySource, bucket?.sources);
+    merge(byCampaign, bucket?.campaigns);
+    merge(byContent, bucket?.contents);
+    merge(byPath, bucket?.paths);
+    daily.push({ date: d, total: t, events: bucket?.events || {}, sources: bucket?.sources || {}, campaigns: bucket?.campaigns || {} });
+  }
+  return {
+    privacy: "Anonymous aggregated campaign & funnel counts only. Zero IPs, zero cookies, zero user-agents, zero PII.",
+    storage: useKv ? "kv" : "memory",
+    window_days: win,
+    total_events: total,
+    by_event: byEvent,
+    by_source: bySource,
+    by_campaign: byCampaign,
+    by_content: byContent,
+    by_path: byPath,
+    daily,
+  };
+}
+
 // ---------- JSON-RPC ----------
 async function rpc(msg, group, env, ctx, auth = null) {
   const { id, method, params = {} } = msg;
@@ -633,7 +735,7 @@ function landing(env = {}) {
   const careEnabled = Boolean(env && typeof env.CARE_MCP_BASE === "string" && env.CARE_MCP_BASE.trim());
   return json({
     server: SERVER,
-    endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", directory: "/mcp/directory", metrics: "/metrics", key_metrics: "/metrics/me" },
+    endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", directory: "/mcp/directory", metrics: "/metrics", campaigns: "/metrics/campaigns", key_metrics: "/metrics/me" },
     transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)",
     auth: "Optional Authorization: Bearer <key> for registered quota & usage tracking",
     tools: Object.keys(TOOLS),
@@ -650,9 +752,35 @@ export async function handle(request, env = {}, ctx = null) {
   const url = new URL(request.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+  if (path === "/beacon") {
+    if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST, OPTIONS", ...CORS } });
+    const origin = request.headers.get("origin");
+    if (origin && !ALLOWED_BEACON_ORIGINS.has(origin)) return json({ error: "Origin not allowed." }, 403);
+    let raw = "";
+    try { raw = await request.text(); } catch (_) { return json({ error: "Invalid beacon body." }, 400); }
+    if (!raw || raw.length > 1024) return json({ error: "Invalid beacon payload." }, 400);
+    let data;
+    try { data = JSON.parse(raw); } catch (_) { return json({ error: "Invalid beacon JSON." }, 400); }
+    if (!data || typeof data !== "object" || Array.isArray(data) || !ALLOWED_BEACON_EVENTS.has(data.event)) {
+      return json({ error: "Invalid beacon event." }, 400);
+    }
+    const evt = {
+      event: data.event,
+      source: cleanBeaconTag(data.utm_source ?? data.source, "direct"),
+      campaign: cleanBeaconTag(data.utm_campaign ?? data.campaign, "none"),
+      content: cleanBeaconTag(data.utm_content ?? data.content, "none"),
+      path: cleanBeaconPath(data.path),
+    };
+    recordCampaignEvent(evt, env, ctx);
+    return new Response(null, { status: 204, headers: CORS });
+  }
   if (path === "/metrics") {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
     return json(await readMetrics(env), 200, { "Cache-Control": "no-store" });
+  }
+  if (path === "/metrics/campaigns") {
+    if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
+    return json(await readCampaignMetrics(env, url.searchParams.get("days")), 200, { "Cache-Control": "no-store" });
   }
   if (path === "/metrics/me") {
     if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
