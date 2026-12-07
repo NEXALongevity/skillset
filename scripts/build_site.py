@@ -464,6 +464,46 @@ details.fold>.fold-body{padding:20px 22px}
 
 JS = r"""
 (()=>{
+/* Zero-cookie UTM campaign & funnel beacon (prod host only, zero PII) */
+const nxTrack=(()=>{
+  const PROD=location.hostname==='skills.nxlongevity.com';
+  const BEACON='https://mcp.nxlongevity.com/beacon';
+  let utm={s:'',c:'',k:''};
+  try{
+    const usp=new URLSearchParams(location.search);
+    const qs=usp.get('utm_source')||'',qc=usp.get('utm_campaign')||'',qk=usp.get('utm_content')||'';
+    if(qs||qc||qk){
+      utm={s:qs,c:qc,k:qk};
+      sessionStorage.setItem('nexa_utm',JSON.stringify(utm));
+    }else{
+      const saved=sessionStorage.getItem('nexa_utm');
+      if(saved){utm=JSON.parse(saved)||utm;}
+      else if(document.referrer){
+        try{
+          const rh=new URL(document.referrer).hostname.replace(/^www\./,'');
+          if(rh&&rh!=='skills.nxlongevity.com')utm.s=rh;
+        }catch(_){}
+      }
+    }
+  }catch(_){}
+  function send(ev){
+    if(!PROD)return;
+    try{
+      const payload=JSON.stringify({event:ev,utm_source:utm.s||'direct',utm_campaign:utm.c||'',utm_content:utm.k||'',path:location.pathname||'/'});
+      if(navigator.sendBeacon){navigator.sendBeacon(BEACON,new Blob([payload],{type:'text/plain'}));}
+      else{fetch(BEACON,{method:'POST',headers:{'content-type':'text/plain'},body:payload,keepalive:true}).catch(()=>{});}
+    }catch(_){}
+  }
+  send('pageview');
+  document.addEventListener('click',e=>{
+    const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+    if(!a)return;
+    const href=a.getAttribute('href')||'';
+    if(href.includes('mcp.nxlongevity.com/apply')||/(^|\/)partner\.html($|[?#])/.test(href))send('apply_click');
+  });
+  return send;
+})();
+
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
 document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
 document.querySelectorAll('.grid .card').forEach(c=>{const show=f==='all'||(f==='mcp'?c.dataset.mcp==='1':c.dataset.stage===f);c.classList.toggle('hide',!show);if(show)c.classList.add('in')});}));
@@ -476,7 +516,8 @@ const trEl=document.getElementById('agent-trace');
 const trDataEl=document.getElementById('trace-data');
 if(trEl&&trDataEl){
   const cases=JSON.parse(trDataEl.textContent);
-  let cIdx=0,sIdx=0,timer=null;
+  let cIdx=0,sIdx=0,timer=null,trTracked=false;
+  const trackTrace=()=>{if(!trTracked){trTracked=true;nxTrack('trace_interact');}};
   const listEl=trEl.querySelector('#tr-list');
   const promptEl=trEl.querySelector('#tr-prompt');
   const badgeEl=trEl.querySelector('#tr-badge');
@@ -498,7 +539,7 @@ if(trEl&&trDataEl){
       const mcpTag=s.mcp?`<span class="badge" style="margin:0">MCP</span>`:'';
       return `<button type="button" class="tr-step ${cls}" data-i="${i}"><div class="top"><span>${s.stage}</span><span>${mcpTag} ${s.ms}ms</span></div><div class="sk">${i<=sIdx?'✓ ':'○ '}${s.skill}</div><div class="t">${s.title}</div></button>`;
     }).join('');
-    listEl.querySelectorAll('.tr-step').forEach(b=>b.addEventListener('click',()=>{stopPlay();sIdx=+b.dataset.i;renderTrace();}));
+    listEl.querySelectorAll('.tr-step').forEach(b=>b.addEventListener('click',()=>{trackTrace();stopPlay();sIdx=+b.dataset.i;renderTrace();}));
     titleEl.textContent=`Step ${sIdx+1}/${c.steps.length} · ${st.title}`;
     metaEl.innerHTML=(st.mcp?`<span class="badge" style="margin:0">MCP: ${st.mcp}</span> `:'')+`<span class="pg-pill ok">${st.stage} · ${st.ms} ms</span>`;
     inEl.textContent=JSON.stringify(st.input,null,2);
@@ -508,12 +549,13 @@ if(trEl&&trDataEl){
     linkEl.textContent=`查看 ${st.skill} →`;
   }
   trEl.querySelectorAll('.pg-tabs button').forEach((b,i)=>b.addEventListener('click',()=>{
-    stopPlay();trEl.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
+    trackTrace();stopPlay();trEl.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
     cIdx=i;sIdx=0;renderTrace();
   }));
-  trEl.querySelector('#tr-next').addEventListener('click',()=>{stopPlay();sIdx=(sIdx+1)%cases[cIdx].steps.length;renderTrace();});
+  trEl.querySelector('#tr-next').addEventListener('click',()=>{trackTrace();stopPlay();sIdx=(sIdx+1)%cases[cIdx].steps.length;renderTrace();});
   trEl.querySelector('#tr-reset').addEventListener('click',()=>{stopPlay();sIdx=0;renderTrace();});
   playBtn.addEventListener('click',()=>{
+    trackTrace();
     if(timer){stopPlay();return;}
     playBtn.textContent='⏸ 暂停 Pause';
     timer=setInterval(()=>{
@@ -641,7 +683,7 @@ if(pg){
     }
     presetsEl.innerHTML=(presets[tool]||[]).map((p,i)=>`<button type="button" data-p="${i}">${p.label}</button>`).join('');
     presetsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-      renderForm(presets[tool][+b.dataset.p].v);runCall();
+      renderForm(presets[tool][+b.dataset.p].v);nxTrack('playground_run');runCall();
     }));
   }
 
@@ -701,13 +743,13 @@ if(pg){
 
   pg.querySelectorAll('.pg-tabs button').forEach(b=>b.addEventListener('click',()=>{
     pg.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
-    tool=b.dataset.tool;renderForm();runCall();
+    tool=b.dataset.tool;renderForm();nxTrack('playground_run');runCall();
   }));
   pg.querySelectorAll('.pg-view-tabs button').forEach(b=>b.addEventListener('click',()=>{
     pg.querySelectorAll('.pg-view-tabs button').forEach(x=>x.classList.toggle('on',x===b));
     view=b.dataset.v;renderOut();
   }));
-  pg.querySelector('#pg-run').addEventListener('click',runCall);
+  pg.querySelector('#pg-run').addEventListener('click',()=>{nxTrack('playground_run');runCall();});
   const qTool=new URLSearchParams(location.search).get('tool');
   if(qTool&&presets[qTool]){
     tool=qTool;
@@ -815,6 +857,14 @@ FAVICON_URI = (
 )
 
 
+CF_WEB_ANALYTICS = (
+    "<!-- Cloudflare Web Analytics -->"
+    "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' "
+    "data-cf-beacon='{\"token\": \"d32fd341acdc4974a5b2141998fc37a1\"}'></script>"
+    "<!-- End Cloudflare Web Analytics -->"
+)
+
+
 def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=None):
     up = "../" * depth
     lang_sw = ""
@@ -861,7 +911,7 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
 <span data-i18n="footer_agent_lbl">Agent 入口：</span><a href="{up}llms.txt">llms.txt</a> · <a href="{up}skills.json">skills.json</a> · <a href="{up}.well-known/mcp.json">mcp.json</a> · <a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a> · <a href="{up}specialties/index.html" data-i18n="nav_centers">卓越专科</a> · <a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a> · <a href="{up}status.html" data-i18n="nav_status">状态</a><br>
 <a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="{REPO}">GitHub</a> · <a href="{REPO}/discussions">Discussions</a> · <a href="{LINKEDIN_URL}">LinkedIn</a></div>
 </div></div></footer>
-{i18n_script}<script>{JS}</script></body></html>"""
+{i18n_script}<script>{JS}</script>{CF_WEB_ANALYTICS}</body></html>"""
 
 
 def load_skills():
