@@ -231,13 +231,19 @@ out[t] = vc.channels[t];
 }
 return { as_of: vc.as_of, channels: out, record_template: { item: "", channel_url: "", checked_on: "YYYY-MM-DD", result: "match | mismatch | not found", evidence: "screenshot path" }, rules: ["Only mark verified when you saw the official record.", "Not found ≠ unlicensed; record as unverified.", "Re-verify every 12 months."], note: vc.note, disclaimer: DISCLAIMER };
 }
-function applicationUrl(configuredUrl) {
+function applicationUrl(configuredUrl, attribution = null) {
 if (!configuredUrl) return null;
 try {
 const url = new URL(configuredUrl);
 if (url.origin !== CARE_ORIGIN || url.username || url.password) return null;
 url.searchParams.set("source", "skillset");
 url.searchParams.set("medium", "mcp");
+if (attribution && typeof attribution === "object") {
+const us = cleanBeaconTag(attribution.utm_source, "");
+const uc = cleanBeaconTag(attribution.utm_campaign, "");
+if (us && us !== "direct" && us !== "none") url.searchParams.set("utm_source", us);
+if (uc && uc !== "none") url.searchParams.set("utm_campaign", uc);
+}
 return url.toString();
 } catch (_) {
 return null;
@@ -688,6 +694,14 @@ terms: TERMS_URL,
 disclaimer: DISCLAIMER,
 });
 }
+function safeEqual(a, b) {
+const ba = new TextEncoder().encode(String(a || ""));
+const bb = new TextEncoder().encode(String(b || ""));
+let diff = ba.length ^ bb.length;
+const n = Math.max(ba.length, bb.length);
+for (let i = 0; i < n; i++) diff |= (ba[i] || 0) ^ (bb[i] || 0);
+return diff === 0;
+}
 export async function handle(request, env = {}, ctx = null) {
 const url = new URL(request.url);
 const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -720,6 +734,13 @@ return json(await readMetrics(env), 200, { "Cache-Control": "no-store" });
 }
 if (path === "/metrics/campaigns") {
 if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
+const adminTok = env && typeof env.METRICS_ADMIN_TOKEN === "string" ? env.METRICS_ADMIN_TOKEN.trim() : "";
+if (adminTok) {
+const m = (request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
+if (!m || !safeEqual(m[1].trim(), adminTok)) {
+return json({ error: "Authorization: Bearer <METRICS_ADMIN_TOKEN> required." }, 401, { "Cache-Control": "no-store" });
+}
+}
 return json(await readCampaignMetrics(env, url.searchParams.get("days")), 200, { "Cache-Control": "no-store" });
 }
 if (path === "/metrics/me") {
@@ -733,7 +754,10 @@ if (path === "/apply") {
 if (request.method !== "GET" && request.method !== "HEAD") {
 return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
 }
-const target = applicationUrl(env.MCP_ACCESS_APPLICATION_URL);
+const target = applicationUrl(env.MCP_ACCESS_APPLICATION_URL, {
+utm_source: url.searchParams.get("utm_source"),
+utm_campaign: url.searchParams.get("utm_campaign"),
+});
 return target
 ? new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } })
 : json(accessApplication({}, env), 503);

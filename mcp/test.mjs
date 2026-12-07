@@ -244,4 +244,23 @@ assert.equal(kvCamp.by_source.hn, 1);
 assert.equal(kvCamp.by_campaign.show_hn, 1);
 assert.equal(kvCamp.by_path["/index.html"], 1);
 
+// Optional METRICS_ADMIN_TOKEN protection on /metrics/campaigns
+const protectedEnv = { USAGE_KV: mockKv, METRICS_ADMIN_TOKEN: "sec_care_radar_123" };
+assert.equal((await worker.fetch(new Request("https://x/metrics/campaigns"), protectedEnv)).status, 401);
+assert.equal((await worker.fetch(new Request("https://x/metrics/campaigns", { headers: { authorization: "Bearer wrong" } }), protectedEnv)).status, 401);
+const authCampRes = await worker.fetch(new Request("https://x/metrics/campaigns?days=7", { headers: { authorization: "Bearer sec_care_radar_123" } }), protectedEnv);
+assert.equal(authCampRes.status, 200);
+assert.equal((await authCampRes.json()).total_events, 1);
+
+// Allowlisted non-PII UTM forwarding on /apply (still drops arbitrary params like contact)
+const utmApply = await worker.fetch(
+  new Request("https://x/apply?utm_source=LinkedIn&utm_campaign=skillset_launch&contact=pii@example.com"),
+  applicationEnv
+);
+assert.equal(utmApply.status, 302);
+assert.equal(
+  utmApply.headers.get("location"),
+  "https://care.nxlongevity.com/mcp/apply?lang=en&source=skillset&medium=mcp&utm_source=linkedin&utm_campaign=skillset_launch"
+);
+
 console.log("all MCP smoke tests passed");
