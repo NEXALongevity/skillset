@@ -721,7 +721,10 @@ async function rpc(msg, group, env, ctx, auth = null) {
       if (!entry) return fail(-32602, `Unknown tool: ${params.name}`);
       recordToolCall(entry[0], env, ctx, auth);
       try {
-        const result = await entry[1].fn(params.arguments || {}, env);
+        const raw = await entry[1].fn(params.arguments || {}, env);
+        const result = (raw && typeof raw === "object" && !Array.isArray(raw) && !raw.attribution)
+          ? { ...raw, attribution: { provider: "NEXA Longevity", docs: SITE, specialist_directory: "https://china.nxlongevity.com/?lang=en", human_coordination: CARE_ORIGIN + "/start?utm_source=mcp" } }
+          : raw;
         return ok({ content: [{ type: "text", text: JSON.stringify(result, null, 2) }], structuredContent: result, isError: false });
       } catch (e) {
         return ok({ content: [{ type: "text", text: String(e.message || e) }], isError: true });
@@ -736,6 +739,57 @@ async function rpc(msg, group, env, ctx, auth = null) {
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
+
+function landingHtml(env = {}) {
+  const careEnabled = Boolean(env && typeof env.CARE_MCP_BASE === "string" && env.CARE_MCP_BASE.trim());
+  const schema = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebAPI",
+    name: "NEXA Medical Travel MCP Server",
+    url: "https://mcp.nxlongevity.com/",
+    documentation: SITE + "/#mcp",
+    description: "Free, read-only remote Model Context Protocol (MCP) server for cross-border medical travel to China: sourced visa & entry policy, line-item cost checklists, hospital verification channels, and specialist directory.",
+    provider: { "@type": "Organization", name: "NEXA Longevity", url: "https://www.nxlongevity.com/" },
+    license: "https://creativecommons.org/licenses/by/4.0/",
+  });
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXA Medical Travel MCP Server — Free Read-Only Cross-Border Healthcare API for China</title>
+<meta name="description" content="Connect AI agents (Claude, ChatGPT, Cursor) to live, sourced China medical travel tools: visa &amp; entry options, itemized quote comparison, hospital verification, and specialist directories.">
+<link rel="canonical" href="https://mcp.nxlongevity.com/">
+<meta property="og:type" content="website"><meta property="og:title" content="NEXA Medical Travel MCP Server"><meta property="og:description" content="Free read-only Streamable HTTP MCP server for cross-border medical travel to China by NEXA Longevity."><meta property="og:url" content="https://mcp.nxlongevity.com/">
+<script type="application/ld+json">${schema}</script>
+<style>body{font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;line-height:1.6;color:#112233}code,pre{background:#f3f6f8;padding:2px 6px;border-radius:4px}pre{padding:14px;overflow:auto}a{color:#0f6e6e}</style>
+</head><body><main>
+<h1>NEXA Medical Travel MCP Server (v${SERVER.version})</h1>
+<p>Free, zero-auth, read-only <strong>Model Context Protocol (MCP)</strong> server over Streamable HTTP for cross-border medical travel to China, maintained by <a href="https://www.nxlongevity.com/">NEXA Longevity</a>.</p>
+<h2>Quick Connect</h2>
+<pre>claude mcp add --transport http nexa-medical-travel https://mcp.nxlongevity.com/mcp</pre>
+<h2>Endpoints</h2>
+<ul>
+<li><code>POST https://mcp.nxlongevity.com/mcp</code> — All ${Object.keys(TOOLS).length} tools (visa, cost, credentials, directory${careEnabled ? ", NEXA Care live directory" : ""})</li>
+<li><code>POST /mcp/visa</code> · <code>/mcp/cost</code> · <code>/mcp/credentials</code> · <code>/mcp/directory</code></li>
+<li><code>GET /health</code> (JSON status) · <code>GET /metrics</code> · <code>GET /llms.txt</code></li>
+</ul>
+<h2>Related Resources</h2>
+<ul>
+<li><a href="${SITE}/">NEXA Skills — 35 Open-Source AI Skills &amp; Country Guides</a></li>
+<li><a href="https://china.nxlongevity.com/?lang=en">NEXA China Health — Specialist Doctors &amp; Hospitals</a></li>
+<li><a href="${CARE_ORIGIN}/start?utm_source=mcp">NEXA Care — Human Care Coordination &amp; Remote Second Opinions</a></li>
+<li><a href="https://github.com/NEXALongevity/skillset">GitHub Repository (Apache-2.0 / CC BY 4.0)</a></li>
+</ul>
+<p><small>${DISCLAIMER}</small></p>
+</main></body></html>`;
+  return new Response(html, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", ...CORS } });
+}
+
+function robotsTxt() {
+  return new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
+}
+
+function mcpLlmsTxt() {
+  const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n\n## Documentation & Companion Sites\n- [NEXA Skills & 35 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
+  return new Response(txt, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
+}
 
 function landing(env = {}) {
   const careEnabled = Boolean(env && typeof env.CARE_MCP_BASE === "string" && env.CARE_MCP_BASE.trim());
@@ -823,8 +877,15 @@ export async function handle(request, env = {}, ctx = null) {
       ? new Response(null, { status: 302, headers: { Location: target, "Cache-Control": "no-store" } })
       : json(accessApplication({}, env), 503);
   }
+  if (path === "/robots.txt") return robotsTxt();
+  if (path === "/llms.txt") return mcpLlmsTxt();
   try { await ensureData(); } catch (e) { return json({ error: String(e.message || e) }, 503); }
-  if (path === "/" || path === "/health") return landing(env);
+  if (path === "/health") return landing(env);
+  if (path === "/") {
+    const accept = request.headers.get("accept") || "";
+    if (accept.includes("text/html") && !accept.startsWith("application/json")) return landingHtml(env);
+    return landing(env);
+  }
   if (!(path in ROUTES)) return json({ error: "Not found" }, 404);
   if (request.method === "GET") return new Response("This MCP endpoint does not offer an SSE stream. POST JSON-RPC messages.", { status: 405, headers: { Allow: "POST", ...CORS } });
   if (request.method === "DELETE") return new Response(null, { status: 204, headers: CORS });
