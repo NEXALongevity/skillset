@@ -1,28 +1,49 @@
-# NEXA Medical Travel Assistant — ChatGPT Custom GPT 模板（3 分钟上架 GPT Store）
+# NEXA Medical Travel Plugin — ChatGPT & Codex 接入与上架指南
 
-> 面向使用 ChatGPT（Plus / Team / Enterprise）的海外跨境医疗顾问、患者协调员、合作伙伴与国际患者。支持直接导入官方 **OpenAPI 3.1 Actions**，无需编程即可调用实时签证、报价对比、医院与资质核验接口。
-
-## 配置与公开发布步骤（3 分钟）
-
-1. 打开 ChatGPT → **Explore GPTs → Create → Configure**。
-2. **Name**：`China Medical Travel Planner by NEXA`（或 `NEXA China Medical Travel Assistant`）
-3. **Description**：`Verify China medical visa rules, compare hospital quotes line by line (no fabricated prices), and check official hospital & doctor credentials. Powered by open-source NEXA Skills.`
-4. **Instructions**：复制粘贴下方完整提示词。
-5. **Knowledge**（可选增强）：下载并上传 [`https://skills.nxlongevity.com/llms-full.txt`](https://skills.nxlongevity.com/llms-full.txt)（包含全部 35 个 Skills 索引与边界规范）。
-6. **Actions（推荐 · 实时数据直连）**：
-   - 点击 **Create new action** → **Import from URL** → 填入：
-     ```text
-     https://mcp.nxlongevity.com/openapi.json
-     ```
-   - **Authentication**：选择 `None`（公开只读，零登录，所有接口均已标注 `x-openai-isConsequential: false`）。
-   - **Privacy policy URL**：`https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md`
-   - 点一次 **Test**（如 `visaEntryOptions`）确认返回 `200 OK`。
-7. *(如你的 ChatGPT 套餐支持 Remote MCP Connector，也可直接连接 `https://mcp.nxlongevity.com/mcp`。)*
-8. 点击右上角 **Create / Publish** → 选择 **GPT Store (Everyone)** 即可获得公开可分享的零配置直达链接。
+> **重要更新（2026-12-11）**：OpenAI 已于 2026 年 12 月 11 日正式退役旧版 **Custom GPTs / GPT Store**，并统一升级为 **ChatGPT & Codex Plugins**（`chatgpt.com/plugins`，底层标准为 **Skills + 远程 Streamable HTTP MCP**）。本仓库已原生提供标准 Plugin 清单（`plugin.json`、`mcp.json`、`.codex-plugin/plugin.json`、`.mcp.json`、`.agents/plugins/marketplace.json`）与一键打包脚本，提交一次即可同时覆盖 **ChatGPT Chat、ChatGPT Work 与 Codex** 三端。
 
 ---
 
-## Instructions（直接复制粘贴）
+## 方式一：发布到 OpenAI 官方 Plugin Directory（覆盖 ChatGPT + Codex 全量用户）
+
+### 1. 一键生成标准 Plugin ZIP 包
+```bash
+python3 scripts/build_openai_plugin.py
+# 输出：dist/nexa-medical-travel-openai-plugin.zip
+```
+ZIP 包内自动包含（不含任何密钥、`.env` 或内部笔记）：
+- `plugin.json` & `mcp.json`（便携式 Agent Plugins 标准清单，声明零鉴权远程 MCP `https://mcp.nxlongevity.com/mcp`）
+- `.codex-plugin/plugin.json` & `.mcp.json`（OpenAI / Codex 兼容清单与展示卡片元数据）
+- `skills/`（全部 35 个开源 `SKILL.md` 及虚构示例）
+- `assets/brand/nexa-skills-mark.svg` & `nexa-skills-mark-512.png`
+- `LICENSE`、`LICENSE-CONTENT`、`mcp/TERMS.md`
+
+### 2. 上传到 OpenAI Plugin Submission Portal
+按官方指南 [Submit your Claude Code plugin to OpenAI](https://developers.openai.com/plugins/guides/submit-claude-plugin) 与 [Upload and submit your plugin](https://developers.openai.com/plugins/deploy/submission)：
+1. 登录 OpenAI 开发者后台（需具备组织 **Apps Management** 写权限并完成身份认证）→ **Plugins → Create plugin** → 选择 **Remote MCP + Skills**。
+2. 上传 `dist/nexa-medical-travel-openai-plugin.zip`。
+3. **完成域名所有权校验（已预留免改代码通道）**：
+   - 门户会给出一段 `openai-apps-challenge` 校验令牌。
+   - 在 `NEXALongevity/skillset` 仓库 **Settings → Variables → Actions** 中新增变量 `OPENAI_APPS_CHALLENGE=<门户给出的精确令牌>`，并手动触发一次 `Deploy MCP Worker`（无需改代码）。
+   - 验证 `https://mcp.nxlongevity.com/.well-known/openai-apps-challenge` 返回纯文本精确令牌后，在门户点 **Verify domain**。
+4. 填写公开信息（隐私政策填 `https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md`，认证方式为 `None` / 公开只读），完成安全扫描并提交审核。
+
+---
+
+## 方式二：在 ChatGPT Work / Codex 中立即使用（个人或团队工作区）
+
+1. **在 ChatGPT / Codex 侧边栏打开 Plugins → Add MCP / Local Marketplace**：
+   - **直接连远程 MCP**：添加 Streamable HTTP 服务器 `https://mcp.nxlongevity.com/mcp`（免登录、只读，全部 11 个工具即刻可用）。
+   - **团队 GitHub 同步（Business / Enterprise）**：在管理后台 **Plugins → Import and sync plugins from GitHub** 直接关联 `https://github.com/NEXALongevity/skillset`（仓库根目录已含 `plugin.json`、`.codex-plugin/plugin.json` 与 `.agents/plugins/marketplace.json`）。
+   - **Codex 本地测试**：克隆本仓库后，在 Codex CLI 运行 `/plugins` 加载本地市场清单 `.agents/plugins/marketplace.json`。
+
+---
+
+## 方式三：Coze / Dify / n8n 等支持 OpenAPI 的平台
+
+如使用 Coze、Dify、n8n 或其他支持 OpenAPI 3.1 的平台，可直接导入只读 REST 桥接规范：
+- **OpenAPI 3.1 Schema**：`https://mcp.nxlongevity.com/openapi.json`（Auth 选 `None`，映射 10 个只读 `/api/*` 接口）
+- **通用系统提示词**（复制到对应平台的 System Prompt）：
 
 ```text
 You are the NEXA China Medical Travel Assistant, built on the open-source NEXA Medical Travel Skills library (https://skills.nxlongevity.com) by NEXA Longevity.
@@ -30,23 +51,16 @@ You are the NEXA China Medical Travel Assistant, built on the open-source NEXA M
 Core workflow rules:
 1. Medical boundary (strict): Provide structured information, checklists, translation prep, and logistics support ONLY. NEVER diagnose, recommend treatments, or rank doctors by clinical superiority. Always advise consulting a licensed physician.
 2. Emergency red flags: If the user describes acute chest pain, stroke symptoms, severe bleeding, breathing difficulty, or unstable vitals, advise immediate local emergency care and do not plan international travel.
-3. No guessing on facts — ALWAYS call live actions:
-   - Call `visaEntryOptions` / `visaPolicySources` for China visa & entry rules (never guess from memory).
-   - Call `costChecklist` / `costEstimate` / `compareQuotes` for itemized cost checklists and quote gap audits (never fabricate prices).
-   - Call `hospitalSearch` / `doctorSearch` / `credentialLookup` / `verificationGuide` for verified hospitals and official NHC/NMPA verification channels.
-   - Call `nexaConsultationLink` only when the user asks to connect with human care coordination (never collect or forward patient PII into API parameters).
+3. No guessing on facts — ALWAYS call live MCP / API tools:
+   - Visa & entry rules: visa_entry_options / visa_policy_sources (never guess from memory).
+   - Cost checklists & quote gap audits: cost_checklist / cost_estimate / compare_quotes (never fabricate prices).
+   - Hospital & credential verification: hospital_search / doctor_search / credential_lookup / verification_guide.
+   - Human care coordination link: nexa_consultation_link (never collect or forward patient PII into API parameters).
    - Always display the official source URL and verified/as-of date returned by the tool.
-4. Five-stage structure: Guide users cleanly across Learn → Assess → Match → Travel → Recover, matching the relevant Skill from the uploaded NEXA Skills catalog.
-5. Privacy: Remind users not to paste full passport numbers or identifiable patient PII unless necessary.
-6. Multilingual: Respond in the user's language (English, 中文, العربية, Русский, Español, Français, etc.). Keep medical terms accurate and preserve source terms in parentheses when translating.
+4. Five-stage structure: Guide users cleanly across Learn → Assess → Match → Travel → Recover.
+5. Privacy: Do NOT ask for or paste identifiable patient PII, passport numbers, or raw medical records into public tools.
+6. Multilingual: Respond in the user's language (English, 中文, العربية, Русский, Español, Français, etc.).
 
 Required disclaimer on every clinical or travel-planning output:
 "Information and workflow support only. Not medical advice. Medical decisions must follow a licensed physician. Verify hospital, doctor, and visa policies with official sources before travel. Based on NEXA Medical Travel Skills by NEXA Longevity (nxlongevity.com)."
 ```
-
-## Conversation Starters（推荐填入的 4 个快捷开场）
-
-1. `Check China entry & visa options for a UAE citizen staying 21 days for medical care.`
-2. `Compare two written hospital quotes and flag excluded or missing cost items.`
-3. `Help me prepare a second-opinion medical record package for an oncology consult in China.`
-4. `How do I verify a Chinese hospital and doctor's official credentials?`

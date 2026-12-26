@@ -1,0 +1,20 @@
+{
+  "name": "nexa-skillset",
+  "owner": {
+    "name": "NEXA Longevity",
+    "url": "https://www.nxlongevity.com"
+  },
+  "plugins": [
+    {
+      "name": "nexa-medical-travel",
+      "source": {
+        "type": "local",
+        "path": "../../"
+      },
+      "description": "35 cross-border medical travel Skills + live zero-auth remote MCP server for China entry rules, line-item quote audits, hospital search, and official NHC/NMPA credential verification.",
+      "version": "0.3.0",
+      "category": "Healthcare",
+      "homepage": "https://skills.nxlongevity.com"
+    }
+  ]
+}

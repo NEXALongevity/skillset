@@ -32,11 +32,11 @@ Claude Code:
 claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 ```
 
-Any MCP client that supports remote HTTP servers: add `https://mcp.nxlongevity.com/mcp` as a server URL.
+Any MCP client that supports remote HTTP servers (including **ChatGPT & Codex Plugins**, Claude, Cursor): add `https://mcp.nxlongevity.com/mcp` as a Streamable HTTP server URL. To package & submit to the OpenAI Plugin Directory (ChatGPT + Codex), run `python3 scripts/build_openai_plugin.py` and see [`templates/chatgpt-custom-gpt.md`](../templates/chatgpt-custom-gpt.md). For OpenAI Portal domain verification, set GitHub repo variable `OPENAI_APPS_CHALLENGE` (served as plain text at `GET /.well-known/openai-apps-challenge`).
 
-### ChatGPT Custom GPT Actions & REST clients (OpenAPI 3.1)
+### REST clients, Coze, Dify & n8n (OpenAPI 3.1)
 
-Import `https://mcp.nxlongevity.com/openapi.json` directly into ChatGPT GPT Actions (no authentication, read-only, `x-openai-isConsequential: false`). It maps 10 read-only tools onto `/api/visa/*`, `/api/cost/*`, `/api/credentials/*`, and `/api/directory/*`. See [`templates/chatgpt-custom-gpt.md`](../templates/chatgpt-custom-gpt.md) for a 3-minute setup guide.
+Import `https://mcp.nxlongevity.com/openapi.json` (no authentication, read-only). It maps 10 read-only tools onto `/api/visa/*`, `/api/cost/*`, `/api/credentials/*`, and `/api/directory/*`.
 
 ## Applications for reviewed MCP access
 

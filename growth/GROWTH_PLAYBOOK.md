@@ -13,8 +13,8 @@
 
 | 结构性瓶颈 | 典型表现 | 破局原则 |
 |---|---|---|
-| **1. 上手门槛过高** | 非技术受众（海外患者、跨境医疗协调员、诊所、TPA）不会装 Claude Code，也不会看终端里的原始 JSON；模板文档要求用户自己复制配置，流失率 > 95%。 | **零配置直达**：网页端默认展示「人类可读的可视化卡片/对比表」，同时提供 OpenAPI 3.1 桥接一键上架公开 GPT，把首次体验压缩到 **5 秒内**。 |
-| **2. AI 生态被动发现缺口** | 开发者与 AI Agent 不会凭空输入独立域名，而是通过 MCP Registry、Smithery、Glama、`skills.sh`、Claude Plugin Marketplace、GPT Store 与 `awesome-*` 列表寻找工具。 | **先占领生态入口**：垂直「跨境医疗 / 中国就医」在各大 AI 目录中几乎为零竞争蓝海，一次提交即可获得长期复利分发。 |
+| **1. 上手门槛过高** | 非技术受众（海外患者、跨境医疗协调员、诊所、TPA）不会装命令行，也不会看终端里的原始 JSON；纯文档模板要求用户手动配置，流失率 > 95%。 | **零配置直达**：网页端默认展示「人类可读的可视化卡片/对比表」，同时通过 **ChatGPT & Codex Plugin（Skills + MCP）** 一键上架官方插件目录，把首次体验压缩到 **5 秒内**。 |
+| **2. AI 生态被动发现缺口** | 开发者与 AI Agent 不会凭空输入独立域名，而是通过 **ChatGPT Plugin Directory**、Official MCP Registry、Smithery、Glama、`skills.sh`、Claude Plugin Marketplace 与 `awesome-*` 列表寻找工具。 | **先占领生态入口**：垂直「跨境医疗 / 中国就医」在各大 AI 目录中几乎为零竞争蓝海，一次提交即可获得长期复利分发。 |
 | **3. 首次触点过重（选择悖论）** | 「35 个开源医疗 Skill + 8 大专科 + 16 国指南」适合做权威背书，但不适合做第一眼获客钩子——用户不知道先点哪一个。 | **用 3 把「尖刀场景」获客**：把 35 个 Skill 收敛为 3 个自带搜索量与转发欲的单点工具，再自然沉淀到全套工作流与 NEXA Care 履约。 |
 
 ---
@@ -26,8 +26,8 @@
 | 用户层级 | 典型人群 | 最佳入口 | 接入成本 |
 |---|---|---|---|
 | **L1 · 零安装网页工具** | 海外患者、家属、医疗旅游顾问、医院国际部 | `skills.nxlongevity.com/#playground`（默认可视化卡片模式） | **0 秒**（打开即用） |
-| **L2 · 消费级 AI 对话** | 习惯用 ChatGPT / Claude.ai 的非技术协调员与海外诊所 | OpenAI GPT Store 公开 GPT（直连 `https://mcp.nxlongevity.com/openapi.json`）+ Claude Project | **1 次点击** |
-| **L3 · 开发者与 AI Agent** | 医疗 AI 开发者、机构自动化团队、独立 Agent 构建者 | `npx skills add NEXALongevity/skillset` · `claude mcp add` · `.claude-plugin/marketplace.json` | **1 行命令** |
+| **L2 · 消费级 AI 对话** | 使用 ChatGPT（Chat / Work）、Claude.ai、Coze / Dify 的非技术协调员与海外诊所 | **ChatGPT & Codex Plugin Directory**（原生 Skills + 远程 MCP，已取代 2026-12-11 退役的 Custom GPTs）+ Claude Project + OpenAPI 3.1（Coze/Dify） | **1 次点击安装** |
+| **L3 · 开发者与 AI Agent** | 医疗 AI 开发者、机构自动化团队、独立 Agent 构建者 | `npx skills add NEXALongevity/skillset` · `claude mcp add` · `plugin.json` / `.codex-plugin/` / `.claude-plugin/` | **1 行命令** |
 
 > **关键设计纪律**：网页端 Interactive Tools 默认展示**人类可读的结果卡片**（风险红绿标、逐项对比表、待问医院清单、官方来源外链），而 `Result JSON` / `RPC Request` / `Raw` 折叠在右侧开发者 Tab 中——既服务 95% 的真实业务用户，也不损失 5% 的极客透明度。
 
@@ -58,13 +58,13 @@
 
 将同一套事实源一次铺入 7 大高权重 AI 生态入口，详见配套执行清单 [`DIRECTORY_SUBMISSIONS.md`](DIRECTORY_SUBMISSIONS.md)：
 
-1. **Official MCP Registry**（`server.json` v0.3.0）
-2. **Smithery**（`https://mcp.nxlongevity.com/mcp`）
-3. **Glama**（`https://github.com/NEXALongevity/skillset`）
-4. **Cline / Cursor MCP Marketplaces**
-5. **GitHub `awesome-mcp-servers` & `awesome-remote-mcp-servers`**（Health 分类 PR）
-6. **Agent Skills 生态**：`skills.sh`（`npx skills add NEXALongevity/skillset`）+ Claude Code Plugin Marketplace（`.claude-plugin/marketplace.json`）
-7. **OpenAI GPT Store**：通过 `https://mcp.nxlongevity.com/openapi.json` 上架官方零配置 GPT
+1. **OpenAI ChatGPT & Codex Plugin Directory**（`chatgpt.com/plugins`，原生 Skills + 远程 MCP，运行 `python3 scripts/build_openai_plugin.py` 生成上传包，一次上架覆盖 ChatGPT Chat / Work / Codex 三端）
+2. **Official MCP Registry**（`server.json` v0.3.0）
+3. **Smithery**（`https://mcp.nxlongevity.com/mcp`）
+4. **Glama**（`https://github.com/NEXALongevity/skillset`）
+5. **Cline / Cursor / Codex Community Marketplaces**（根目录 `plugin.json` + `.agents/plugins/marketplace.json`）
+6. **GitHub `awesome-mcp-servers` & `awesome-remote-mcp-servers`**（Health 分类 PR）
+7. **Agent Skills 生态**：`skills.sh`（`npx skills add NEXALongevity/skillset`）+ Claude Code Plugin Marketplace（`.claude-plugin/marketplace.json`）
 
 ---
 
@@ -74,7 +74,7 @@
    - 筛选 10–20 家海外医疗旅游中介、诊所协调员、保险 TPA 或合作医院国际部。
    - 首次触达**不推销付费**，直接赠送「3 件套免费工具包」：
      1. 网页版免签自查 + 报价对比直达链接（带专属渠道 `utm_source`）
-     2. 官方 ChatGPT GPT Store 零配置对话链接
+     2. ChatGPT / Codex 官方插件安装链接（或双语院方回函试用表 `shared/coordinator-pilot.md`）
      3. 1 页目标语种（EN / AR / RU / ES）快速上手卡
    - 请对方用真实脱敏/虚构询盘试跑一次，收集反馈回到 [Issue #25](https://github.com/NEXALongevity/skillset/issues/25) 迭代，顺理成章转化为机构注册 MCP Key 与 NEXA Care 合作伙伴。
 
@@ -93,7 +93,7 @@
         ↓  (utm_source / utm_campaign)
 1. Pageview（进站浏览）
         ↓  目标交互率 ≥ 15%
-2. Interactive Activation（Playground 动手试跑 / Trace 案例交互 / 公开 GPT 调用）
+2. Interactive Activation（Playground 动手试跑 / Trace 案例交互 / ChatGPT & Codex Plugin 调用）
         ↓  目标点击率 ≥ 5%
 3. Apply / Care Click（点击 /partner.html 或 /apply，白名单透传 utm_source / utm_campaign）
         ↓
@@ -104,7 +104,7 @@
 
 | 指标 | 冷启动基线方向 | 30 天目标 |
 |---|---|---|
-| 已上架的 AI 生态目录数 | 0 / 7 | **≥ 6 / 7**（含 GPT Store + Official MCP Registry + skills.sh） |
+| 已上架的 AI 生态目录数 | 0 / 7 | **≥ 6 / 7**（含 ChatGPT & Codex Plugin Directory + Official MCP Registry + skills.sh） |
 | 官网主动工具交互率（`playground_run` + `trace_interact` / PV） | ~2% | **≥ 15%** |
 | 每周真实外部 MCP / OpenAPI 工具调用量 | 极低 | **≥ 200 次/周**（排除首页自动加载） |
 | 真实 B2B 种子协调员/机构试用数 | 0 | **≥ 10 家**（产出 ≥ 5 条真实工作流反馈） |

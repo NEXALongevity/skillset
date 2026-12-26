@@ -30,8 +30,9 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 /plugin install nexa-medical-travel@nexa-skillset
 ```
 
-### 3. ChatGPT Custom GPT / OpenAPI 3.1 直连与工作流反馈
-- 在 ChatGPT GPT Actions 中直接 **Import from URL**：`https://mcp.nxlongevity.com/openapi.json`（免登录只读，见 [3 分钟上架模板](templates/chatgpt-custom-gpt.md)）。
+### 3. ChatGPT & Codex Plugin（新版官方插件，Custom GPTs 已于 2026-12-11 退役）与 REST 桥接
+- **ChatGPT / Codex 原生插件**：仓库已内置 `plugin.json`、`mcp.json`、`.codex-plugin/plugin.json` 与 `.mcp.json`；运行 `python3 scripts/build_openai_plugin.py` 即可生成可上传 OpenAI Plugin Portal 的标准 ZIP 包（一次上架覆盖 ChatGPT Chat、Work 与 Codex 三端，详见 [ChatGPT & Codex 插件指南](templates/chatgpt-custom-gpt.md)）。
+- **Coze / Dify / n8n / REST 开发者**：直接导入 OpenAPI 3.1：`https://mcp.nxlongevity.com/openapi.json`（免登录只读）。
 - **[Workflow feedback · 工作流反馈](https://github.com/NEXALongevity/skillset/issues/25)**：欢迎仅提交虚构样例，反馈报价漏项或可复现案例。
 
 ## 适用对象 · Who it is for
@@ -118,9 +119,9 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 ### 方式一 · 零安装（推荐给跨境医疗顾问与非技术用户）
 
+- **ChatGPT & Codex Plugin 接入指南**：见 [templates/chatgpt-custom-gpt.md](templates/chatgpt-custom-gpt.md)（原生 Skills + 远程 MCP，已替代退役的 Custom GPTs）
 - **Claude Project 模板**：见 [templates/claude-project.md](templates/claude-project.md)
-- **ChatGPT Custom GPT 模板**：见 [templates/chatgpt-custom-gpt.md](templates/chatgpt-custom-gpt.md)
-- **在线实时试用 MCP**：访问 <https://skills.nxlongevity.com/#playground>
+- **在线实时试用可视化工具**：访问 <https://skills.nxlongevity.com/#playground>
 
 ### 方式二 · 开发者与 AI Agent
 

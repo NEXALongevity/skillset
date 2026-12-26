@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "nexa-medical-travel": {
+      "transport": "streamable-http",
+      "url": "https://mcp.nxlongevity.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

@@ -299,4 +299,10 @@ assert.equal((await worker.fetch(new Request("https://x/api/cost/checklist", {
   body: JSON.stringify({ direction: "invalid_dir" }),
 }))).status, 400);
 
+// OpenAI Plugin Portal domain verification endpoint (/.well-known/openai-apps-challenge)
+assert.equal((await worker.fetch(new Request("https://x/.well-known/openai-apps-challenge"))).status, 404);
+const chRes = await worker.fetch(new Request("https://x/.well-known/openai-apps-challenge"), { OPENAI_APPS_CHALLENGE: "oai_verify_token_test_123" });
+assert.equal(chRes.status, 200);
+assert.equal(await chRes.text(), "oai_verify_token_test_123");
+
 console.log("all MCP smoke tests passed");
