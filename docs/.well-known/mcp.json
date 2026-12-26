@@ -31,6 +31,7 @@
     "mcp_access_application"
   ],
   "health": "https://mcp.nxlongevity.com/health",
+  "openapi": "https://mcp.nxlongevity.com/openapi.json",
   "metrics": "https://mcp.nxlongevity.com/metrics",
   "partner_access": "https://skills.nxlongevity.com/partner.html",
   "documentation": "https://skills.nxlongevity.com/#mcp",

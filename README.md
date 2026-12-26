@@ -8,17 +8,35 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 
 ---
 
-## 在线体验 · Try it online
+## 60 秒快速上手 · Quick Start (3 Ways)
 
-- **[Quote comparison demo](https://skills.nxlongevity.com/?utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_demo#trace)**. Open fictional Case 02 and select **Line-by-Line Quote Audit** to see how two written quotes can cover different services.
-- **[Live Playground](https://skills.nxlongevity.com/#playground)**. Try a public cost checklist, entry-policy lookup, or credential verification tool.
-- **[Workflow feedback](https://github.com/NEXALongevity/skillset/issues/25)**. Tell us which quoted item you regularly have to clarify, or share a reproducible example with fictional inputs.
+### 1. 浏览器免费可视化工具（零安装，面向患者与跨境医疗顾问）
+- **[来华就医免签/签证自查器 · China Medical Visa Checker](https://skills.nxlongevity.com/?utm_source=github&utm_medium=readme&utm_campaign=quick_start&tool=visa_entry_options#playground)** — 实时核查 49 国免签（延至 2028 年底）、240 小时过境与就医目的风险。
+- **[医院报价逐项漏项对比器 · Hospital Quote Comparator](https://skills.nxlongevity.com/?utm_source=github&utm_medium=readme&utm_campaign=quick_start&tool=compare_quotes#playground)** — 逐项标出包含、排除、未定价与漏项（零编造价格）；也可先看 [Case 02 端到端回放](https://skills.nxlongevity.com/?utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_demo#trace)。
+- **[八大卓越专科医院检索与资质核验 · Hospital & Credential Checker](https://skills.nxlongevity.com/?utm_source=github&utm_medium=readme&utm_campaign=quick_start&tool=hospital_search#playground)** — 67 家权威医院官方来源与卫健委/药监局核验渠道。
+
+### 2. 一行命令安装到 AI Agent（Claude Code / Cursor / Codex / OpenClaw）
+```bash
+# 安装全部 35 个 Skills（skills.sh / Agent Skills 标准）
+npx skills add NEXALongevity/skillset
+
+# 一行接入免费只读远程 MCP（11 个实时工具，免登录）
+claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
+
+# 或在 Claude Code 内通过插件市场安装（含全部 Skills + MCP）
+/plugin marketplace add NEXALongevity/skillset
+/plugin install nexa-medical-travel@nexa-skillset
+```
+
+### 3. ChatGPT Custom GPT / OpenAPI 3.1 直连
+- 直接在 ChatGPT GPT Actions 中 **Import from URL**：`https://mcp.nxlongevity.com/openapi.json`（免登录只读，见 [3 分钟上架模板](templates/chatgpt-custom-gpt.md)）。
+- 反馈与需求：欢迎在 [Issue #25](https://github.com/NEXALongevity/skillset/issues/25) 提交真实流程问题，或查看 [增长与生态分发手册](growth/GROWTH_PLAYBOOK.md)。
 
 ## 适用对象 · Who it is for
 
 - 跨境医疗从业人员与医疗顾问（首要使用者）
 - 国际患者及家属、中国医生与医疗机构、海外合作伙伴
-- 在 Claude、Codex 等 AI 工具中调用 Skills 的开发者
+- 在 Claude、ChatGPT、Cursor、Codex 等 AI 工具中调用 Skills 与 MCP 的开发者
 
 ## Skills（共 35 个）
 
@@ -77,7 +95,7 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 详见 [mcp/README.md](mcp/README.md) 与 [mcp/TERMS.md](mcp/TERMS.md)。
 
-基础 MCP 可直接使用。受限能力的申请入口将在 NEXA Care 专用表单及内部审核流程就绪后开放。详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
+基础 MCP 与 OpenAPI 3.1 REST 接口（`https://mcp.nxlongevity.com/openapi.json`）可免登录直接使用。机构注册 MCP Key 申请入口已接通 NEXA Care：[在线申请](https://mcp.nxlongevity.com/apply) · [机构合作说明](https://skills.nxlongevity.com/partner.html) · 详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
 
 知识库 v0.2：**八大卓越专科（Centers of Excellence）**共 81 条官方记录，见 `data/hospitals/`（其中 7 个方向取自复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》各前 10，中医方向取自国家中医药管理局 2025 年官方公布的首批 11 家双中心建设单位，不设排名）：
 

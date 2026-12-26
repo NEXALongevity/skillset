@@ -681,6 +681,68 @@ return method && method.startsWith("notifications/") ? null : fail(-32601, `Meth
 }
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Accept, Mcp-Session-Id, Mcp-Protocol-Version, Authorization", "Access-Control-Expose-Headers": "Mcp-Session-Id" };
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body, null, 2), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...CORS, ...extra } });
+function withAttribution(raw) {
+return (raw && typeof raw === "object" && !Array.isArray(raw) && !raw.attribution)
+? { ...raw, attribution: { provider: "NEXA Longevity", docs: SITE, specialist_directory: "https://china.nxlongevity.com/?lang=en", human_coordination: CARE_ORIGIN + "/start?utm_source=mcp" } }
+: raw;
+}
+const REST_ROUTES = {
+"/api/visa/options": { method: "POST", tool: "visa_entry_options", opId: "visaEntryOptions" },
+"/api/visa/sources": { method: "GET", tool: "visa_policy_sources", opId: "visaPolicySources" },
+"/api/cost/checklist": { method: "POST", tool: "cost_checklist", opId: "costChecklist" },
+"/api/cost/estimate": { method: "POST", tool: "cost_estimate", opId: "costEstimate" },
+"/api/cost/compare-quotes": { method: "POST", tool: "compare_quotes", opId: "compareQuotes" },
+"/api/credentials/lookup": { method: "POST", tool: "credential_lookup", opId: "credentialLookup" },
+"/api/credentials/guide": { method: "POST", tool: "verification_guide", opId: "verificationGuide" },
+"/api/directory/hospitals": { method: "POST", tool: "hospital_search", opId: "hospitalSearch" },
+"/api/directory/doctors": { method: "POST", tool: "doctor_search", opId: "doctorSearch" },
+"/api/directory/consultation-link": { method: "GET", tool: "nexa_consultation_link", opId: "nexaConsultationLink" },
+};
+function openapiSpec() {
+const paths = {};
+for (const [route, spec] of Object.entries(REST_ROUTES)) {
+const t = TOOLS[spec.tool];
+const op = {
+operationId: spec.opId,
+summary: t.description.slice(0, 110),
+description: t.description,
+"x-openai-isConsequential": false,
+responses: {
+"200": {
+description: "Sourced JSON result with official references, as-of date, and medical disclaimer.",
+content: { "application/json": { schema: { type: "object" } } },
+},
+"400": {
+description: "Invalid input parameters.",
+content: { "application/json": { schema: { type: "object", properties: { error: { type: "string" } } } } },
+},
+},
+};
+if (spec.method === "POST") {
+op.requestBody = {
+required: (t.inputSchema.required || []).length > 0,
+content: { "application/json": { schema: t.inputSchema } },
+};
+} else if (spec.tool === "nexa_consultation_link") {
+op.parameters = [
+{ name: "language", in: "query", required: false, description: "Preferred consultation page language", schema: { type: "string", enum: CONSULT_LOCALES, default: "en" } },
+];
+}
+paths[route] = { [spec.method.toLowerCase()]: op };
+}
+return {
+openapi: "3.1.0",
+info: {
+title: "NEXA Medical Travel API (OpenAPI Bridge for ChatGPT GPT Actions)",
+version: SERVER.version,
+description: "Free, read-only, zero-PII API for cross-border medical travel to China: sourced visa & entry options, itemized quote comparison (zero fabricated prices), official NHC/NMPA credential verification channels, and hospital/doctor directory. Information and workflow support only; not medical advice.",
+termsOfService: TERMS_URL,
+license: { name: "CC BY 4.0 (data) / Apache-2.0 (code)", url: "https://github.com/NEXALongevity/skillset/blob/main/LICENSE" },
+},
+servers: [{ url: "https://mcp.nxlongevity.com", description: "Production (Cloudflare Workers, read-only)" }],
+paths,
+};
+}
 function landingHtml(env = {}) {
 const careEnabled = Boolean(env && typeof env.CARE_MCP_BASE === "string" && env.CARE_MCP_BASE.trim());
 const schema = JSON.stringify({
@@ -709,6 +771,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <ul>
 <li><code>POST https://mcp.nxlongevity.com/mcp</code> — All ${Object.keys(TOOLS).length} tools (visa, cost, credentials, directory${careEnabled ? ", NEXA Care live directory" : ""})</li>
 <li><code>POST /mcp/visa</code> · <code>/mcp/cost</code> · <code>/mcp/credentials</code> · <code>/mcp/directory</code></li>
+<li><code>GET /openapi.json</code> — OpenAPI 3.1 schema for ChatGPT Custom GPT Actions &amp; REST clients (<code>/api/*</code>)</li>
 <li><code>GET /health</code> (JSON status) · <code>GET /metrics</code> · <code>GET /llms.txt</code></li>
 </ul>
 <h2>Related Resources</h2>
@@ -726,15 +789,15 @@ function robotsTxt() {
 return new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 }
 function mcpLlmsTxt() {
-const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n\n## Documentation & Companion Sites\n- [NEXA Skills & 35 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
+const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n- OpenAPI 3.1 Schema (ChatGPT GPT Actions / REST): https://mcp.nxlongevity.com/openapi.json\n\n## Documentation & Companion Sites\n- [NEXA Skills & 35 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
 return new Response(txt, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 }
 function landing(env = {}) {
 const careEnabled = Boolean(env && typeof env.CARE_MCP_BASE === "string" && env.CARE_MCP_BASE.trim());
 return json({
 server: SERVER,
-endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", directory: "/mcp/directory", metrics: "/metrics", campaigns: "/metrics/campaigns", key_metrics: "/metrics/me" },
-transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless)",
+endpoints: { all: "/mcp", visa: "/mcp/visa", cost: "/mcp/cost", credentials: "/mcp/credentials", directory: "/mcp/directory", openapi: "/openapi.json", metrics: "/metrics", campaigns: "/metrics/campaigns", key_metrics: "/metrics/me" },
+transport: "Streamable HTTP (POST JSON-RPC; JSON responses; stateless) + OpenAPI 3.1 REST (/api/*)",
 auth: "Optional Authorization: Bearer <key> for registered quota & usage tracking",
 tools: Object.keys(TOOLS),
 data_as_of: { visa: DATA.visa.as_of, costs: DATA.costs.as_of, channels: DATA.channels.as_of, hospitals: DATA.hospitals_as_of, care_directory: careEnabled ? "enabled" : "not enabled" },
@@ -815,7 +878,39 @@ return target
 }
 if (path === "/robots.txt") return robotsTxt();
 if (path === "/llms.txt") return mcpLlmsTxt();
+if (path === "/openapi.json") {
+if (request.method !== "GET") return new Response(null, { status: 405, headers: { Allow: "GET", ...CORS } });
+return json(openapiSpec(), 200, { "Cache-Control": "public, max-age=300" });
+}
 try { await ensureData(); } catch (e) { return json({ error: String(e.message || e) }, 503); }
+if (path in REST_ROUTES) {
+const spec = REST_ROUTES[path];
+if (request.method !== spec.method) {
+return new Response(null, { status: 405, headers: { Allow: `${spec.method}, OPTIONS`, ...CORS } });
+}
+const { auth, error: authErr } = await resolveKey(request, env);
+if (authErr) return authErr;
+let args = {};
+if (spec.method === "POST") {
+const rawText = await request.text();
+if (rawText.trim()) {
+try { args = JSON.parse(rawText); } catch (_) { return json({ error: "Invalid JSON body." }, 400); }
+if (!args || typeof args !== "object" || Array.isArray(args)) {
+return json({ error: "JSON body must be an object." }, 400);
+}
+}
+} else if (spec.tool === "nexa_consultation_link") {
+const lang = url.searchParams.get("language") || url.searchParams.get("lang");
+if (lang) args = { language: lang };
+}
+recordToolCall(spec.tool, env, ctx, auth);
+try {
+const res = withAttribution(await TOOLS[spec.tool].fn(args, env));
+return json(res, 200);
+} catch (e) {
+return json({ error: String(e.message || e) }, 400);
+}
+}
 if (path === "/health") return landing(env);
 if (path === "/") {
 const accept = request.headers.get("accept") || "";

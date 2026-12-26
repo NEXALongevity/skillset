@@ -34,6 +34,10 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 Any MCP client that supports remote HTTP servers: add `https://mcp.nxlongevity.com/mcp` as a server URL.
 
+### ChatGPT Custom GPT Actions & REST clients (OpenAPI 3.1)
+
+Import `https://mcp.nxlongevity.com/openapi.json` directly into ChatGPT GPT Actions (no authentication, read-only, `x-openai-isConsequential: false`). It maps 10 read-only tools onto `/api/visa/*`, `/api/cost/*`, `/api/credentials/*`, and `/api/directory/*`. See [`templates/chatgpt-custom-gpt.md`](../templates/chatgpt-custom-gpt.md) for a 3-minute setup guide.
+
 ## Applications for reviewed MCP access
 
 The visa, cost and verification endpoints remain public. For capabilities that require NEXA review, `mcp_access_application` provides the NEXA Care application link without accepting arguments. An applicant using a browser can use `GET /apply` once applications are enabled.

@@ -1,0 +1,30 @@
+{
+  "name": "nexa-medical-travel",
+  "version": "0.3.0",
+  "description": "35 open-source AI Skills (CC BY 4.0) and free read-only remote MCP server (11 tools) for cross-border medical travel to China: sourced entry & visa rules, line-item hospital quote comparison (no fabricated prices), official NHC/NMPA verification channels, and 8 Centers of Excellence hospital directories.",
+  "author": {
+    "name": "NEXA Longevity",
+    "url": "https://www.nxlongevity.com"
+  },
+  "homepage": "https://skills.nxlongevity.com",
+  "repository": "https://github.com/NEXALongevity/skillset",
+  "license": "Apache-2.0",
+  "keywords": [
+    "medical-travel",
+    "china-healthcare",
+    "cross-border-healthcare",
+    "visa-policy",
+    "quote-comparison",
+    "hospital-verification",
+    "mcp",
+    "agent-skills",
+    "longevity"
+  ],
+  "skills": "./skills",
+  "mcpServers": {
+    "nexa-medical-travel": {
+      "type": "http",
+      "url": "https://mcp.nxlongevity.com/mcp"
+    }
+  }
+}
