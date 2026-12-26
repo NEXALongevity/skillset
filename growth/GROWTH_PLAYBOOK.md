@@ -2,7 +2,8 @@
 
 > **Version**: v1.0 (2026-12-26)  
 > **Scope**: `NEXALongevity/skillset` (`skills.nxlongevity.com` + `mcp.nxlongevity.com`)  
-> **Audience**: NEXA 产品、运营、BD 团队及跨仓库协作 AI Agents（Codex / Claude / Antigravity）
+> **Audience**: NEXA 产品、运营、BD 团队及跨仓库协作 AI Agents（Codex / Claude / Antigravity）  
+> **Companion Docs**: [项目复盘与 90 天试验建议](../project/review-2026-12-26.md) · [35 项内容审计](../project/portfolio-2026-12-26.md) · [双语协调员试用表](../shared/coordinator-pilot.md) · [AI 生态目录提交包](DIRECTORY_SUBMISSIONS.md)
 
 ---
 
