@@ -12,6 +12,7 @@
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
 - MCP discovery card (v0.3.0, 11 tools): https://skills.nxlongevity.com/.well-known/mcp.json
 - Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): https://mcp.nxlongevity.com/mcp
+- OpenAPI 3.1 schema (ChatGPT Custom GPT Actions & REST clients): https://mcp.nxlongevity.com/openapi.json
 - MCP Terms of Use (for NEXA Care directory results): https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md
 - Partner & Registered MCP Key access: https://skills.nxlongevity.com/partner.html
 - Country medical travel guides (16 countries): https://skills.nxlongevity.com/guides/index.html

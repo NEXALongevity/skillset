@@ -1,0 +1,22 @@
+{
+  "name": "nexa-skillset",
+  "owner": {
+    "name": "NEXA Longevity",
+    "url": "https://www.nxlongevity.com"
+  },
+  "metadata": {
+    "description": "Open-source AI Skills and remote MCP infrastructure for cross-border medical travel to China by NEXA Longevity.",
+    "version": "0.3.0"
+  },
+  "plugins": [
+    {
+      "name": "nexa-medical-travel",
+      "source": "./",
+      "description": "35 cross-border medical travel Skills (Learn, Assess, Match, Travel, Recover) + live zero-auth MCP server for China entry rules, quote comparison, hospital search, and official NHC/NMPA credential verification.",
+      "version": "0.3.0",
+      "category": "healthcare",
+      "homepage": "https://skills.nxlongevity.com",
+      "license": "Apache-2.0"
+    }
+  ]
+}

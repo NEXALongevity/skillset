@@ -256,8 +256,38 @@ footer a{color:var(--muted)}
 .pg-pill{padding:3px 9px;border-radius:999px;border:1px solid var(--panel-b);font:11.5px var(--mono)}
 .pg-pill.ok{color:var(--teal);border-color:rgba(46,230,200,.35);background:rgba(46,230,200,.08)}
 .pg-pill.err{color:var(--pink);border-color:rgba(255,122,198,.35);background:rgba(255,122,198,.08)}
-.pg-pre{margin:0;padding:14px;border-radius:12px;background:#05070d;border:1px solid var(--panel-b);font:12.5px/1.65 var(--mono);color:#cfd6e6;overflow:auto;max-height:360px;white-space:pre-wrap;word-break:break-word}
-.pg-view-tabs{display:flex;gap:6px}
+.pg-pre{margin:0;padding:14px;border-radius:12px;background:#05070d;border:1px solid var(--panel-b);font:12.5px/1.65 var(--mono);color:#cfd6e6;overflow:auto;max-height:380px;white-space:pre-wrap;word-break:break-word}
+.pg-vis{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto;padding-right:2px}
+.v-sum{padding:12px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.35);background:rgba(46,230,200,.06);font-size:14px;line-height:1.55}
+.v-sum b{color:var(--teal)}
+.v-risk{padding:11px 14px;border-radius:12px;border:1px solid rgba(255,184,107,.4);background:rgba(255,184,107,.07);font-size:13px;color:#ffd8a8;line-height:1.6}
+.v-risk ul{margin:6px 0 0;padding-inline-start:18px}
+.v-cards{display:grid;grid-template-columns:1fr;gap:8px}
+.v-card{padding:12px 14px;border-radius:12px;border:1px solid var(--panel-b);background:#05070d;display:flex;flex-direction:column;gap:5px}
+.v-card.ok{border-color:rgba(46,230,200,.35)}
+.v-card.warn{border-color:rgba(255,184,107,.35)}
+.v-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.v-card h5{margin:0;font-size:14px;color:var(--fg)}
+.v-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.v-st{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font:11px var(--mono);border:1px solid var(--panel-b)}
+.v-st.ok,.v-st.priced,.v-st.included{color:var(--teal);border-color:rgba(46,230,200,.4);background:rgba(46,230,200,.08)}
+.v-st.excluded{color:var(--pink);border-color:rgba(255,122,198,.4);background:rgba(255,122,198,.08)}
+.v-st.unpriced,.v-st.warn{color:#ffb86b;border-color:rgba(255,184,107,.4);background:rgba(255,184,107,.08)}
+.v-st.missing,.v-st.dim{color:var(--dim);border-color:var(--panel-b);background:rgba(255,255,255,.03)}
+.v-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#05070d;border:1px solid var(--panel-b);border-radius:10px;overflow:hidden}
+.v-tbl th,.v-tbl td{padding:8px 10px;border-bottom:1px solid var(--panel-b);text-align:left;vertical-align:middle}
+.v-tbl th{font:11px var(--mono);color:var(--dim);text-transform:uppercase;background:rgba(255,255,255,.02)}
+.v-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.v-chip{font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03);color:#d7deee}
+.v-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:11.5px var(--mono);color:var(--dim);padding-top:4px}
+.v-meta a{color:var(--teal);text-decoration:none}
+.v-meta a:hover{text-decoration:underline}
+.install-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.install-grid{grid-template-columns:1fr}}
+.install-box{padding:14px 16px;border-radius:14px;border:1px solid var(--panel-b);background:#070b14;display:flex;flex-direction:column;gap:8px}
+.install-box .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+.install-box code{font:12px/1.5 var(--mono);color:#dce3f2;word-break:break-all;background:#05070d;padding:8px 10px;border-radius:8px;border:1px solid var(--panel-b)}
+.pg-view-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .pg-view-tabs button{font:11.5px var(--mono);color:var(--dim);background:transparent;border:0;padding:4px 8px;cursor:pointer;border-radius:6px}
 .pg-view-tabs button.on{color:var(--fg);background:rgba(255,255,255,.07)}
 

@@ -349,8 +349,38 @@ footer a{color:var(--muted)}
 .pg-pill{padding:3px 9px;border-radius:999px;border:1px solid var(--panel-b);font:11.5px var(--mono)}
 .pg-pill.ok{color:var(--teal);border-color:rgba(46,230,200,.35);background:rgba(46,230,200,.08)}
 .pg-pill.err{color:var(--pink);border-color:rgba(255,122,198,.35);background:rgba(255,122,198,.08)}
-.pg-pre{margin:0;padding:14px;border-radius:12px;background:#05070d;border:1px solid var(--panel-b);font:12.5px/1.65 var(--mono);color:#cfd6e6;overflow:auto;max-height:360px;white-space:pre-wrap;word-break:break-word}
-.pg-view-tabs{display:flex;gap:6px}
+.pg-pre{margin:0;padding:14px;border-radius:12px;background:#05070d;border:1px solid var(--panel-b);font:12.5px/1.65 var(--mono);color:#cfd6e6;overflow:auto;max-height:380px;white-space:pre-wrap;word-break:break-word}
+.pg-vis{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto;padding-right:2px}
+.v-sum{padding:12px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.35);background:rgba(46,230,200,.06);font-size:14px;line-height:1.55}
+.v-sum b{color:var(--teal)}
+.v-risk{padding:11px 14px;border-radius:12px;border:1px solid rgba(255,184,107,.4);background:rgba(255,184,107,.07);font-size:13px;color:#ffd8a8;line-height:1.6}
+.v-risk ul{margin:6px 0 0;padding-inline-start:18px}
+.v-cards{display:grid;grid-template-columns:1fr;gap:8px}
+.v-card{padding:12px 14px;border-radius:12px;border:1px solid var(--panel-b);background:#05070d;display:flex;flex-direction:column;gap:5px}
+.v-card.ok{border-color:rgba(46,230,200,.35)}
+.v-card.warn{border-color:rgba(255,184,107,.35)}
+.v-card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.v-card h5{margin:0;font-size:14px;color:var(--fg)}
+.v-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.v-st{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font:11px var(--mono);border:1px solid var(--panel-b)}
+.v-st.ok,.v-st.priced,.v-st.included{color:var(--teal);border-color:rgba(46,230,200,.4);background:rgba(46,230,200,.08)}
+.v-st.excluded{color:var(--pink);border-color:rgba(255,122,198,.4);background:rgba(255,122,198,.08)}
+.v-st.unpriced,.v-st.warn{color:#ffb86b;border-color:rgba(255,184,107,.4);background:rgba(255,184,107,.08)}
+.v-st.missing,.v-st.dim{color:var(--dim);border-color:var(--panel-b);background:rgba(255,255,255,.03)}
+.v-tbl{width:100%;border-collapse:collapse;font-size:12.5px;background:#05070d;border:1px solid var(--panel-b);border-radius:10px;overflow:hidden}
+.v-tbl th,.v-tbl td{padding:8px 10px;border-bottom:1px solid var(--panel-b);text-align:left;vertical-align:middle}
+.v-tbl th{font:11px var(--mono);color:var(--dim);text-transform:uppercase;background:rgba(255,255,255,.02)}
+.v-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.v-chip{font-size:12px;padding:4px 9px;border-radius:8px;border:1px solid var(--panel-b);background:rgba(255,255,255,.03);color:#d7deee}
+.v-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:11.5px var(--mono);color:var(--dim);padding-top:4px}
+.v-meta a{color:var(--teal);text-decoration:none}
+.v-meta a:hover{text-decoration:underline}
+.install-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:900px){.install-grid{grid-template-columns:1fr}}
+.install-box{padding:14px 16px;border-radius:14px;border:1px solid var(--panel-b);background:#070b14;display:flex;flex-direction:column;gap:8px}
+.install-box .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
+.install-box code{font:12px/1.5 var(--mono);color:#dce3f2;word-break:break-all;background:#05070d;padding:8px 10px;border-radius:8px;border:1px solid var(--panel-b)}
+.pg-view-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .pg-view-tabs button{font:11.5px var(--mono);color:var(--dim);background:transparent;border:0;padding:4px 8px;cursor:pointer;border-radius:6px}
 .pg-view-tabs button.on{color:var(--fg);background:rgba(255,255,255,.07)}
 
@@ -631,14 +661,14 @@ document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('clic
 const pg=document.getElementById('mcp-pg');
 if(pg){
   const endpoint=pg.dataset.endpoint;
-  let tool='visa_entry_options',view='parsed',lastReq=null,lastRes=null;
+  let tool='visa_entry_options',view='visual',lastReq=null,lastRes=null;
   const presets={
     visa_entry_options:[
-      {label:'France · 28d',v:{nationality:'France',stay_days:28,entry_date:'2026-12-10'}},
-      {label:'UAE · 21d',v:{nationality:'United Arab Emirates',stay_days:21,entry_date:'2026-12-10'}},
-      {label:'Russia · 14d',v:{nationality:'Russia',stay_days:14,entry_date:'2026-12-10'}},
-      {label:'Thailand · 15d',v:{nationality:'Thailand',stay_days:15,entry_date:'2026-12-10'}},
-      {label:'USA · 10d',v:{nationality:'United States',stay_days:10,entry_date:'2026-12-10'}}
+      {label:'France · 28d',v:{nationality:'France',stay_days:28,entry_date:'2027-03-10'}},
+      {label:'UAE · 21d',v:{nationality:'United Arab Emirates',stay_days:21,entry_date:'2027-03-10'}},
+      {label:'Russia · 14d',v:{nationality:'Russia',stay_days:14,entry_date:'2027-03-10'}},
+      {label:'Thailand · 15d',v:{nationality:'Thailand',stay_days:15,entry_date:'2027-03-10'}},
+      {label:'USA · 10d',v:{nationality:'United States',stay_days:10,entry_date:'2027-03-10'}}
     ],
     credential_lookup:[
       {label:'复旦肿瘤医院',v:{name:'复旦大学附属肿瘤医院'}},
@@ -667,22 +697,25 @@ if(pg){
   const fieldsEl=pg.querySelector('#pg-fields');
   const presetsEl=pg.querySelector('#pg-presets');
   const outEl=pg.querySelector('#pg-out');
+  const visEl=pg.querySelector('#pg-vis');
   const statusEl=pg.querySelector('#pg-status');
   const curlBtn=pg.querySelector('#pg-curl');
+  const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safeHref=u=>/^https?:\/\//i.test(String(u||''))?escH(u):'#';
 
   function renderForm(vals){
     if(tool==='visa_entry_options'){
       const v=vals||presets.visa_entry_options[0].v;
-      fieldsEl.innerHTML=`<div class="pg-field"><label>Nationality (English name)</label><input id="f-nat" value="${v.nationality||''}"></div>`+
-        `<div class="pg-row"><div class="pg-field"><label>Stay days</label><input id="f-days" type="number" min="1" max="365" value="${v.stay_days||21}"></div>`+
-        `<div class="pg-field"><label>Entry date</label><input id="f-date" type="date" value="${v.entry_date||'2026-12-10'}"></div></div>`;
+      fieldsEl.innerHTML=`<div class="pg-field"><label>Nationality (English name)</label><input id="f-nat" value="${escH(v.nationality||'')}"></div>`+
+        `<div class="pg-row"><div class="pg-field"><label>Stay days</label><input id="f-days" type="number" min="1" max="365" value="${escH(v.stay_days||21)}"></div>`+
+        `<div class="pg-field"><label>Entry date</label><input id="f-date" type="date" value="${escH(v.entry_date||'2027-03-10')}"></div></div>`;
     }else if(tool==='credential_lookup'){
       const v=vals||presets.credential_lookup[0].v;
-      fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${v.name||''}"></div>`;
+      fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${escH(v.name||'')}"></div>`;
     }else if(tool==='hospital_search'){
       const v=vals||presets.hospital_search[0].v;
       const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
-      fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${v.city||''}" placeholder="上海 / 北京 / 广州"></div>`+
+      fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${escH(v.city||'')}" placeholder="上海 / 北京 / 广州"></div>`+
         `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
     }else if(tool==='compare_quotes'){
       const v=vals||presets.compare_quotes[0].v;
@@ -693,7 +726,7 @@ if(pg){
       const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
       fieldsEl.innerHTML=`<div class="pg-field"><label>Direction</label><select id="f-dir">${opts.map(o=>`<option value="${o}"${o===v.direction?' selected':''}>${o}</option>`).join('')}</select></div>`;
     }
-    presetsEl.innerHTML=(presets[tool]||[]).map((p,i)=>`<button type="button" data-p="${i}">${p.label}</button>`).join('');
+    presetsEl.innerHTML=(presets[tool]||[]).map((p,i)=>`<button type="button" data-p="${i}">${escH(p.label)}</button>`).join('');
     presetsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
       renderForm(presets[tool][+b.dataset.p].v);nxTrack('playground_run');runCall();
     }));
@@ -720,21 +753,73 @@ if(pg){
     return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
   }
 
+  function renderVisual(d){
+    if(!d||typeof d!=='object')return `<pre class="pg-pre">${escH(String(d||''))}</pre>`;
+    if(tool==='visa_entry_options'){
+      const opts=(d.options||[]).map(o=>{
+        const cls=o.may_apply===true?'ok':(o.may_apply===false?'dim':'warn');
+        const lbl=o.may_apply===true?'May apply':(o.may_apply===false?'Does not fit':'Check conditions');
+        const detail=[o.max_days?`Max ${o.max_days}d`:'',o.valid_until?`Valid until ${o.valid_until}`:'',o.note||o.conditions||''].filter(Boolean).join(' · ');
+        return `<div class="v-card ${cls==='ok'?'ok':(cls==='warn'?'warn':'')}"><div class="top"><h5>${escH(o.route)}</h5><span class="v-st ${cls}">${lbl}</span></div>${detail?`<p>${escH(detail)}</p>`:''}</div>`;
+      }).join('');
+      const risks=(d.risks||[]).length?`<div class="v-risk"><b>⚠ Medical Travel Risks · 就医风险提示</b><ul>${d.risks.map(r=>`<li>${escH(r)}</li>`).join('')}</ul></div>`:'';
+      const srcs=(d.sources||[]).slice(0,3).map(s=>`<a href="${safeHref(s.url||s)}" target="_blank" rel="noopener noreferrer">${escH(s.name||s.title||'Official source')} ↗</a>`).join(' · ');
+      return `<div class="v-sum"><b>${escH(d.nationality||'Result')}</b> — ${escH(d.summary||'')}</div><div class="v-cards">${opts}</div>${risks}<div class="v-meta"><span>as_of ${escH(d.as_of||'')}</span><span>${srcs}</span></div>`;
+    }
+    if(tool==='compare_quotes'){
+      const totals=(d.listed_totals||[]).map(t=>`<span class="v-st priced">${escH(t.label)}: ${escH(t.currency||'')} ${escH(t.listed_total)}</span>`).join(' ');
+      const warn=d.mixed_currencies?`<div class="v-risk"><b>⚠ Mixed Currencies · 混用币种提醒</b>：不同报价币种不一致，请勿直接按表面数字比总价。</div>`:'';
+      const qLabels=(d.listed_totals||[]).map(t=>t.label);
+      const rows=(d.table||[]).map(r=>`<tr><td><b>${escH(r.item)}</b></td>${(r.statuses||[]).map((st,i)=>{
+        const amt=r.amounts&&r.amounts[i]!=null?` · ${escH(r.amounts[i])}`:'';
+        return `<td><span class="v-st ${escH(st)}">${escH(st)}${amt}</span></td>`;
+      }).join('')}</tr>`).join('');
+      const gaps=(d.gaps||[]).map(g=>{
+        const parts=[];
+        if((g.excluded_items||[]).length)parts.push(`Excluded: ${g.excluded_items.join(', ')}`);
+        if((g.unpriced_items||[]).length)parts.push(`Unpriced: ${g.unpriced_items.join(', ')}`);
+        if((g.missing_items||[]).length)parts.push(`Missing: ${g.missing_items.join(', ')}`);
+        return parts.length?`<div class="v-card warn"><div class="top"><h5>Ask ${escH(g.label)} · 待向医院确认项</h5><span class="v-st warn">${parts.length} flag(s)</span></div><p>${escH(parts.join(' · '))}</p></div>`:'';
+      }).join('');
+      return `<div class="v-sum"><b>Line-by-Line Quote Audit · 逐项比价</b><div class="v-chips" style="margin-top:8px">${totals}</div></div>${warn}<table class="v-tbl"><thead><tr><th>Item</th>${qLabels.map(l=>`<th>${escH(l)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="v-cards">${gaps}</div>`;
+    }
+    if(tool==='cost_checklist'){
+      const grp=(title,arr)=>arr&&arr.length?`<div class="v-card"><div class="top"><h5>${escH(title)}</h5><span class="v-st dim">${arr.length} items</span></div><div class="v-chips">${arr.map(x=>`<span class="v-chip">${escH(x)}</span>`).join('')}</div></div>`:'';
+      const traps=(d.common_hidden_costs||d.hidden_costs||[]);
+      const risk=traps.length?`<div class="v-risk"><b>⚠ Common Hidden Costs · 常见漏项/隐性费用</b><ul>${traps.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`:'';
+      return `<div class="v-sum"><b>${escH(d.direction||'Checklist')}</b> — Zero fabricated prices; ask hospitals for itemized written quotes.</div><div class="v-cards">${grp('Medical Items · 医疗费用项',d.medical_items)}${grp('Travel & Logistics · 行程与住宿',d.travel_items)}${grp('Support Services · 翻译/陪同等服务',d.service_items)}</div>${risk}<div class="v-meta"><span>as_of ${escH(d.as_of||'')}</span><span>Zero price fabrication</span></div>`;
+    }
+    if(tool==='hospital_search'){
+      const items=(d.results||[]).map(h=>{
+        const rks=(h.rankings||[]).map(r=>r.rank?`#${r.rank} ${r.specialty||''}`:(r.source||'Official')).join(' · ');
+        return `<div class="v-card ok"><div class="top"><h5>${escH(h.name_zh||h.title||h.name_en)}</h5><span class="v-st ok">${escH(h.city||'')} · ${escH(h.type||'public')}</span></div>${h.name_en?`<p>${escH(h.name_en)}</p>`:''}${rks?`<p style="color:var(--teal)">${escH(rks)}</p>`:''}<div class="v-meta"><span>${escH((h.directions||[]).join(', '))}</span>${h.source_url?`<a href="${safeHref(h.source_url)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:''}</div></div>`;
+      }).join('')||'<div class="v-card"><p>No matching hospitals in snapshot.</p></div>';
+      return `<div class="v-sum"><b>${escH(d.count??(d.results||[]).length)} Hospital(s)</b> · ${escH(d.data_source||'')}</div><div class="v-cards">${items}</div><div class="v-meta"><span>as_of ${escH(d.as_of||'')}</span>${d.consult?`<a href="${safeHref(d.consult)}" target="_blank" rel="noopener noreferrer">Request doctor match via NEXA Care ↗</a>`:''}</div>`;
+    }
+    if(tool==='credential_lookup'){
+      const items=(d.results||[]).map(h=>`<div class="v-card ok"><div class="top"><h5>${escH(h.name_zh||h.name_en)}</h5><span class="v-st ok">${escH(h.city||'')} · ${escH(h.direction||'')}</span></div>${h.name_en?`<p>${escH(h.name_en)}</p>`:''}<p>${escH(h.ranking?.source||'Official directory')}${h.ranking?.rank?` · Rank #${h.ranking.rank}`:''} · Verified ${escH(h.verified_on||'')}</p><div class="v-meta"><span>ID: ${escH(h.id||'')}</span>${h.source_url?`<a href="${safeHref(h.source_url)}" target="_blank" rel="noopener noreferrer">Verify official source ↗</a>`:''}</div></div>`).join('')||'<div class="v-card warn"><p>Not found in the open snapshot. Use verification_guide for official NHC/NMPA lookup channels.</p></div>';
+      return `<div class="v-sum"><b>${d.found?'Verified in Open Knowledge Base':'Not in Open Snapshot'}</b></div><div class="v-cards">${items}</div>`;
+    }
+    return `<pre class="pg-pre">${escH(JSON.stringify(d,null,2))}</pre>`;
+  }
+
   function renderOut(){
+    const isVis=view==='visual';
+    if(visEl)visEl.style.display=isVis?'flex':'none';
+    outEl.style.display=isVis?'none':'block';
     if(view==='req'){outEl.textContent=lastReq?JSON.stringify(lastReq,null,2):'';return;}
     if(view==='raw'){outEl.textContent=lastRes?JSON.stringify(lastRes,null,2):'';return;}
-    if(!lastRes){outEl.textContent='';return;}
-    try{
-      const txt=lastRes?.result?.content?.[0]?.text;
-      const parsed=txt?JSON.parse(txt):lastRes;
-      outEl.textContent=JSON.stringify(parsed,null,2);
-    }catch(_){outEl.textContent=JSON.stringify(lastRes,null,2);}
+    if(!lastRes){outEl.textContent='';if(visEl)visEl.innerHTML='';return;}
+    let parsed=lastRes;
+    try{const txt=lastRes?.result?.content?.[0]?.text;parsed=txt?JSON.parse(txt):lastRes;}catch(_){}
+    if(isVis&&visEl){visEl.innerHTML=renderVisual(parsed);}
+    else{outEl.textContent=JSON.stringify(parsed,null,2);}
   }
 
   async function runCall(){
     let args;
     try{args=buildArgs();}
-    catch(e){statusEl.className='pg-pill err';statusEl.textContent='JSON Error';outEl.textContent=String(e);return;}
+    catch(e){statusEl.className='pg-pill err';statusEl.textContent='JSON Error';if(visEl)visEl.innerHTML=`<div class="v-risk">${escH(String(e))}</div>`;outEl.textContent=String(e);return;}
     const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:args}};
     lastReq=payload;
     if(curlBtn)curlBtn.dataset.copy=`curl -s -X POST ${endpoint} -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '${JSON.stringify(payload)}'`;
@@ -749,6 +834,7 @@ if(pg){
       renderOut();
     }catch(e){
       statusEl.className='pg-pill err';statusEl.textContent='Network error';
+      if(visEl)visEl.innerHTML=`<div class="v-risk">${escH(String(e))}</div>`;
       outEl.textContent=String(e);
     }
   }
@@ -1169,13 +1255,13 @@ def index_page(skills, by_dir, cities, ids):
 <div class="pg rv" id="playground" data-endpoint="{MCP_URL}">
   <div id="mcp-pg" data-endpoint="{MCP_URL}">
     <div class="pg-head">
-      <div class="pg-title"><span class="dot"></span>Live MCP Playground · v0.3.0 · {MCP_URL}</div>
+      <div class="pg-title"><span class="dot"></span>Interactive Live Tools · 在线免费工具 · v0.3.0</div>
       <div class="pg-tabs">
-        <button type="button" class="on" data-tool="visa_entry_options">visa_entry_options</button>
-        <button type="button" data-tool="compare_quotes">compare_quotes</button>
-        <button type="button" data-tool="cost_checklist">cost_checklist</button>
-        <button type="button" data-tool="hospital_search">hospital_search</button>
-        <button type="button" data-tool="credential_lookup">credential_lookup</button>
+        <button type="button" class="on" data-tool="visa_entry_options">Visa Checker · 免签自查</button>
+        <button type="button" data-tool="compare_quotes">Quote Compare · 报价对比</button>
+        <button type="button" data-tool="cost_checklist">Cost Checklist · 费用清单</button>
+        <button type="button" data-tool="hospital_search">Hospitals · 医院检索</button>
+        <button type="button" data-tool="credential_lookup">Credentials · 资质核验</button>
       </div>
     </div>
     <div class="pg-body">
@@ -1194,18 +1280,33 @@ def index_page(skills, by_dir, cities, ids):
         <div class="pg-meta">
           <span class="pg-pill" id="pg-status">Ready</span>
           <div class="pg-view-tabs">
-            <button type="button" class="on" data-v="parsed">Result JSON</button>
-            <button type="button" data-v="req">JSON-RPC Request</button>
-            <button type="button" data-v="raw">Raw Envelope</button>
+            <button type="button" class="on" data-v="visual">Visual · 可视化</button>
+            <button type="button" data-v="parsed">Result JSON</button>
+            <button type="button" data-v="req">RPC Request</button>
+            <button type="button" data-v="raw">Raw</button>
           </div>
         </div>
-        <pre class="pg-pre" id="pg-out">Loading live response…</pre>
+        <div class="pg-vis" id="pg-vis">Loading live response…</div>
+        <pre class="pg-pre" id="pg-out" style="display:none">Loading live response…</pre>
       </div>
     </div>
   </div>
 </div>
 
-<div class="term rv" style="margin-top:20px"><div class="bar"><i></i><i></i><i></i><span>connect — Streamable HTTP MCP v0.3.0 (11 tools, optional Bearer key)</span><button type="button" class="copy-btn" style="margin-left:auto;padding:4px 10px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button></div><pre><span class="c-t">$</span> claude mcp add --transport http nexa-travel {MCP_URL}</pre></div>
+<div class="install-grid rv">
+  <div class="install-box">
+    <div class="top"><span>01 · Agent Skills CLI (skills.sh / Cursor / Codex)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="npx skills add NEXALongevity/skillset">Copy</button></div>
+    <code>npx skills add NEXALongevity/skillset</code>
+  </div>
+  <div class="install-box">
+    <div class="top"><span>02 · Remote MCP (Claude Code / MCP Clients)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}">Copy</button></div>
+    <code>claude mcp add --transport http nexa-travel {MCP_URL}</code>
+  </div>
+  <div class="install-box">
+    <div class="top"><span>03 · ChatGPT GPT Actions (OpenAPI 3.1)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="https://mcp.nxlongevity.com/openapi.json">Copy</button></div>
+    <code>https://mcp.nxlongevity.com/openapi.json</code>
+  </div>
+</div>
 
 <details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情（/visa · /cost · /credentials · /directory）</span></summary>
 <div class="fold-body">
@@ -1451,6 +1552,7 @@ def write_machine_files(skills, by_dir, ids):
             "mcp_access_application",
         ],
         "health": "https://mcp.nxlongevity.com/health",
+        "openapi": "https://mcp.nxlongevity.com/openapi.json",
         "metrics": "https://mcp.nxlongevity.com/metrics",
         "partner_access": f"{SITE_URL}/partner.html",
         "documentation": f"{SITE_URL}/#mcp",
@@ -1476,6 +1578,7 @@ def write_machine_files(skills, by_dir, ids):
         f"- Skills JSON manifest: {SITE_URL}/skills.json",
         f"- MCP discovery card (v0.3.0, 11 tools): {SITE_URL}/.well-known/mcp.json",
         f"- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): {MCP_URL}",
+        "- OpenAPI 3.1 schema (ChatGPT Custom GPT Actions & REST clients): https://mcp.nxlongevity.com/openapi.json",
         f"- MCP Terms of Use (for NEXA Care directory results): {REPO}/blob/main/mcp/TERMS.md",
         f"- Partner & Registered MCP Key access: {SITE_URL}/partner.html",
         f"- Country medical travel guides ({len(GUIDE_COUNTRIES)} countries): {SITE_URL}/guides/index.html",

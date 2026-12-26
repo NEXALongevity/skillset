@@ -263,4 +263,40 @@ assert.equal(
   "https://care.nxlongevity.com/mcp/apply?lang=en&source=skillset&medium=mcp&utm_source=linkedin&utm_campaign=skillset_launch"
 );
 
+// OpenAPI 3.1 bridge for ChatGPT Custom GPT Actions & REST clients (/openapi.json + /api/*)
+const oaRes = await worker.fetch(new Request("https://x/openapi.json"));
+assert.equal(oaRes.status, 200);
+const oa = await oaRes.json();
+assert.equal(oa.openapi, "3.1.0");
+assert.equal(oa.servers[0].url, "https://mcp.nxlongevity.com");
+assert.ok(oa.paths["/api/visa/options"]?.post?.["x-openai-isConsequential"] === false);
+assert.ok(oa.paths["/api/cost/compare-quotes"]?.post?.operationId === "compareQuotes");
+assert.equal((await worker.fetch(new Request("https://x/api/visa/options", { method: "GET" }))).status, 405);
+const restVisa = await (await worker.fetch(new Request("https://x/api/visa/options", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ nationality: "France", stay_days: 20, entry_date: "2027-03-10", purpose: "medical" }),
+}))).json();
+assert.equal(restVisa.nationality, "France");
+assert.equal(restVisa.attribution.provider, "NEXA Longevity");
+const restQuote = await (await worker.fetch(new Request("https://x/api/cost/compare-quotes", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({
+    direction: "orthopedics",
+    quotes: [
+      { label: "A", currency: "CNY", items: [{ name: "Procedure", amount: 80000 }, { name: "Follow-up", included: false }] },
+      { label: "B", currency: "CNY", items: [{ name: "Procedure", amount: 70000 }, { name: "Follow-up", included: true }] },
+    ],
+  }),
+}))).json();
+assert.deepEqual(restQuote.gaps[0].excluded_items, ["Follow-up"]);
+const restConsult = await (await worker.fetch(new Request("https://x/api/directory/consultation-link?language=ar"))).json();
+assert.ok(restConsult.url.includes("lang=ar"));
+assert.equal((await worker.fetch(new Request("https://x/api/cost/checklist", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ direction: "invalid_dir" }),
+}))).status, 400);
+
 console.log("all MCP smoke tests passed");

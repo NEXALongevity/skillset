@@ -6,21 +6,39 @@
 
 Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://skills.nxlongevity.com>
 
-[项目复盘与 90 天建议 · 2026-12-26](project/review-2026-12-26.md) · [35 项内容审计与验收](project/portfolio-2026-12-26.md) · [Coordinator worksheet · EN / 中文](shared/coordinator-pilot.md)
+[项目复盘与 90 天建议 · 2026-12-26](project/review-2026-12-26.md) · [35 项内容审计与验收](project/portfolio-2026-12-26.md) · [Coordinator worksheet · EN / 中文](shared/coordinator-pilot.md) · [增长与生态分发手册](growth/GROWTH_PLAYBOOK.md) · [AI 目录提交包](growth/DIRECTORY_SUBMISSIONS.md)
 
 ---
 
-## 在线体验 · Try it online
+## 60 秒快速上手 · Quick Start (3 Ways)
 
-- **[Quote comparison demo](https://skills.nxlongevity.com/?case=2&step=2&utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_demo#trace)** opens the line-by-line audit in fictional Case 02. See why two estimates may cover different services.
-- **[Live Playground](https://skills.nxlongevity.com/?tool=compare_quotes&utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_playground#playground)** opens a separate fictional quote exercise. You can also try a cost checklist, hospital search, credential lookup or entry-policy query. Use fictional inputs only.
-- **[Workflow feedback](https://github.com/NEXALongevity/skillset/issues/25)** is open for questions about unclear quote items and reproducible examples with fictional inputs.
+### 1. 浏览器免费可视化工具（零安装，仅使用虚构输入 · Fictional inputs only）
+- **[Quote comparison demo · 报价对比案例回放](https://skills.nxlongevity.com/?case=2&step=2&utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_demo#trace)** — 打开虚构 Case 02，逐项查看两份书面报价为何覆盖不同服务。
+- **[Hospital Quote Comparator · 报价漏项对比器](https://skills.nxlongevity.com/?tool=compare_quotes&utm_source=github&utm_medium=readme&utm_campaign=skillset_launch&utm_content=quote_playground#playground)** — 浏览器可视化逐项标出包含、排除、未定价与漏项（零编造价格）。
+- **[China Medical Visa Checker · 来华免签/签证自查器](https://skills.nxlongevity.com/?tool=visa_entry_options&utm_source=github&utm_medium=readme&utm_campaign=quick_start#playground)** 与 **[Hospital & Credential Checker · 医院与资质核验](https://skills.nxlongevity.com/?tool=hospital_search&utm_source=github&utm_medium=readme&utm_campaign=quick_start#playground)** — 实时查询 49 国免签（延至 2028 年底）、67 家权威参考医院与卫健委/药监局官方核验渠道。
+
+### 2. 一行命令安装到 AI Agent（Claude Code / Cursor / Codex / OpenClaw）
+```bash
+# 安装全部 35 个 Skills（skills.sh / Agent Skills 标准）
+npx skills add NEXALongevity/skillset
+
+# 一行接入免费只读远程 MCP（11 个实时工具，免登录）
+claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
+
+# 或在 Claude Code 内通过插件市场安装（含全部 Skills + MCP）
+/plugin marketplace add NEXALongevity/skillset
+/plugin install nexa-medical-travel@nexa-skillset
+```
+
+### 3. ChatGPT Custom GPT / OpenAPI 3.1 直连与工作流反馈
+- 在 ChatGPT GPT Actions 中直接 **Import from URL**：`https://mcp.nxlongevity.com/openapi.json`（免登录只读，见 [3 分钟上架模板](templates/chatgpt-custom-gpt.md)）。
+- **[Workflow feedback · 工作流反馈](https://github.com/NEXALongevity/skillset/issues/25)**：欢迎仅提交虚构样例，反馈报价漏项或可复现案例。
 
 ## 适用对象 · Who it is for
 
 - 跨境医疗从业人员与医疗顾问（首要使用者）
 - 国际患者及家属、中国医生与医疗机构、海外合作伙伴
-- 在 Claude、Codex 等 AI 工具中调用 Skills 的开发者
+- 在 Claude、ChatGPT、Cursor、Codex 等 AI 工具中调用 Skills 与 MCP 的开发者
 
 ## Skills（共 35 个）
 
@@ -81,7 +99,7 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 详见 [mcp/README.md](mcp/README.md) 与 [mcp/TERMS.md](mcp/TERMS.md)。
 
-机构与开发者可[申请 MCP 接入](https://mcp.nxlongevity.com/apply)，提交后由人工审核，获批与开通分开处理。仅填写业务信息。另有[机构合作咨询](https://care.nxlongevity.com/become-a-partner)与[患者服务申请](https://care.nxlongevity.com/start)。详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
+基础 MCP 与 OpenAPI 3.1 REST 接口（`https://mcp.nxlongevity.com/openapi.json`）可免登录直接使用。机构与开发者可[申请 MCP 接入](https://mcp.nxlongevity.com/apply)，提交后由人工审核，获批与开通分开处理，仅填写业务信息。另有[机构合作咨询](https://care.nxlongevity.com/become-a-partner)与[患者服务申请](https://care.nxlongevity.com/start)。详见 [MCP 申请说明](mcp/README.md#applications-for-reviewed-mcp-access)。
 
 知识库 v0.2：**八大卓越专科（Centers of Excellence）**共 81 条官方记录，见 `data/hospitals/`（其中 7 个方向取自复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》各前 10，中医方向取自国家中医药管理局 2025 年官方公布的首批 11 家双中心建设单位，不设排名）：
 
