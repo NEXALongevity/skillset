@@ -1299,11 +1299,11 @@ def index_page(skills, by_dir, cities, ids):
     <code>npx skills add NEXALongevity/skillset</code>
   </div>
   <div class="install-box">
-    <div class="top"><span>02 · Remote MCP (Claude Code / MCP Clients)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}">Copy</button></div>
+    <div class="top"><span>02 · Remote MCP (ChatGPT / Codex / Claude)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}">Copy</button></div>
     <code>claude mcp add --transport http nexa-travel {MCP_URL}</code>
   </div>
   <div class="install-box">
-    <div class="top"><span>03 · ChatGPT GPT Actions (OpenAPI 3.1)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="https://mcp.nxlongevity.com/openapi.json">Copy</button></div>
+    <div class="top"><span>03 · OpenAPI 3.1 REST (Coze / Dify / n8n)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="https://mcp.nxlongevity.com/openapi.json">Copy</button></div>
     <code>https://mcp.nxlongevity.com/openapi.json</code>
   </div>
 </div>
@@ -1332,7 +1332,7 @@ def index_page(skills, by_dir, cities, ids):
 <p class="sub rv" style="margin-bottom:28px" data-i18n="start_sub">面向非技术跨境医疗顾问提供零安装模板；面向全球高需求客源地提供 16 国官方就医指南与八大卓越专科（含阶段重点专题：血液病）。</p>
 <div class="tpl-grid rv" style="margin-top:0">
   <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4 data-i18n="tpl_claude_t">Claude Project 模板 →</h4><p data-i18n="tpl_claude_d">无需命令行，2 分钟在 Claude.ai 启用全部 Skills + 实时 MCP。</p></a>
-  <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">Zero-install · 02</div><h4 data-i18n="tpl_gpt_t">ChatGPT Custom GPT 模板 →</h4><p data-i18n="tpl_gpt_d">复制系统指令并上传 llms-full.txt，面向全球跨境医疗顾问。</p></a>
+  <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">ChatGPT &amp; Codex · 02</div><h4 data-i18n="tpl_gpt_t">ChatGPT &amp; Codex 插件指南 →</h4><p data-i18n="tpl_gpt_d">原生 Skills + 远程 MCP 插件打包与接入，适配 ChatGPT Chat / Work 与 Codex。</p></a>
   <a class="tpl" href="partner.html" style="border-color:rgba(46,230,200,.35)"><div class="k">Partner · MCP Key</div><h4 data-i18n="tpl_partner_t">申请机构注册 MCP Key →</h4><p data-i18n="tpl_partner_d">绑定机构配额、查看月度用量，优先对接 NEXA Care 跨境履约平台。</p></a>
 </div>
 <div class="tpl-grid rv" style="margin-top:14px">
@@ -1578,7 +1578,7 @@ def write_machine_files(skills, by_dir, ids):
         f"- Skills JSON manifest: {SITE_URL}/skills.json",
         f"- MCP discovery card (v0.3.0, 11 tools): {SITE_URL}/.well-known/mcp.json",
         f"- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): {MCP_URL}",
-        "- OpenAPI 3.1 schema (ChatGPT Custom GPT Actions & REST clients): https://mcp.nxlongevity.com/openapi.json",
+        "- OpenAPI 3.1 REST bridge (Coze / Dify / n8n / REST clients): https://mcp.nxlongevity.com/openapi.json",
         f"- MCP Terms of Use (for NEXA Care directory results): {REPO}/blob/main/mcp/TERMS.md",
         f"- Partner & Registered MCP Key access: {SITE_URL}/partner.html",
         f"- Country medical travel guides ({len(GUIDE_COUNTRIES)} countries): {SITE_URL}/guides/index.html",
@@ -1587,7 +1587,7 @@ def write_machine_files(skills, by_dir, ids):
         "",
         "## Zero-Install Templates",
         f"- Claude Project template: {REPO}/blob/main/templates/claude-project.md",
-        f"- ChatGPT Custom GPT template: {REPO}/blob/main/templates/chatgpt-custom-gpt.md",
+        f"- ChatGPT & Codex Plugin guide (Skills + MCP): {REPO}/blob/main/templates/chatgpt-custom-gpt.md",
         "",
         f"## Skills ({len(skills)} total)",
     ]
@@ -1945,7 +1945,7 @@ def partner_page():
     <ul style="color:var(--muted);padding-inline-start:18px;font-size:14px;line-height:1.8;margin:0">
       <li data-i18n="p_t1_li1">35 个开源 AI Skills（CC BY 4.0）</li>
       <li data-i18n="p_t1_li2">全部公开只读 MCP（签证、比价、八大卓越专科名单）</li>
-      <li data-i18n="p_t1_li3">零安装 Claude Project / Custom GPT 模板</li>
+      <li data-i18n="p_t1_li3">即用 Claude Project 与 ChatGPT / Codex 插件指南</li>
     </ul>
   </div>
   <div class="stat-card" style="border-color:rgba(46,230,200,.4);background:rgba(46,230,200,.04)">

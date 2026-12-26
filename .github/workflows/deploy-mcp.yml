@@ -39,6 +39,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           MCP_ACCESS_APPLICATION_URL: ${{ vars.MCP_ACCESS_APPLICATION_URL }}
           CARE_MCP_BASE: ${{ vars.CARE_MCP_BASE }}
+          OPENAI_APPS_CHALLENGE: ${{ vars.OPENAI_APPS_CHALLENGE }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
@@ -75,7 +76,7 @@ jobs:
           cfg += f'[[kv_namespaces]]\nbinding = "KEYS_KV"\nid = "{keys_id}"\n'
 
           extra_vars = {}
-          for k in ("MCP_ACCESS_APPLICATION_URL", "CARE_MCP_BASE"):
+          for k in ("MCP_ACCESS_APPLICATION_URL", "CARE_MCP_BASE", "OPENAI_APPS_CHALLENGE"):
               val = (os.environ.get(k) or "").strip()
               if val:
                   extra_vars[k] = val

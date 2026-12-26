@@ -16,7 +16,7 @@
 - **Website**: `https://skills.nxlongevity.com`
 - **Remote MCP Endpoint (Streamable HTTP, no auth)**: `https://mcp.nxlongevity.com/mcp`
 - **Discovery Card**: `https://skills.nxlongevity.com/.well-known/mcp.json`
-- **OpenAPI 3.1 Schema (GPT Actions / REST)**: `https://mcp.nxlongevity.com/openapi.json`
+- **OpenAPI 3.1 REST Bridge (Coze / Dify / n8n / REST)**: `https://mcp.nxlongevity.com/openapi.json`
 - **LLMs Index**: `https://skills.nxlongevity.com/llms.txt` · `https://mcp.nxlongevity.com/llms.txt`
 - **License**: `Apache-2.0` (code) · `CC BY 4.0` (open knowledge data) · [MCP Terms](https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md)
 - **One-line Pitch (EN, ≤160 chars)**:
@@ -31,24 +31,27 @@
 
 | # | 生态目录 | 入口 / 方式 | 仓库就绪状态 | 执行状态 |
 |---|---|---|---|---|
-| 1 | **OpenAI GPT Store** | 导入 `https://mcp.nxlongevity.com/openapi.json` | ✅ OpenAPI 3.1 + 模板已就绪 | ⏳ 待在 ChatGPT 后台点击 Publish |
+| 1 | **OpenAI Plugin Directory（ChatGPT + Codex）** | 上传 `dist/nexa-medical-travel-openai-plugin.zip`（原生 Skills + MCP；Custom GPTs 已于 2026-12-11 退役） | ✅ `plugin.json` / `.codex-plugin/` / `mcp.json` / 打包脚本 + `/.well-known/openai-apps-challenge` 已就绪 | ⏳ 待在 OpenAI Plugin Portal 上传并完成域名校验 |
 | 2 | **Official MCP Registry** | `mcp-publisher publish`（使用根目录 `server.json`） | ✅ `server.json` v0.3.0 已就绪 | ⏳ 待命名空间 DNS/GitHub 验证发布 |
 | 3 | **Smithery (`smithery.ai`)** | 提交 Remote URL `https://mcp.nxlongevity.com/mcp` | ✅ Streamable HTTP + `/.well-known/mcp.json` 已就绪 | ⏳ 待提交认领 |
 | 4 | **Glama (`glama.ai`)** | 提交仓库 `https://github.com/NEXALongevity/skillset` | ✅ README + `server.json` 已就绪 | ⏳ 待提交认领 |
 | 5 | **Skills.sh (`npx skills add`)** | `skills/<name>/SKILL.md` 标准目录 | ✅ 35 个 Skills 全部符合 Agent Skills 规范 | ✅ 运行一次 `npx skills add NEXALongevity/skillset` 即可触发收录 |
-| 6 | **Claude Code Plugin Marketplace** | `/plugin marketplace add NEXALongevity/skillset` | ✅ `.claude-plugin/marketplace.json` & `plugin.json` 已就绪 | ✅ 已可直接安装 |
+| 6 | **Claude Code & Codex Plugin Marketplaces** | `/plugin marketplace add NEXALongevity/skillset` · `.agents/plugins/marketplace.json` | ✅ `.claude-plugin/` & `.codex-plugin/` & `.agents/plugins/` 已就绪 | ✅ 已可直接安装 |
 | 7 | **GitHub Awesome Lists** | 向 `awesome-mcp-servers` & `awesome-remote-mcp-servers` 提 1 行 PR | ✅ 精确 PR 片段见下文 | ⏳ 待提外部 PR |
 
 ---
 
 ## 逐项操作速查
 
-### 1. OpenAI GPT Store（3 分钟上架公开 GPT）
-严格按 [`templates/chatgpt-custom-gpt.md`](../templates/chatgpt-custom-gpt.md) 操作：
-1. 在 ChatGPT → **Explore GPTs → Create → Configure** 填入名称、简介与 Instructions。
-2. **Actions → Create new action → Import from URL**：`https://mcp.nxlongevity.com/openapi.json`（Auth 选 `None`）。
-3. **Privacy policy**：`https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md`。
-4. 测试 `visaEntryOptions` 与 `compareQuotes` 返回 `200` 后，发布为 **Public (GPT Store)**，把公开 GPT 链接补回 `README.md` 与官网首页。
+### 1. OpenAI Plugin Directory（同时覆盖 ChatGPT Chat / Work + Codex）
+Custom GPTs 已于 2026-12-11 正式退役，统一迁移至 **Plugins（Skills + 远程 MCP）**。按 [`templates/chatgpt-custom-gpt.md`](../templates/chatgpt-custom-gpt.md) 操作：
+1. 生成标准 ZIP 包：
+   ```bash
+   python3 scripts/build_openai_plugin.py
+   # 生成 dist/nexa-medical-travel-openai-plugin.zip
+   ```
+2. 登录 OpenAI 开发者后台（`developers.openai.com/plugins/deploy/submission`）→ **Create plugin** → 选择 **Remote MCP + Skills** → 上传 ZIP 包。
+3. **域名校验**：把门户给出的 token 写入 `NEXALongevity/skillset` GitHub Repository Variable `OPENAI_APPS_CHALLENGE`，触发一次 `Deploy MCP Worker` 后，确认 `https://mcp.nxlongevity.com/.well-known/openai-apps-challenge` 返回纯文本 token，点 **Verify domain** 并提交审核。
 
 ### 2. Official MCP Registry（`registry.modelcontextprotocol.io`）
 仓库根目录 [`server.json`](../server.json) 已对齐 `v0.3.0` 与命名空间 `com.nxlongevity/medical-travel-china`。完成域名 `nxlongevity.com` 的 DNS TXT 校验后执行：

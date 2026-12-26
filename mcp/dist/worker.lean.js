@@ -733,9 +733,9 @@ paths[route] = { [spec.method.toLowerCase()]: op };
 return {
 openapi: "3.1.0",
 info: {
-title: "NEXA Medical Travel API (OpenAPI Bridge for ChatGPT GPT Actions)",
+title: "NEXA Medical Travel REST API (OpenAPI 3.1 Bridge)",
 version: SERVER.version,
-description: "Free, read-only, zero-PII API for cross-border medical travel to China: sourced visa & entry options, itemized quote comparison (zero fabricated prices), official NHC/NMPA credential verification channels, and hospital/doctor directory. Information and workflow support only; not medical advice.",
+description: "Free, read-only, zero-PII REST API for cross-border medical travel to China (for Coze, Dify, n8n, and REST clients; ChatGPT & Codex use the native Streamable HTTP MCP endpoint at /mcp): sourced visa & entry options, itemized quote comparison (zero fabricated prices), official NHC/NMPA credential verification channels, and hospital/doctor directory. Information and workflow support only; not medical advice.",
 termsOfService: TERMS_URL,
 license: { name: "CC BY 4.0 (data) / Apache-2.0 (code)", url: "https://github.com/NEXALongevity/skillset/blob/main/LICENSE" },
 },
@@ -757,7 +757,7 @@ license: "https://creativecommons.org/licenses/by/4.0/",
 });
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXA Medical Travel MCP Server — Free Read-Only Cross-Border Healthcare API for China</title>
-<meta name="description" content="Connect AI agents (Claude, ChatGPT, Cursor) to live, sourced China medical travel tools: visa &amp; entry options, itemized quote comparison, hospital verification, and specialist directories.">
+<meta name="description" content="Connect AI agents (Claude, ChatGPT, Codex, Cursor) to live, sourced China medical travel tools: visa &amp; entry options, itemized quote comparison, hospital verification, and specialist directories.">
 <link rel="canonical" href="https://mcp.nxlongevity.com/">
 <meta property="og:type" content="website"><meta property="og:title" content="NEXA Medical Travel MCP Server"><meta property="og:description" content="Free read-only Streamable HTTP MCP server for cross-border medical travel to China by NEXA Longevity."><meta property="og:url" content="https://mcp.nxlongevity.com/">
 <script type="application/ld+json">${schema}</script>
@@ -769,9 +769,9 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 <pre>claude mcp add --transport http nexa-medical-travel https://mcp.nxlongevity.com/mcp</pre>
 <h2>Endpoints</h2>
 <ul>
-<li><code>POST https://mcp.nxlongevity.com/mcp</code> — All ${Object.keys(TOOLS).length} tools (visa, cost, credentials, directory${careEnabled ? ", NEXA Care live directory" : ""})</li>
+<li><code>POST https://mcp.nxlongevity.com/mcp</code> — All ${Object.keys(TOOLS).length} tools (ChatGPT / Codex / Claude / Cursor native MCP${careEnabled ? ", NEXA Care live directory" : ""})</li>
 <li><code>POST /mcp/visa</code> · <code>/mcp/cost</code> · <code>/mcp/credentials</code> · <code>/mcp/directory</code></li>
-<li><code>GET /openapi.json</code> — OpenAPI 3.1 schema for ChatGPT Custom GPT Actions &amp; REST clients (<code>/api/*</code>)</li>
+<li><code>GET /openapi.json</code> — OpenAPI 3.1 REST bridge (<code>/api/*</code>) for Coze, Dify, n8n &amp; REST clients</li>
 <li><code>GET /health</code> (JSON status) · <code>GET /metrics</code> · <code>GET /llms.txt</code></li>
 </ul>
 <h2>Related Resources</h2>
@@ -789,7 +789,7 @@ function robotsTxt() {
 return new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 }
 function mcpLlmsTxt() {
-const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n- OpenAPI 3.1 Schema (ChatGPT GPT Actions / REST): https://mcp.nxlongevity.com/openapi.json\n\n## Documentation & Companion Sites\n- [NEXA Skills & 35 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
+const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools, ChatGPT / Codex / Claude / Cursor): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n- OpenAPI 3.1 REST Bridge (Coze / Dify / n8n / REST clients): https://mcp.nxlongevity.com/openapi.json\n\n## Documentation & Companion Sites\n- [NEXA Skills & 35 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
 return new Response(txt, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 }
 function landing(env = {}) {
@@ -820,6 +820,14 @@ export async function handle(request, env = {}, ctx = null) {
 const url = new URL(request.url);
 const path = url.pathname.replace(/\/+$/, "") || "/";
 if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+if (path === "/.well-known/openai-apps-challenge") {
+if (request.method !== "GET" && request.method !== "HEAD") {
+return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+}
+const token = env && typeof env.OPENAI_APPS_CHALLENGE === "string" ? env.OPENAI_APPS_CHALLENGE.trim() : "";
+if (!token) return new Response("Not configured", { status: 404, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+return new Response(token, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+}
 if (path === "/beacon") {
 if (request.method !== "POST") return new Response(null, { status: 405, headers: { Allow: "POST, OPTIONS", ...CORS } });
 const origin = request.headers.get("origin");

@@ -12,7 +12,7 @@
 - Skills JSON manifest: https://skills.nxlongevity.com/skills.json
 - MCP discovery card (v0.3.0, 11 tools): https://skills.nxlongevity.com/.well-known/mcp.json
 - Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): https://mcp.nxlongevity.com/mcp
-- OpenAPI 3.1 schema (ChatGPT Custom GPT Actions & REST clients): https://mcp.nxlongevity.com/openapi.json
+- OpenAPI 3.1 REST bridge (Coze / Dify / n8n / REST clients): https://mcp.nxlongevity.com/openapi.json
 - MCP Terms of Use (for NEXA Care directory results): https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md
 - Partner & Registered MCP Key access: https://skills.nxlongevity.com/partner.html
 - Country medical travel guides (16 countries): https://skills.nxlongevity.com/guides/index.html
@@ -21,7 +21,7 @@
 
 ## Zero-Install Templates
 - Claude Project template: https://github.com/NEXALongevity/skillset/blob/main/templates/claude-project.md
-- ChatGPT Custom GPT template: https://github.com/NEXALongevity/skillset/blob/main/templates/chatgpt-custom-gpt.md
+- ChatGPT & Codex Plugin guide (Skills + MCP): https://github.com/NEXALongevity/skillset/blob/main/templates/chatgpt-custom-gpt.md
 
 ## Skills (35 total)
 - [china-healthcare-guide](https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/china-healthcare-guide/SKILL.md) (learn): Explain China's healthcare system to international patients and partners in plain language - hospital grades, public vs private vs foreign-invested hospitals, international departments, how visits and payment work. Use when someone is new to seeking care in China.
