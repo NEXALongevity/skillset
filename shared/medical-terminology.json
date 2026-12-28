@@ -1,7 +1,7 @@
 {
   "title": "Medical Terminology Dictionary",
   "publisher": "Med123",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "jurisdiction": "CN",
   "locales": [
     "zh",
@@ -14,42 +14,12 @@
     "ko",
     "ru"
   ],
-  "notice": "WS 218-2002 applies to institution categories. enBasis identifies English usage; other translations are project labels. Only explicit coding objects are external clinical codes. No cross-country rating equivalence. Drafts are excluded from production lookup.",
-  "references": [
-    [
-      "WS 218-2002 · 卫生机构（组织）分类与代码",
-      "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1F0AFBB19E05397BE0A0AB44A"
-    ],
-    [
-      "国家卫健委 · 三级医院评审标准（2025 年版）发布通知",
-      "https://www.nhc.gov.cn/bgt/c100272v/202509/f093238d9817457abd8308b34d1478a7/files/2025%E5%B9%B4%E5%9B%BD%E5%AE%B6%E5%8D%AB%E7%94%9F%E5%81%A5%E5%BA%B7%E5%A7%94%E5%91%98%E4%BC%9A%E5%85%AC%E6%8A%A5%E7%AC%AC5%E6%9C%9F.pdf"
-    ],
-    [
-      "上海市政府 · 英文用例",
-      "https://english.shanghai.gov.cn/cmsres/ae/aeba5f2b362f4c7d9cd20d418ceec653/0c504aede42a7890306a7c1ed3c2bc4f.pdf#page=4"
-    ],
-    [
-      "北京市政府 · Grade A tertiary hospitals",
-      "https://english.beijing.gov.cn/latest/news/202511/t20251110_4267485.html"
-    ],
-    [
-      "GB/T 30240.7-2017 · §4.1、§4.2",
-      "https://jnfao.jining.gov.cn/module/download/downfile.jsp?classid=0&filename=1f819bd059b542a3bd8e0b473cf7c615.pdf&showname=7%E5%8C%BB%E7%96%97%E5%8D%AB%E7%94%9F.pdf#page=4"
-    ],
-    [
-      "WHO · ICD-11 编码示例",
-      "https://icd.who.int/icdapi/docs/ContentModelGuide.pdf#page=84"
-    ],
-    [
-      "WHO · MMS URI",
-      "https://icd.who.int/docs/icd-api/ICDAPI-FHIR-Support/"
-    ]
-  ],
+  "notice": "Med123 project terminology. Review candidate only. Redistribution and clinical or linguistic approval not established.",
+  "references": [],
   "terms": [
     {
       "code": "CN-1",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "一级医院",
         "en": "Primary Hospital",
@@ -68,7 +38,6 @@
     {
       "code": "CN-1A",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "一级甲等医院",
         "en": "Grade A Primary Hospital",
@@ -87,7 +56,6 @@
     {
       "code": "CN-1B",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "一级乙等医院",
         "en": "Grade B Primary Hospital",
@@ -106,7 +74,6 @@
     {
       "code": "CN-1C",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "一级丙等医院",
         "en": "Grade C Primary Hospital",
@@ -125,7 +92,6 @@
     {
       "code": "CN-2",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "二级医院",
         "en": "Secondary Hospital",
@@ -144,7 +110,6 @@
     {
       "code": "CN-2A",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "二级甲等医院",
         "en": "Grade A Secondary Hospital",
@@ -163,7 +128,6 @@
     {
       "code": "CN-2B",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "二级乙等医院",
         "en": "Grade B Secondary Hospital",
@@ -182,7 +146,6 @@
     {
       "code": "CN-2C",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "二级丙等医院",
         "en": "Grade C Secondary Hospital",
@@ -201,7 +164,6 @@
     {
       "code": "CN-3",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "三级医院",
         "en": "Tertiary Hospital",
@@ -220,7 +182,6 @@
     {
       "code": "CN-3A",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "三级甲等医院",
         "en": "Grade A Tertiary Hospital",
@@ -243,7 +204,6 @@
     {
       "code": "CN-3B",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "三级乙等医院",
         "en": "Grade B Tertiary Hospital",
@@ -265,7 +225,6 @@
     {
       "code": "CN-3C",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "三级丙等医院",
         "en": "Grade C Tertiary Hospital",
@@ -284,7 +243,6 @@
     {
       "code": "CN-UNRATED",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "未定级",
         "en": "Ungraded",
@@ -303,7 +261,6 @@
     {
       "code": "CN-UNKNOWN",
       "group": "level",
-      "ws218": null,
       "labels": {
         "zh": "级别未知",
         "en": "Level unknown",
@@ -320,427 +277,8 @@
       "aliases": []
     },
     {
-      "code": "WS218-A100",
-      "group": "type",
-      "ws218": "A100",
-      "labels": {
-        "zh": "综合医院",
-        "en": "General hospital",
-        "id": "Rumah sakit umum",
-        "ar": "مستشفى عام",
-        "fr": "Hôpital général",
-        "es": "Hospital general",
-        "ja": "総合病院",
-        "ko": "종합병원",
-        "ru": "Многопрофильная больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A210",
-      "group": "type",
-      "ws218": "A210",
-      "labels": {
-        "zh": "中医（综合）医院",
-        "en": "General TCM hospital",
-        "id": "Rumah sakit umum pengobatan tradisional Tiongkok",
-        "ar": "مستشفى عام للطب الصيني التقليدي",
-        "fr": "Hôpital général de médecine traditionnelle chinoise",
-        "es": "Hospital general de medicina tradicional china",
-        "ja": "中医総合病院",
-        "ko": "중의 종합병원",
-        "ru": "Многопрофильная больница традиционной китайской медицины"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A221",
-      "group": "type",
-      "ws218": "A221",
-      "labels": {
-        "zh": "肛肠医院",
-        "en": "Coloproctology hospital",
-        "id": "Rumah sakit koloproktologi",
-        "ar": "مستشفى القولون والمستقيم",
-        "fr": "Hôpital de coloproctologie",
-        "es": "Hospital de coloproctología",
-        "ja": "肛門大腸病院",
-        "ko": "대장항문병원",
-        "ru": "Колопроктологическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A222",
-      "group": "type",
-      "ws218": "A222",
-      "labels": {
-        "zh": "骨伤医院",
-        "en": "TCM bone injury hospital",
-        "id": "Rumah sakit cedera tulang tradisional Tiongkok",
-        "ar": "مستشفى إصابات العظام بالطب الصيني التقليدي",
-        "fr": "Hôpital de traumatologie en médecine chinoise",
-        "es": "Hospital de traumatología de medicina china",
-        "ja": "中医骨傷科病院",
-        "ko": "중의 골상과 병원",
-        "ru": "Больница китайской традиционной травматологии"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A300",
-      "group": "type",
-      "ws218": "A300",
-      "labels": {
-        "zh": "中西医结合医院",
-        "en": "Hospital of integrated Chinese and Western medicine",
-        "id": "Rumah sakit integrasi pengobatan Tiongkok dan Barat",
-        "ar": "مستشفى الطب الصيني والغربي المتكامل",
-        "fr": "Hôpital de médecine chinoise et occidentale intégrée",
-        "es": "Hospital de medicina integrada china y occidental",
-        "ja": "中西医結合病院",
-        "ko": "중서의 결합병원",
-        "ru": "Больница интегративной китайской и западной медицины"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A412",
-      "group": "type",
-      "ws218": "A412",
-      "labels": {
-        "zh": "藏医院",
-        "en": "Tibetan medicine hospital",
-        "id": "Rumah sakit pengobatan Tibet",
-        "ar": "مستشفى الطب التبتي",
-        "fr": "Hôpital de médecine tibétaine",
-        "es": "Hospital de medicina tibetana",
-        "ja": "チベット医学病院",
-        "ko": "티베트 의학 병원",
-        "ru": "Больница тибетской медицины"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A511",
-      "group": "type",
-      "ws218": "A511",
-      "labels": {
-        "zh": "口腔医院",
-        "en": "Dental hospital",
-        "id": "Rumah sakit gigi dan mulut",
-        "ar": "مستشفى طب الأسنان",
-        "fr": "Hôpital dentaire",
-        "es": "Hospital odontológico",
-        "ja": "歯科病院",
-        "ko": "치과병원",
-        "ru": "Стоматологическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A512",
-      "group": "type",
-      "ws218": "A512",
-      "labels": {
-        "zh": "眼科医院",
-        "en": "Eye hospital",
-        "id": "Rumah sakit mata",
-        "ar": "مستشفى العيون",
-        "fr": "Hôpital ophtalmologique",
-        "es": "Hospital oftalmológico",
-        "ja": "眼科病院",
-        "ko": "안과병원",
-        "ru": "Офтальмологическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A513",
-      "group": "type",
-      "ws218": "A513",
-      "labels": {
-        "zh": "耳鼻喉科医院",
-        "en": "ENT hospital",
-        "id": "Rumah sakit THT",
-        "ar": "مستشفى الأنف والأذن والحنجرة",
-        "fr": "Hôpital ORL",
-        "es": "Hospital de otorrinolaringología",
-        "ja": "耳鼻咽喉科病院",
-        "ko": "이비인후과병원",
-        "ru": "Оториноларингологическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A514",
-      "group": "type",
-      "ws218": "A514",
-      "labels": {
-        "zh": "肿瘤医院",
-        "en": "Cancer hospital",
-        "id": "Rumah sakit kanker",
-        "ar": "مستشفى الأورام",
-        "fr": "Hôpital oncologique",
-        "es": "Hospital oncológico",
-        "ja": "がん専門病院",
-        "ko": "암병원",
-        "ru": "Онкологическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A515",
-      "group": "type",
-      "ws218": "A515",
-      "labels": {
-        "zh": "心血管病医院",
-        "en": "Cardiovascular hospital",
-        "id": "Rumah sakit kardiovaskular",
-        "ar": "مستشفى القلب والأوعية الدموية",
-        "fr": "Hôpital cardiovasculaire",
-        "es": "Hospital cardiovascular",
-        "ja": "循環器病院",
-        "ko": "심혈관병원",
-        "ru": "Сердечно-сосудистая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A518",
-      "group": "type",
-      "ws218": "A518",
-      "labels": {
-        "zh": "妇产医院",
-        "en": "Obstetrics and gynecology hospital",
-        "id": "Rumah sakit kebidanan dan kandungan",
-        "ar": "مستشفى النساء والتوليد",
-        "fr": "Hôpital de gynécologie-obstétrique",
-        "es": "Hospital de ginecología y obstetricia",
-        "ja": "産婦人科病院",
-        "ko": "산부인과병원",
-        "ru": "Акушерско-гинекологическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A519",
-      "group": "type",
-      "ws218": "A519",
-      "labels": {
-        "zh": "儿童医院",
-        "en": "Children’s hospital",
-        "id": "Rumah sakit anak",
-        "ar": "مستشفى الأطفال",
-        "fr": "Hôpital pédiatrique",
-        "es": "Hospital pediátrico",
-        "ja": "小児病院",
-        "ko": "어린이병원",
-        "ru": "Детская больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A520",
-      "group": "type",
-      "ws218": "A520",
-      "labels": {
-        "zh": "精神病医院",
-        "en": "Psychiatric hospital",
-        "id": "Rumah sakit jiwa",
-        "ar": "مستشفى الطب النفسي",
-        "fr": "Hôpital psychiatrique",
-        "es": "Hospital psiquiátrico",
-        "ja": "精神科病院",
-        "ko": "정신과병원",
-        "ru": "Психиатрическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A521",
-      "group": "type",
-      "ws218": "A521",
-      "labels": {
-        "zh": "传染病医院",
-        "en": "Infectious diseases hospital",
-        "id": "Rumah sakit penyakit menular",
-        "ar": "مستشفى الأمراض المعدية",
-        "fr": "Hôpital des maladies infectieuses",
-        "es": "Hospital de enfermedades infecciosas",
-        "ja": "感染症病院",
-        "ko": "감염병원",
-        "ru": "Инфекционная больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A525",
-      "group": "type",
-      "ws218": "A525",
-      "labels": {
-        "zh": "职业病医院",
-        "en": "Occupational disease hospital",
-        "id": "Rumah sakit penyakit akibat kerja",
-        "ar": "مستشفى الأمراض المهنية",
-        "fr": "Hôpital des maladies professionnelles",
-        "es": "Hospital de enfermedades profesionales",
-        "ja": "職業病病院",
-        "ko": "직업병원",
-        "ru": "Больница профессиональных заболеваний"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A526",
-      "group": "type",
-      "ws218": "A526",
-      "labels": {
-        "zh": "骨科医院",
-        "en": "Orthopedic hospital",
-        "id": "Rumah sakit ortopedi",
-        "ar": "مستشفى العظام",
-        "fr": "Hôpital orthopédique",
-        "es": "Hospital ortopédico",
-        "ja": "整形外科病院",
-        "ko": "정형외과병원",
-        "ru": "Ортопедическая больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A527",
-      "group": "type",
-      "ws218": "A527",
-      "labels": {
-        "zh": "康复医院",
-        "en": "Rehabilitation hospital",
-        "id": "Rumah sakit rehabilitasi",
-        "ar": "مستشفى إعادة التأهيل",
-        "fr": "Hôpital de réadaptation",
-        "es": "Hospital de rehabilitación",
-        "ja": "リハビリテーション病院",
-        "ko": "재활병원",
-        "ru": "Реабилитационная больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A528",
-      "group": "type",
-      "ws218": "A528",
-      "labels": {
-        "zh": "整形外科医院",
-        "en": "Plastic surgery hospital",
-        "id": "Rumah sakit bedah plastik",
-        "ar": "مستشفى الجراحة التجميلية",
-        "fr": "Hôpital de chirurgie plastique",
-        "es": "Hospital de cirugía plástica",
-        "ja": "形成外科病院",
-        "ko": "성형외과병원",
-        "ru": "Больница пластической хирургии"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-A539",
-      "group": "type",
-      "ws218": "A539",
-      "labels": {
-        "zh": "其他专科医院",
-        "en": "Other specialized hospital",
-        "id": "Rumah sakit khusus lainnya",
-        "ar": "مستشفى تخصصي آخر",
-        "fr": "Autre hôpital spécialisé",
-        "es": "Otro hospital especializado",
-        "ja": "その他の専門病院",
-        "ko": "기타 전문병원",
-        "ru": "Другая специализированная больница"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "WS218-G100",
-      "group": "type",
-      "ws218": "G100",
-      "labels": {
-        "zh": "妇幼保健院",
-        "en": "Maternal and child health hospital",
-        "id": "Rumah sakit kesehatan ibu dan anak",
-        "ar": "مستشفى صحة الأم والطفل",
-        "fr": "Hôpital de santé maternelle et infantile",
-        "es": "Hospital de salud maternoinfantil",
-        "ja": "母子保健院",
-        "ko": "모자보건병원",
-        "ru": "Больница охраны здоровья матери и ребёнка"
-      },
-      "basis": "WS218",
-      "enBasis": "Med123",
-      "aliases": []
-    },
-    {
-      "code": "TYPE-TCM",
-      "group": "type",
-      "ws218": null,
-      "labels": {
-        "zh": "中医医院",
-        "en": "Traditional Chinese medicine hospital",
-        "id": "Rumah sakit pengobatan tradisional Tiongkok",
-        "ar": "مستشفى الطب الصيني التقليدي",
-        "fr": "Hôpital de médecine traditionnelle chinoise",
-        "es": "Hospital de medicina tradicional china",
-        "ja": "中医病院",
-        "ko": "중의병원",
-        "ru": "Больница традиционной китайской медицины"
-      },
-      "basis": "Med123",
-      "enBasis": "GB/T 30240.7 §4.2.1 · adapted",
-      "aliases": []
-    },
-    {
       "code": "TYPE-SPECIALTY",
       "group": "type",
-      "ws218": null,
       "labels": {
         "zh": "专科医院",
         "en": "Specialized hospital",
@@ -757,47 +295,8 @@
       "aliases": []
     },
     {
-      "code": "TYPE-HOSPITAL",
-      "group": "type",
-      "ws218": null,
-      "labels": {
-        "zh": "医院",
-        "en": "Hospital",
-        "id": "Rumah sakit",
-        "ar": "مستشفى",
-        "fr": "Hôpital",
-        "es": "Hospital",
-        "ja": "病院",
-        "ko": "병원",
-        "ru": "Больница"
-      },
-      "basis": "Med123",
-      "enBasis": "GB/T 30240.7 §4.1.1",
-      "aliases": []
-    },
-    {
-      "code": "TYPE-CLINIC",
-      "group": "type",
-      "ws218": null,
-      "labels": {
-        "zh": "诊所",
-        "en": "Clinic",
-        "id": "Klinik",
-        "ar": "عيادة",
-        "fr": "Cabinet médical",
-        "es": "Clínica",
-        "ja": "診療所",
-        "ko": "의원",
-        "ru": "Клиника"
-      },
-      "basis": "Med123",
-      "enBasis": "GB/T 30240.7 §4.1.1",
-      "aliases": []
-    },
-    {
       "code": "OWN-PUBLIC",
       "group": "own",
-      "ws218": null,
       "labels": {
         "zh": "公立医院",
         "en": "Public hospital",
@@ -816,7 +315,6 @@
     {
       "code": "OWN-PRIVATE",
       "group": "own",
-      "ws218": null,
       "labels": {
         "zh": "民营医院",
         "en": "Private hospital",
@@ -835,7 +333,6 @@
     {
       "code": "CAP-FOREIGN",
       "group": "cap",
-      "ws218": null,
       "labels": {
         "zh": "外资医院",
         "en": "Foreign-invested hospital",
@@ -852,28 +349,8 @@
       "aliases": []
     },
     {
-      "code": "AFF-UNIVERSITY",
-      "group": "aff",
-      "ws218": null,
-      "labels": {
-        "zh": "大学附属医院",
-        "en": "University-affiliated hospital",
-        "id": "Rumah sakit afiliasi universitas",
-        "ar": "مستشفى تابع لجامعة",
-        "fr": "Hôpital affilié à une université",
-        "es": "Hospital afiliado a una universidad",
-        "ja": "大学附属病院",
-        "ko": "대학 부속병원",
-        "ru": "Больница при университете"
-      },
-      "basis": "Med123",
-      "enBasis": "GB/T 30240.7 §4.1.3 · adapted",
-      "aliases": []
-    },
-    {
       "code": "TYPE-INTERNATIONAL",
       "group": "type",
-      "ws218": null,
       "labels": {
         "zh": "国际医院",
         "en": "International hospital",
@@ -892,7 +369,6 @@
     {
       "code": "SERVICE-IMD",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "国际医疗部",
         "en": "International medical department",
@@ -913,7 +389,6 @@
     {
       "code": "SERVICE-IPC",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "国际患者服务中心",
         "en": "International patient services center",
@@ -932,7 +407,6 @@
     {
       "code": "SERVICE-VIP",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "特需医疗服务",
         "en": "VIP medical services",
@@ -951,7 +425,6 @@
     {
       "code": "SERVICE-MDT",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "多学科会诊",
         "en": "Multidisciplinary consultation",
@@ -972,7 +445,6 @@
     {
       "code": "SERVICE-TELE",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "远程会诊",
         "en": "Teleconsultation",
@@ -991,7 +463,6 @@
     {
       "code": "SERVICE-SECOND",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "第二诊疗意见",
         "en": "Second medical opinion",
@@ -1010,7 +481,6 @@
     {
       "code": "SERVICE-INTERPRET",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "医疗口译",
         "en": "Medical interpretation",
@@ -1029,7 +499,6 @@
     {
       "code": "SERVICE-BILLING",
       "group": "service",
-      "ws218": null,
       "labels": {
         "zh": "商业保险直付",
         "en": "Direct billing to private insurers",
@@ -1048,7 +517,6 @@
     {
       "code": "DESIGNATION-KEY",
       "group": "designation",
-      "ws218": null,
       "labels": {
         "zh": "国家临床重点专科",
         "en": "National key clinical specialty",
@@ -1063,93 +531,12 @@
       "basis": "Med123",
       "enBasis": "Med123",
       "aliases": []
-    },
-    {
-      "code": "ICD11-5A11",
-      "group": "disease",
-      "basis": "ICD-11 MMS",
-      "enBasis": "WHO ICD-11 MMS",
-      "ws218": null,
-      "aliases": [
-        "5A11"
-      ],
-      "coding": {
-        "system": "http://id.who.int/icd/release/11/mms",
-        "version": "2026-01",
-        "code": "5A11",
-        "display": "Type 2 diabetes mellitus"
-      },
-      "labels": {
-        "zh": "2型糖尿病",
-        "en": "Type 2 diabetes mellitus",
-        "ja": "2型糖尿病",
-        "ko": "제2형 당뇨병",
-        "ru": "Сахарный диабет 2-го типа",
-        "id": "Diabetes melitus tipe 2",
-        "ar": "داء السكري من النوع الثاني",
-        "fr": "Diabète de type 2",
-        "es": "Diabetes mellitus tipo 2"
-      }
     }
   ],
   "standards": [
     {
-      "id": "WS218",
-      "version": "2002",
-      "status": "current",
-      "url": "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F1F0AFBB19E05397BE0A0AB44A",
-      "scope": "机构类别",
-      "checked": "2026-12-28",
-      "reviewBy": "2027-03-28"
-    },
-    {
-      "id": "GB/T 30240.7",
-      "version": "2017",
-      "status": "current",
-      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D818ADD3A7E05397BE0A0AB82A",
-      "scope": "医疗卫生英文译写",
-      "checked": "2026-12-28",
-      "reviewBy": "2027-03-28"
-    },
-    {
-      "id": "GB/T 30240.1",
-      "version": "2013",
-      "status": "current",
-      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=of9D0DZPt%2FM%3D&mode=p",
-      "scope": "英文译写通则",
-      "checked": "2026-12-28",
-      "reviewBy": "2027-03-28"
-    },
-    {
-      "id": "WS218-draft",
-      "version": "2020",
-      "status": "draft",
-      "url": "https://www.nhc.gov.cn/mohwsbwstjxxzx/s7967/202007/4747b90fa2554016a4f069f1d13e5daf/files/1740035889561_30053.pdf",
-      "scope": "历史征求意见稿，仅供比较",
-      "checked": "2026-12-28",
-      "reviewBy": "2027-03-28"
-    },
-    {
-      "id": "ICD-11 MMS",
-      "version": "2026-01",
-      "status": "pinned",
-      "url": "https://icd.who.int/docs/icd-api/SupportedClassifications/",
-      "scope": "疾病编码，非机构评级",
-      "checked": "2026-12-28",
-      "reviewBy": "2027-03-28"
-    },
-    {
-      "id": "HL7 FHIR",
-      "version": "4.0.1",
-      "status": "pinned",
-      "url": "https://hl7.org/fhir/R4/datatypes.html#Coding",
-      "scope": "Coding 交换格式",
-      "checked": "2026-12-28",
-      "reviewBy": "2027-03-28"
-    },
-    {
       "id": "Med123",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "status": "local",
       "url": "https://github.com/NEXALongevity/skillset",
       "scope": "项目编码与译名",
@@ -1165,18 +552,15 @@
     },
     {
       "version": "1.1.0",
-      "date": "2026-12-28",
-      "change": "术语溯源、版本追踪、草案隔离、WHO 编码示例与 FHIR Coding 导出"
+      "commit": "7a0b55845aa509a8c06cdc03fb201e39f8762ba7",
+      "terms": 54
+    },
+    {
+      "version": "1.2.0",
+      "terms": 28,
+      "change": "仅保留项目候选词，待授权和审校。"
     }
   ],
-  "preview": [
-    {
-      "system": "WS218-draft",
-      "version": "2020",
-      "code": "P500",
-      "display": "康复医疗中心",
-      "status": "draft",
-      "default": false
-    }
-  ]
+  "preview": [],
+  "releaseStatus": "hold"
 }

@@ -534,7 +534,7 @@
       "title_zh": "医疗专业术语库",
       "title_en": "Medical Terminology Dictionary",
       "stage": "cross-cutting",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "languages": [
         "zh",
         "en",
@@ -549,7 +549,10 @@
       "mcp": null,
       "description": "Resolve NEXA medical terminology before translating or generating professional content. Return the version, term code and language-specific evidence, or flag missing or ambiguous terms. Never infer a clinical code from case text.",
       "url": "https://skills.nxlongevity.com/skills/medical-terminology.html",
-      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-terminology/SKILL.md"
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-terminology/SKILL.md",
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": ""
     },
     {
       "name": "multilingual-communication",

@@ -9,10 +9,14 @@ from terminology import DATA, audit
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(out):
+def build(out, review=False):
     if not __debug__:
         raise SystemExit("Run without -O to enable audit checks")
     result = audit()
+    if result["release"] != "approved" and not review:
+        raise SystemExit("Release blocked: source rights, clinical and language reviews required")
+    if out.exists() and any(out.iterdir()):
+        raise SystemExit("Use an empty staging directory; never mix prior releases")
     if result["review_due"]:
         raise SystemExit("Review overdue: " + ", ".join(result["review_due"]))
     for item in DATA["standards"]:
@@ -26,14 +30,15 @@ def build(out):
     shutil.copyfile(ROOT / "terminology/index.html", out / "index.html")
     source = ROOT / "shared/medical-terminology.json"
     pinned = out / ("dictionary-" + DATA["version"] + ".json")
-    if pinned.exists() and pinned.read_bytes() != source.read_bytes():
-        raise SystemExit("Cannot replace a released version")
     shutil.copyfile(source, pinned)
     shutil.copyfile(source, out / "dictionary.json")
     print(json.dumps(result))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        raise SystemExit("usage: python3 scripts/build_terminology.py OUTPUT_DIR")
-    build(Path(sys.argv[1]))
+    if len(sys.argv) == 3 and sys.argv[1] == "--review-only":
+        build(Path(sys.argv[2]), review=True)
+    elif len(sys.argv) == 2:
+        build(Path(sys.argv[1]))
+    else:
+        raise SystemExit("usage: build_terminology.py [--review-only] EMPTY_OUTPUT_DIR")

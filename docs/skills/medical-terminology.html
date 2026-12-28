@@ -23,8 +23,8 @@
 <div class="wrap"><div class="doc">
 <aside class="side">
 <div class="kv"><div><span>skill</span>medical-terminology</div><div><span>stage</span>全程 · Always on</div>
-<div><span>version</span>1.1.0</div><div><span>lang</span>zh / en / id / ar / fr / es / ja / ko / ru</div>
-<div><span>license</span>CC BY 4.0</div></div>
+<div><span>version</span>1.2.0</div><div><span>lang</span>zh / en / id / ar / fr / es / ja / ko / ru</div>
+<div><span>review</span><span class="rbadge pend" title="Pending NEXA Care medical review">待 NEXA Care 医学审核</span></div><div><span>license</span>CC BY 4.0</div></div>
 
 <button type="button" class="copy-btn primary" data-copy="Use the NEXA Medical Travel Skill &quot;medical-terminology&quot; (https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-terminology/SKILL.md). Follow its steps, output format, strict medical boundaries, and include the standard medical disclaimer." data-i18n="sk_copy_prompt">⚡ 复制给 AI 使用 · Copy Prompt</button>
 
@@ -42,15 +42,15 @@
 <ol>
 <li>从仓库根目录执行 python3 scripts/terminology.py 三甲 en。没有执行环境则按相同顺序精确查共享 JSON 的 code、aliases、labels，不能仅靠模糊相似度。</li>
 <li>仅接受唯一匹配。未收录再查 shared/glossary.yaml。歧义、版本不符或仍缺失时保留原文并标记 [术语待核]。医院官方专名原样保留，冲突送审。</li>
-<li>ICD-11 仅按明确编码或确切术语查 WHO MMS 对应版本；FHIR Coding 必须保留 system/version/code/display。不得依据症状推断诊断。SNOMED CT、LOINC 等没有核定映射时不自动转换。</li>
-<li>运行 python3 scripts/terminology.py --audit 检查引用和复核期限。草案只在 preview 对比，不能作正式译名依据。标准变化须复核原文、增加 history、同步站点与快照、更新版本并提 PR。禁止自动覆盖旧版。</li>
+<li>本版无临床编码映射。状态 review 仅供内部复核，不作为已批准的翻译，不能据此推断诊断。</li>
+<li>运行 python3 scripts/terminology.py --audit 检查引用和复核期限。发布须取得来源、临床及逐语种审核。标准变化须复核原文、增加 history、同步站点与快照、更新版本并提 PR。禁止自动覆盖旧版。</li>
 </ol>
 <h2>输出格式</h2>
 <p>原词、目标译名、术语编号、版本、适用依据、待核状态。项目译名不得标为官方翻译。</p>
 <h2>边界</h2>
 <p>仅规范语言和代码，不判断医院能力、转诊资格或医疗方案；原文事实优先。</p>
 <h2>医学声明</h2>
-<p>不提供诊断或治疗建议；临床用途需专业人员复核。</p><h2 data-i18n="sk_examples_h2">虚构病例示例 · Examples</h2><details class="ex" open><summary>P500 → en: 保留 P500，标记 [术语待核]。草案代码不参与正式翻译。</summary><div class="body prose"></div></details><details class="ex"><summary>三甲 → en: Grade A Tertiary Hospital (CN-3A, Med123 1.1.0). 三级不能自动译成三甲。</summary><div class="body prose"></div></details></article>
+<p>不提供诊断或治疗建议；临床用途需专业人员复核。</p><h2 data-i18n="sk_examples_h2">虚构病例示例 · Examples</h2><details class="ex" open><summary>未收录的词条 → 保留原文，标记 [术语待核]。不得猜测译名。</summary><div class="body prose"></div></details><details class="ex"><summary>三甲 → en: Grade A Tertiary Hospital (CN-3A, Med123 1.2.0)，候选译名，标记 [术语待核]。三级不能自动译成三甲。</summary><div class="body prose"></div></details></article>
 </div></div>
 <footer><div class="wrap"><div class="row">
 <div class="disc"><b style="color:var(--fg)">NEXA Longevity</b> · Longevity as a Choice<br>

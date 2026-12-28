@@ -16,7 +16,7 @@ def lookup(term, lang, version=None):
     coding = t.get('coding')
     if version and version != (coding['version'] if coding else DATA['version']):
         return {"status": "review", "original": term}
-    return dict(status="matched", term=t["code"], label=t["labels"][lang], language=lang,
+    return dict(status="review" if DATA['releaseStatus'] != 'approved' else "matched", term=t["code"], label=t["labels"][lang], language=lang,
                 dictionary=DATA["version"], basis=t["enBasis"] if lang == 'en' else 'Med123',
                 classification=t['basis'], coding=coding)
 
@@ -32,13 +32,11 @@ def audit():
             c = t['coding']
             assert all(c[k] for k in ('system','version','code','display'))
             assert any(s['id'] == t['basis'] and s['version'] == c['version'] for s in DATA['standards'])
-    for p in DATA['preview']:
-        assert not p['default'] and lookup(p['code'],'en')['status'] == 'review'
+    assert not DATA['preview'] and not DATA['references']
+    assert all(t['basis'] == t['enBasis'] == 'Med123' and 'coding' not in t for t in terms)
     assert lookup('三甲', 'en')['term'] == 'CN-3A'
     assert lookup('三级医院','en')['term'] == 'CN-3'
-    assert lookup('5A11','en','2026-01')['coding']['code'] == '5A11'
-    assert lookup('5A11','en','wrong')['status'] == 'review'
-    return {"version": DATA['version'], "review_due": [s['id'] for s in DATA['standards']
+    return {"release": DATA['releaseStatus'], "version": DATA['version'], "review_due": [s['id'] for s in DATA['standards']
             if datetime.date.fromisoformat(s['reviewBy']) <= datetime.date.today()]}
 
 
