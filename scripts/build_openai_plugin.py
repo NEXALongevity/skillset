@@ -4,7 +4,7 @@
 Follows OpenAI's 2026 Plugin packaging layout (developers.openai.com/plugins/build/plugins):
 - Root portable manifests: plugin.json + mcp.json
 - Codex compatibility manifests: .codex-plugin/plugin.json + .mcp.json
-- All 35 skills under skills/<name>/SKILL.md (+ examples/)
+- All skills under skills/<name>/SKILL.md (+ examples/)
 - Brand icon assets under assets/brand/
 - License and MCP Terms of Use (zero secrets, zero .env, zero internal notes)
 
@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist" / "nexa-medical-travel-openai-plugin.zip"
 
 REQUIRED_FILES = [
+    "shared/medical-terminology.json",
+    "shared/glossary.yaml",
+    "scripts/terminology.py",
     "plugin.json",
     "mcp.json",
     ".codex-plugin/plugin.json",

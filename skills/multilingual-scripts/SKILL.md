@@ -37,6 +37,9 @@ Reusable, reviewed scripts for common touchpoints: first contact, explaining fee
 
 ## 步骤 · Steps
 
+所有专业译写先调用 `medical-terminology`。以下共享术语表仅作缺词补充；歧义、冲突保留原文待核，草案不作正式译名。
+
+
 1. 选择场景模板，填入具体信息（用占位符 {…} 标出必须替换的部分）。
 2. 术语引用 shared/glossary.yaml。
 3. 医学内容只转述医生原话，注明"医生说明"；不加入顾问自己的判断。

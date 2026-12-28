@@ -55,7 +55,7 @@ metadata:
 
 ## 4. 术语
 
-所有译名引用 `shared/glossary.yaml`。新术语先加入术语表，再在 Skill 中使用，不在单个 Skill 中另起译名。
+所有 NEXA 专业译写先调用 `medical-terminology`（`shared/medical-terminology.json`），缺词再查 `shared/glossary.yaml`。禁止用草案或猜测替代现行标准，未解决的冲突保留原文待核。新术语先加入术语表，再在 Skill 中使用，不在单个 Skill 中另起译名。
 
 ## 5. 开源边界
 

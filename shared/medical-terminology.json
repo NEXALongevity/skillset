@@ -1,0 +1,566 @@
+{
+  "title": "Medical Terminology Dictionary",
+  "publisher": "Med123",
+  "version": "1.2.0",
+  "jurisdiction": "CN",
+  "locales": [
+    "zh",
+    "en",
+    "id",
+    "ar",
+    "fr",
+    "es",
+    "ja",
+    "ko",
+    "ru"
+  ],
+  "notice": "Med123 project terminology. Review candidate only. Redistribution and clinical or linguistic approval not established.",
+  "references": [],
+  "terms": [
+    {
+      "code": "CN-1",
+      "group": "level",
+      "labels": {
+        "zh": "一级医院",
+        "en": "Primary Hospital",
+        "id": "Rumah sakit primer",
+        "ar": "مستشفى أولي",
+        "fr": "Hôpital de niveau primaire",
+        "es": "Hospital de nivel primario",
+        "ja": "一級病院",
+        "ko": "1급 병원",
+        "ru": "Больница первого уровня"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-1A",
+      "group": "level",
+      "labels": {
+        "zh": "一级甲等医院",
+        "en": "Grade A Primary Hospital",
+        "id": "Rumah sakit primer tingkat A",
+        "ar": "مستشفى أولي من الفئة A",
+        "fr": "Hôpital de niveau primaire, grade A",
+        "es": "Hospital de nivel primario, grado A",
+        "ja": "一級甲等病院",
+        "ko": "1급 갑등 병원",
+        "ru": "Больница первого уровня, категория A"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-1B",
+      "group": "level",
+      "labels": {
+        "zh": "一级乙等医院",
+        "en": "Grade B Primary Hospital",
+        "id": "Rumah sakit primer tingkat B",
+        "ar": "مستشفى أولي من الفئة B",
+        "fr": "Hôpital de niveau primaire, grade B",
+        "es": "Hospital de nivel primario, grado B",
+        "ja": "一級乙等病院",
+        "ko": "1급 을등 병원",
+        "ru": "Больница первого уровня, категория B"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-1C",
+      "group": "level",
+      "labels": {
+        "zh": "一级丙等医院",
+        "en": "Grade C Primary Hospital",
+        "id": "Rumah sakit primer tingkat C",
+        "ar": "مستشفى أولي من الفئة C",
+        "fr": "Hôpital de niveau primaire, grade C",
+        "es": "Hospital de nivel primario, grado C",
+        "ja": "一級丙等病院",
+        "ko": "1급 병등 병원",
+        "ru": "Больница первого уровня, категория C"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-2",
+      "group": "level",
+      "labels": {
+        "zh": "二级医院",
+        "en": "Secondary Hospital",
+        "id": "Rumah sakit sekunder",
+        "ar": "مستشفى ثانوي",
+        "fr": "Hôpital de niveau secondaire",
+        "es": "Hospital de nivel secundario",
+        "ja": "二級病院",
+        "ko": "2급 병원",
+        "ru": "Больница второго уровня"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-2A",
+      "group": "level",
+      "labels": {
+        "zh": "二级甲等医院",
+        "en": "Grade A Secondary Hospital",
+        "id": "Rumah sakit sekunder tingkat A",
+        "ar": "مستشفى ثانوي من الفئة A",
+        "fr": "Hôpital de niveau secondaire, grade A",
+        "es": "Hospital de nivel secundario, grado A",
+        "ja": "二級甲等病院",
+        "ko": "2급 갑등 병원",
+        "ru": "Больница второго уровня, категория A"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-2B",
+      "group": "level",
+      "labels": {
+        "zh": "二级乙等医院",
+        "en": "Grade B Secondary Hospital",
+        "id": "Rumah sakit sekunder tingkat B",
+        "ar": "مستشفى ثانوي من الفئة B",
+        "fr": "Hôpital de niveau secondaire, grade B",
+        "es": "Hospital de nivel secundario, grado B",
+        "ja": "二級乙等病院",
+        "ko": "2급 을등 병원",
+        "ru": "Больница второго уровня, категория B"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-2C",
+      "group": "level",
+      "labels": {
+        "zh": "二级丙等医院",
+        "en": "Grade C Secondary Hospital",
+        "id": "Rumah sakit sekunder tingkat C",
+        "ar": "مستشفى ثانوي من الفئة C",
+        "fr": "Hôpital de niveau secondaire, grade C",
+        "es": "Hospital de nivel secundario, grado C",
+        "ja": "二級丙等病院",
+        "ko": "2급 병등 병원",
+        "ru": "Больница второго уровня, категория C"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-3",
+      "group": "level",
+      "labels": {
+        "zh": "三级医院",
+        "en": "Tertiary Hospital",
+        "id": "Rumah sakit tersier",
+        "ar": "مستشفى ثالثي",
+        "fr": "Hôpital de niveau tertiaire",
+        "es": "Hospital de nivel terciario",
+        "ja": "三級病院",
+        "ko": "3급 병원",
+        "ru": "Больница третьего уровня"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-3A",
+      "group": "level",
+      "labels": {
+        "zh": "三级甲等医院",
+        "en": "Grade A Tertiary Hospital",
+        "id": "Rumah sakit tersier tingkat A",
+        "ar": "مستشفى ثالثي من الفئة A",
+        "fr": "Hôpital de niveau tertiaire, grade A",
+        "es": "Hospital de nivel terciario, grado A",
+        "ja": "三級甲等病院",
+        "ko": "3급 갑등 병원",
+        "ru": "Больница третьего уровня, категория A"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": [
+        "三甲",
+        "三甲医院",
+        "Grade 3A hospital"
+      ]
+    },
+    {
+      "code": "CN-3B",
+      "group": "level",
+      "labels": {
+        "zh": "三级乙等医院",
+        "en": "Grade B Tertiary Hospital",
+        "id": "Rumah sakit tersier tingkat B",
+        "ar": "مستشفى ثالثي من الفئة B",
+        "fr": "Hôpital de niveau tertiaire, grade B",
+        "es": "Hospital de nivel terciario, grado B",
+        "ja": "三級乙等病院",
+        "ko": "3급 을등 병원",
+        "ru": "Больница третьего уровня, категория B"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": [
+        "三乙",
+        "三乙医院"
+      ]
+    },
+    {
+      "code": "CN-3C",
+      "group": "level",
+      "labels": {
+        "zh": "三级丙等医院",
+        "en": "Grade C Tertiary Hospital",
+        "id": "Rumah sakit tersier tingkat C",
+        "ar": "مستشفى ثالثي من الفئة C",
+        "fr": "Hôpital de niveau tertiaire, grade C",
+        "es": "Hospital de nivel terciario, grado C",
+        "ja": "三級丙等病院",
+        "ko": "3급 병등 병원",
+        "ru": "Больница третьего уровня, категория C"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-UNRATED",
+      "group": "level",
+      "labels": {
+        "zh": "未定级",
+        "en": "Ungraded",
+        "id": "Belum ditetapkan tingkatnya",
+        "ar": "لم يحدد المستوى بعد",
+        "fr": "Niveau non attribué",
+        "es": "Nivel sin asignar",
+        "ja": "等級未決定",
+        "ko": "등급 미지정",
+        "ru": "Уровень не присвоен"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CN-UNKNOWN",
+      "group": "level",
+      "labels": {
+        "zh": "级别未知",
+        "en": "Level unknown",
+        "id": "Tingkat tidak diketahui",
+        "ar": "المستوى غير معروف",
+        "fr": "Niveau inconnu",
+        "es": "Nivel desconocido",
+        "ja": "等級不明",
+        "ko": "등급 불명",
+        "ru": "Уровень неизвестен"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "TYPE-SPECIALTY",
+      "group": "type",
+      "labels": {
+        "zh": "专科医院",
+        "en": "Specialized hospital",
+        "id": "Rumah sakit khusus",
+        "ar": "مستشفى تخصصي",
+        "fr": "Hôpital spécialisé",
+        "es": "Hospital especializado",
+        "ja": "専門病院",
+        "ko": "전문병원",
+        "ru": "Специализированная больница"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "OWN-PUBLIC",
+      "group": "own",
+      "labels": {
+        "zh": "公立医院",
+        "en": "Public hospital",
+        "id": "Rumah sakit publik",
+        "ar": "مستشفى عام حكومي",
+        "fr": "Hôpital public",
+        "es": "Hospital público",
+        "ja": "公立病院",
+        "ko": "공립병원",
+        "ru": "Государственная больница"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "OWN-PRIVATE",
+      "group": "own",
+      "labels": {
+        "zh": "民营医院",
+        "en": "Private hospital",
+        "id": "Rumah sakit swasta",
+        "ar": "مستشفى خاص",
+        "fr": "Hôpital privé",
+        "es": "Hospital privado",
+        "ja": "民間病院",
+        "ko": "민간병원",
+        "ru": "Частная больница"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "CAP-FOREIGN",
+      "group": "cap",
+      "labels": {
+        "zh": "外资医院",
+        "en": "Foreign-invested hospital",
+        "id": "Rumah sakit dengan modal asing",
+        "ar": "مستشفى باستثمار أجنبي",
+        "fr": "Hôpital à capitaux étrangers",
+        "es": "Hospital con inversión extranjera",
+        "ja": "外資系病院",
+        "ko": "외국인 투자 병원",
+        "ru": "Больница с иностранными инвестициями"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "TYPE-INTERNATIONAL",
+      "group": "type",
+      "labels": {
+        "zh": "国际医院",
+        "en": "International hospital",
+        "id": "Rumah sakit internasional",
+        "ar": "مستشفى دولي",
+        "fr": "Hôpital international",
+        "es": "Hospital internacional",
+        "ja": "国際病院",
+        "ko": "국제병원",
+        "ru": "Международная больница"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "SERVICE-IMD",
+      "group": "service",
+      "labels": {
+        "zh": "国际医疗部",
+        "en": "International medical department",
+        "id": "Departemen medis internasional",
+        "ar": "قسم الطب الدولي",
+        "fr": "Département de médecine internationale",
+        "es": "Departamento de medicina internacional",
+        "ja": "国際医療部",
+        "ko": "국제진료부",
+        "ru": "Международное медицинское отделение"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": [
+        "国际部"
+      ]
+    },
+    {
+      "code": "SERVICE-IPC",
+      "group": "service",
+      "labels": {
+        "zh": "国际患者服务中心",
+        "en": "International patient services center",
+        "id": "Pusat layanan pasien internasional",
+        "ar": "مركز خدمات المرضى الدوليين",
+        "fr": "Centre de services aux patients internationaux",
+        "es": "Centro de servicios para pacientes internacionales",
+        "ja": "国際患者支援センター",
+        "ko": "국제환자지원센터",
+        "ru": "Центр обслуживания иностранных пациентов"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "SERVICE-VIP",
+      "group": "service",
+      "labels": {
+        "zh": "特需医疗服务",
+        "en": "VIP medical services",
+        "id": "Layanan medis VIP",
+        "ar": "خدمات طبية خاصة",
+        "fr": "Services médicaux VIP",
+        "es": "Servicios médicos VIP",
+        "ja": "特別診療サービス",
+        "ko": "특별 진료 서비스",
+        "ru": "Медицинские услуги повышенной комфортности"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "SERVICE-MDT",
+      "group": "service",
+      "labels": {
+        "zh": "多学科会诊",
+        "en": "Multidisciplinary consultation",
+        "id": "Konsultasi multidisiplin",
+        "ar": "استشارة متعددة التخصصات",
+        "fr": "Consultation multidisciplinaire",
+        "es": "Consulta multidisciplinaria",
+        "ja": "多診療科合同診療",
+        "ko": "다학제 진료",
+        "ru": "Междисциплинарный консилиум"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": [
+        "MDT"
+      ]
+    },
+    {
+      "code": "SERVICE-TELE",
+      "group": "service",
+      "labels": {
+        "zh": "远程会诊",
+        "en": "Teleconsultation",
+        "id": "Telekonsultasi",
+        "ar": "استشارة طبية عن بعد",
+        "fr": "Téléconsultation",
+        "es": "Teleconsulta",
+        "ja": "遠隔診療相談",
+        "ko": "원격 협진",
+        "ru": "Дистанционная консультация"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "SERVICE-SECOND",
+      "group": "service",
+      "labels": {
+        "zh": "第二诊疗意见",
+        "en": "Second medical opinion",
+        "id": "Pendapat medis kedua",
+        "ar": "رأي طبي ثانٍ",
+        "fr": "Deuxième avis médical",
+        "es": "Segunda opinión médica",
+        "ja": "セカンドオピニオン",
+        "ko": "의학적 2차 소견",
+        "ru": "Второе врачебное мнение"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "SERVICE-INTERPRET",
+      "group": "service",
+      "labels": {
+        "zh": "医疗口译",
+        "en": "Medical interpretation",
+        "id": "Juru bahasa medis",
+        "ar": "الترجمة الشفوية الطبية",
+        "fr": "Interprétation médicale",
+        "es": "Interpretación médica",
+        "ja": "医療通訳",
+        "ko": "의료 통역",
+        "ru": "Медицинский устный перевод"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "SERVICE-BILLING",
+      "group": "service",
+      "labels": {
+        "zh": "商业保险直付",
+        "en": "Direct billing to private insurers",
+        "id": "Penagihan langsung ke asuransi swasta",
+        "ar": "الفوترة المباشرة لشركات التأمين الخاصة",
+        "fr": "Facturation directe aux assureurs privés",
+        "es": "Facturación directa a aseguradoras privadas",
+        "ja": "民間保険会社への直接請求",
+        "ko": "민간 보험사 직접 청구",
+        "ru": "Прямой расчёт с частными страховщиками"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    },
+    {
+      "code": "DESIGNATION-KEY",
+      "group": "designation",
+      "labels": {
+        "zh": "国家临床重点专科",
+        "en": "National key clinical specialty",
+        "id": "Spesialisasi klinis prioritas nasional",
+        "ar": "تخصص سريري وطني رئيسي",
+        "fr": "Spécialité clinique prioritaire nationale",
+        "es": "Especialidad clínica clave nacional",
+        "ja": "国家臨床重点専門分野",
+        "ko": "국가 임상 중점 전문분야",
+        "ru": "Национальная приоритетная клиническая специальность"
+      },
+      "basis": "Med123",
+      "enBasis": "Med123",
+      "aliases": []
+    }
+  ],
+  "standards": [
+    {
+      "id": "Med123",
+      "version": "1.2.0",
+      "status": "local",
+      "url": "https://github.com/NEXALongevity/skillset",
+      "scope": "项目编码与译名",
+      "checked": "2026-12-28",
+      "reviewBy": "2027-03-28"
+    }
+  ],
+  "history": [
+    {
+      "version": "1.0.0",
+      "terms": 53,
+      "commit": "c3e9ac931dfc0500349d64ceb30e581447908750"
+    },
+    {
+      "version": "1.1.0",
+      "commit": "7a0b55845aa509a8c06cdc03fb201e39f8762ba7",
+      "terms": 54
+    },
+    {
+      "version": "1.2.0",
+      "terms": 28,
+      "change": "仅保留项目候选词，待授权和审校。"
+    }
+  ],
+  "preview": [],
+  "releaseStatus": "hold"
+}

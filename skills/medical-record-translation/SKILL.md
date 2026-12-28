@@ -37,6 +37,9 @@ Translate full medical documents (reports, pathology, discharge summaries, presc
 
 ## 步骤 · Steps
 
+所有专业译写先调用 `medical-terminology`。以下共享术语表仅作缺词补充；歧义、冲突保留原文待核，草案不作正式译名。
+
+
 1. **去标识**：翻译前确认已获患者同意；示例与存档中用 [已隐去] 替换姓名、证件号、病历号。
 2. **术语对照**：优先使用 `shared/glossary.yaml`；术语表没有的词保留原文并加"[术语待核]"。
 3. **逐段翻译**：保持原有标题、表格结构；数值、单位、参考范围、日期不改写不换算。

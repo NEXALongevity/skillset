@@ -24,6 +24,8 @@ jobs:
 
       - name: Validate Skills and hospital data
         run: python3 scripts/validate.py
+      - name: Validate terminology and pinned mappings
+        run: python3 scripts/terminology.py --audit
 
       - name: Run MCP smoke tests
         run: node mcp/test.mjs

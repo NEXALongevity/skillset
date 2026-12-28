@@ -9,7 +9,7 @@
     "content": "CC-BY-4.0"
   },
   "counts": {
-    "skills": 35,
+    "skills": 36,
     "hospital_records": 81,
     "unique_hospitals": 67,
     "mcp_services": 4,
@@ -525,6 +525,31 @@
       "description": "Build a complete medication and supplement list (including Chinese patent medicines and herbal products) and flag possible interactions for a pharmacist or doctor to confirm, citing the source checked. Use before treatment, surgery or travel.",
       "url": "https://skills.nxlongevity.com/skills/drug-supplement-interactions.html",
       "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/drug-supplement-interactions/SKILL.md",
+      "review_status": "pending",
+      "reviewed_by": "",
+      "reviewed_on": ""
+    },
+    {
+      "name": "medical-terminology",
+      "title_zh": "医疗专业术语库",
+      "title_en": "Medical Terminology Dictionary",
+      "stage": "cross-cutting",
+      "version": "1.2.0",
+      "languages": [
+        "zh",
+        "en",
+        "id",
+        "ar",
+        "fr",
+        "es",
+        "ja",
+        "ko",
+        "ru"
+      ],
+      "mcp": null,
+      "description": "Resolve NEXA medical terminology before translating or generating professional content. Return the version, term code and language-specific evidence, or flag missing or ambiguous terms. Never infer a clinical code from case text.",
+      "url": "https://skills.nxlongevity.com/skills/medical-terminology.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-terminology/SKILL.md",
       "review_status": "pending",
       "reviewed_by": "",
       "reviewed_on": ""

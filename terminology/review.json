@@ -1,0 +1,514 @@
+{
+  "version": "1.2.0",
+  "sha256": "5acdcd6dd43f0467f5a3b8c3706f6437c5d027d20b2633b961ada305b0f8cead",
+  "decision": "HOLD",
+  "priorCommit": "7a0b55845aa509a8c06cdc03fb201e39f8762ba7",
+  "reason": "No verified rights grants or clinical and linguistic sign-offs linked to this version. Reuse applicable evidence from the existing review process.",
+  "scope": "Each row covers all listed locales, labels and aliases; pending means no linked approval, not a rejection.",
+  "rows": [
+    {
+      "code": "CN-1",
+      "contentSha256": "cf84650ebe8ff504c99324a4976e5a2c8f59aaad02be5a24fd3195d605776c33",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-1A",
+      "contentSha256": "9628403c9aadfa1acf3dc4cad837eaaca38e4c17278b5620666414e315a242ac",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-1B",
+      "contentSha256": "c1f67c90c115c21755cf2b3c22535b3693e1ade1ec5e3d254c37d30a17f2c0e5",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-1C",
+      "contentSha256": "7c205781ec57704a707390d483e6b146497edf69f8d35859a5bfeb7b070a90c1",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-2",
+      "contentSha256": "dc9e0cc8186411c10369d292e01069723cbc852332f907dc516f0f82a7cab1fa",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-2A",
+      "contentSha256": "6418abd348d9cf03b9c4899626e42c20a3e7014d4fc6ad2a0d224ba0aeaae0f5",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-2B",
+      "contentSha256": "fed3f9891e10a9215d99f3bb745c48acd7ec562b24877fc4a3a3ea88786f3daf",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-2C",
+      "contentSha256": "c107324ecefcda948936dee10204c3be0eb988399e906dfcbe50d794e62ec372",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-3",
+      "contentSha256": "8c97161e56ea0b847f43f561210bd1cbcc38f12979ad613b8d6b5534462fd3c6",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-3A",
+      "contentSha256": "9b782f8e111b7d6b320e3f6fadbf6c8b477f1b96e8975b6fcac53c6ff64b3497",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-3B",
+      "contentSha256": "86de64e99c6198c8cbf4ffbf44e713611da90ab9246d7d19b1ccf533c7fa0528",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-3C",
+      "contentSha256": "bb1745329964a2cc4f4599e4875a1d18f10b5619130de58e22599487421003f5",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-UNRATED",
+      "contentSha256": "a4c3fbdda1a7e4d548f205e09dedb103c1fd7cecbeab21bb58e57c83824e72a1",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CN-UNKNOWN",
+      "contentSha256": "4558adf92e83b2af134c9eae2ad035a6f4d28e8533b57baa556b55693e6ff425",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "TYPE-SPECIALTY",
+      "contentSha256": "88b5eea37d0d7314923bc87b2a2e78034a4fb11c2f08377d27a264f2418da07a",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "OWN-PUBLIC",
+      "contentSha256": "2fd8786026d67002b5f8f2d5adf7ea7c36337478a51cca89f61faf2352354b8b",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "OWN-PRIVATE",
+      "contentSha256": "e5c60124a7ce14eb84388f5f5224a78adb0c16b8ff947d9c363a9c8919059f14",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "CAP-FOREIGN",
+      "contentSha256": "44b992db78e2c7f68d094930b751f5a20d3fb14a5c1d0e414195cb86cf2d99c4",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "TYPE-INTERNATIONAL",
+      "contentSha256": "99046cc3fca30784dd63d3947a6905f96749ef48e28925c15fd09e58352077d9",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-IMD",
+      "contentSha256": "94a7e27bfd0c6b920da5048d49718a286502a8a7efed3c23e5ab982d0d39a928",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-IPC",
+      "contentSha256": "999f393cf8ea0119ff0d378ce8e40a94f081b2fbef4704528a4c7cb8736708ce",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-VIP",
+      "contentSha256": "f6d37f5c5ceb81d194046709b8cb05ec0a9edec151c67217f5c8924e49bb8018",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-MDT",
+      "contentSha256": "015c8c556cb10ca2f58c7a4c1b76acbfcbdf71ac4e6394067651d36d9bac052f",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-TELE",
+      "contentSha256": "32f99ce137ea7f82ad4ab8afef4f125e09371186702ada32eb81c73813bc3587",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-SECOND",
+      "contentSha256": "6f8dca6c055e7c6127aaefa040a0574289b3456b78dc2b3b18f29bea30d3ec7a",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-INTERPRET",
+      "contentSha256": "a11f955e3770f007e8dcebd52e57161f59c1d77e6457a3f856c283adabc3f97e",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "SERVICE-BILLING",
+      "contentSha256": "2ced035ff0eeb09ab1efdb34c6f5ba8a9872569218521ff65e0b130a09183c8f",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    },
+    {
+      "code": "DESIGNATION-KEY",
+      "contentSha256": "5ad39d7586d0f633a09b87cc0642a9e727b1234a3e191ff42b4e1aa61b0cad2f",
+      "rights": "pending",
+      "clinical": "pending",
+      "language": {
+        "zh": "pending",
+        "en": "pending",
+        "id": "pending",
+        "ar": "pending",
+        "fr": "pending",
+        "es": "pending",
+        "ja": "pending",
+        "ko": "pending",
+        "ru": "pending"
+      },
+      "evidence": []
+    }
+  ]
+}

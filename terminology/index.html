@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Medical Terminology Dictionary | Med123</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;color:#172e35}main,header{max-width:1100px;margin:auto;padding:22px}header,.filters,summary{display:flex;align-items:center;gap:16px}header{border-bottom:1px solid #ccdada;justify-content:space-between}b,a,code{color:#006c61}a{text-underline-offset:4px}header b{font-size:21px}h1{font-size:32px;line-height:1.2;margin:12px 0}p,small{color:#4c626a}small{font-size:14px}.filters{flex-wrap:wrap;padding:10px 0 22px}input,select{background:white;color:inherit;border:1px solid #849d9f;padding:10px;font:inherit;border-radius:5px;min-width:0}input{flex:1 1 280px}select{flex:1 1 120px}summary{display:grid;grid-template-columns:1fr 1.3fr 160px;padding:14px 10px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details{border-bottom:1px solid #dae5e6}summary:hover,details[open],.head{background:#eef8f5}.head{display:grid;grid-template-columns:1fr 1.3fr 160px;gap:16px;padding:12px 10px;color:#345351}summary strong:before{content:'+';display:inline-block;color:#087568;width:22px}details[open] strong:before{content:'−'}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:16px 30px}footer{margin-top:30px;border-top:2px solid #006c61;padding:16px 0}code{overflow-wrap:anywhere}footer a{display:block} @media(max-width:650px){h1{font-size:26px}.head,summary{grid-template-columns:1fr auto;gap:5px}.head span:nth-child(2){display:none}summary span{grid-row:2;grid-column:1/-1;padding-left:22px}header,main{padding:16px}header a{font-size:14px}}
+</style>
+<header><b>NEXA · Med123 <small id="version"></small></b><a href="dictionary-1.2.0.json" download>下载 JSON ↓</a></header>
+<main><h1>Medical Terminology Dictionary</h1>
+<p>医疗专业术语库 · 项目候选词 · 未通过发布审核</p>
+<div class="filters"><input id="q" type="search" aria-label="搜索" placeholder="搜索术语、三甲、CN-3A"><select id="group" aria-label="分类"><option value="">全部分类</option></select><select id="lang" aria-label="译文语言"></select></div>
+<div class="head"><span id="count" aria-live="polite"></span><span id="translation"></span><span>代码</span></div><div id="rows">加载中…</div>
+<footer><b>标准版本追踪</b><div id="standards"></div><details><summary>版本变更</summary><p id="history"></p></details></footer><footer id="refs"><b>标准与适用范围</b>
+<p>仅供内部复核。项目译名不代表官方译名或跨国等级认证。</p>
+<p lang="en">Internal review only. Project labels, not official translations.</p></footer><p>Based on NEXA Medical Travel Skills by NEXA Longevity (nxlongevity.com) · <a href="https://github.com/NEXALongevity/skillset">Source</a> · Third-party rights reserved.</p></main>
+<script type="module">
+const el=id=>document.getElementById(id),languages={zh:'中文',en:'English',id:'Bahasa Indonesia',ar:'العربية',fr:'Français',es:'Español',ja:'日本語',ko:'한국어',ru:'Русский'},groups={level:'医院等级',type:'机构类型',aff:'附属关系',cap:'投资属性',own:'所有制',service:'医疗服务',designation:'专科称号'};
+const q=el('q'),lang=el('lang'),group=el('group');
+for(const [k,v] of Object.entries(languages))if(k!=='zh')lang.add(new Option(v,k));
+for(const [k,v] of Object.entries(groups))group.add(new Option(v,k));
+try{
+const data=await fetch('dictionary-1.2.0.json').then(r=>r.json());
+el('version').textContent=' / CN · v'+data.version;
+for(const s of data.standards){
+const a=document.createElement('a');a.href=s.url;a.textContent=s.id+' · '+s.version+' / '+({draft:'草案，不参与翻译',local:'项目约定',pinned:'固定引用版本',current:'现行'})[s.status]+' · '+s.scope;
+const info=document.createElement('small');info.textContent='核对 '+s.checked+' · '+(new Date().toISOString().slice(0,10)>=s.reviewBy?'已到复核期 ':'下次复核 ')+s.reviewBy;
+el('standards').append(a, info)}
+
+el('history').textContent=data.history.map(t=>t.version+' · '+(t.change||t.terms+' 条')).join(' → ')
+for(const [name,url] of data.references){let a=document.createElement('a');a.href=url;a.textContent=name;el('refs').append(a)}
+function escapeText(value){
+  const node=document.createElement('span');
+  node.textContent=value;
+  return node.innerHTML;
+}
+function render(){
+const query=q.value.trim().toLowerCase().replace(/^([一二三])([甲乙丙])$/,'$1级$2等');
+const list=data.terms.filter(t=>(!group.value||t.group===group.value)&&[t.code,...t.aliases,...Object.values(t.labels)].some(v=>v.toLowerCase().includes(query)));
+el('count').textContent='中文 · '+list.length+' 条';el('translation').textContent=languages[lang.value];
+el('rows').innerHTML=list.map(t=>'<details><summary><strong>'+escapeText(t.labels.zh)+'</strong><span dir="auto" lang="'+lang.value+'">'+escapeText(t.labels[lang.value])+'</span><code>'+escapeText(t.code)+'</code></summary><section>'+Object.entries(t.labels).map(([k,v])=>'<div><small>'+languages[k]+'</small><br><bdi lang="'+k+'">'+escapeText(v)+'</bdi></div>').join('')+'<div><small>来源</small><br>'+escapeText(t.basis)+' · '+groups[t.group]+'<br>英文依据：'+escapeText(t.enBasis)+'</div></section></details>').join('')||'<p>没有符合条件的术语。</p>'
+}
+for(let e of [lang,q,group])e.oninput=render;render()
+}catch{el('rows').textContent='暂时无法读取词典，请刷新页面。'}
+</script></html>
