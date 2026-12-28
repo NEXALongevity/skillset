@@ -11,7 +11,11 @@ metadata:
   author: NEXA Longevity
 ---
 
+
+# 医疗专业术语库 · Medical Terminology Dictionary
+
 ## 用途
+
 NEXA 专业译写的共享入口，配套 shared/medical-terminology.json 与 shared/glossary.yaml。
 ## 何时使用
 机构、科室、医疗服务及病历的专业用语在生成、翻译和审校之前逐项查词。
