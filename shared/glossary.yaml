@@ -1,11 +1,12 @@
 # 医学术语表 v0.1 · Medical Glossary v0.1
+# 先查 shared/medical-terminology.json，未收录再查本表。
 # 全库共用。新增术语先加到这里，再在 Skill 中使用。
 # Shared by all Skills. Add a term here before using a new translation.
 # © NEXA Longevity · CC BY 4.0
 
 hospital_system:
   - zh: 三级甲等医院（三甲医院）
-    en: Grade 3A hospital (tertiary, highest level)
+    en: Grade A Tertiary Hospital
     note: 中国医院分级中的最高等级 / Top tier in China's hospital grading system
   - zh: 公立医院
     en: public hospital

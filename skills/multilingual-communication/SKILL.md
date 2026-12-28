@@ -38,6 +38,9 @@ Provide consistent medical translation and interpreting scripts between Chinese 
 
 ## 步骤 · Steps
 
+所有专业译写先调用 `medical-terminology`。以下共享术语表仅作缺词补充；歧义、冲突保留原文待核，草案不作正式译名。
+
+
 1. **识别术语**：找出原文中的医学、医院与行政术语，在 `shared/glossary.yaml` 中查找对应译名。
 2. **翻译**：按目标读者调整语气。
    - 给患者：用平实语言，专业术语首次出现时括注解释。
@@ -70,7 +73,7 @@ Provide consistent medical translation and interpreting scripts between Chinese 
 - 只翻译，不改写医学内容，不补充原文没有的诊断或建议。
 - 不翻译、不传播含患者身份信息的内容，除非已取得患者同意；示例中使用虚构信息。
 - 涉及用药剂量、手术方式、风险告知时，在输出末尾提示"请由医生或专业医学译员复核"。
-- 术语表与原文冲突时以术语表为准，并在"待确认"中说明。
+- 术语表与原文冲突时保留原文，并在"待确认"中说明。
 
 ## 医学声明 · Disclaimer
 
