@@ -36,7 +36,8 @@
 <p>核对一家医院的身份和公开信息，列出院方仍需确认的事项。</p>
 <p>Resolve one hospital's identity and prepare a sourced brief with open questions for the institution.</p>
 <blockquote>
-<p>接入验证中，需要 Med123 授权。Staged integration. Requires Med123 access.</p>
+<p>公开机构检索使用 <code>med123-public</code>。受限查询使用 <code>med123</code>，需单独授权。两个目录不能自动切换。
+Use <code>med123-public</code> for public institution references. Restricted <code>med123</code> requires separate access. Never switch automatically.</p>
 </blockquote>
 <h2>何时使用 · When to use</h2>
 <ul>
@@ -56,7 +57,7 @@
 <tbody>
 <tr>
 <td><code>catalog</code></td>
-<td>固定为 / Fixed to <code>med123</code></td>
+<td>公开机构 / Public <code>med123-public</code> · 另行授权 / Restricted <code>med123</code></td>
 </tr>
 <tr>
 <td><code>hospital_id</code></td>
@@ -70,10 +71,14 @@
 </table>
 <p>只有院名时先用 <code>hospital-search</code>。不得由院名生成 ID 或复用其他来源的 ID。
 Start with <code>hospital-search</code> if given only a name. Never derive an ID or import one from a different catalog.</p>
+<h2>公开机构检索 · Public institution references</h2>
+<p>使用 <code>catalog: "med123-public"</code> 时只查询机构层面的公开资料。先检查 <code>tools/list</code> 是否支持。用户只需提供公开院名、城市或明确专科。档案只能使用本次搜索返回的临时 ID。禁止发送病历、联系人或个案文本。不得把院名关键词当作优势专科。</p>
+<p>保留 <code>directory_url</code> 和 <code>evidence</code> 中的原始出处。政府名录的文件日期与专科索引的核对日分别显示。日期、有效期和可信度可能为未知，原样标注，不能补写。公开模式允许日期缺失，但必须有来源。不得确认具体院区、国际接诊或预约。下文的完整日期和可信度要求仅用于另行授权的受限目录。</p>
+<p>For public references, use only <code>med123-public</code> when advertised. Return the institution link and cited evidence. Distinguish source dates from checks. Keep unknown dates, validity and confidence unknown. A source is required. Never infer campus, acceptance or availability. Full date and confidence checks below apply only to separately authorized restricted results.</p>
 <h2>步骤 · Steps</h2>
 <ol>
 <li>先查 Skillset MCP（<code>/mcp/directory</code>）的 <code>tools/list</code>。只有 <code>hospital_search</code> 声明支持
-   <code>catalog: "med123"</code> 且用户已授权时才可调用。
+   所选目录且用户授权公开查询时才可调用。
    Check <code>tools/list</code> first. Require explicit schema support for the Med123 catalog and user authorization.</li>
 <li>缺少权限、工具异常或返回其他数据源时，说明 Med123 不可用并停止。仅在用户另行同意后，才可
    通过 Skillset MCP 单独查旧目录，标注实际来源与日期，不混用结果。
@@ -113,7 +118,15 @@ Start with <code>hospital-search</code> if given only a name. Never derive an ID
 <p>Directory information only. A listing cannot establish licensing, clinical fit, availability or acceptance.
 Medical decisions belong to licensed clinicians.</p>
 <hr />
-<p>© NEXA Longevity · CC BY 4.0 · https://skills.nxlongevity.com</p><h2 data-i18n="sk_examples_h2">虚构病例示例 · Examples</h2><details class="ex" open><summary>档案缺少服务信息 · Missing service details</summary><div class="body prose"><blockquote>
+<p>© NEXA Longevity · CC BY 4.0 · https://skills.nxlongevity.com</p><h2 data-i18n="sk_examples_h2">虚构病例示例 · Examples</h2><details class="ex" open><summary>公开机构参考 · Public institution reference</summary><div class="body prose"><blockquote>
+<p>虚构病例 / Fictional case · 模拟目录 / Synthetic directory</p>
+</blockquote>
+<p><code>tools/list</code> 已声明公开目录，用户请求公开机构资料。档案查询沿用本次检索返回的临时 ID。
+The public catalog is advertised. Use the exact selected temporary ID for profiles only.</p>
+<pre><code class="language-json">{&quot;catalog&quot;:&quot;med123-public&quot;,&quot;locale&quot;:&quot;zh&quot;,&quot;hospital_id&quot;:&quot;pub-00000000-0000-4000-8000-000000000001&quot;}
+</code></pre>
+<p>示例医院 · 示例市。公开专科索引收录了骨科。核对日 2026-11-27。有效期未知，可信度未评级。无法从该条目确认院区或接诊。模拟机构页 https://example.org/hospital/demo · 模拟索引 https://example.org/source/demo 。</p>
+<p>Example Hospital, Example City. The orthopedics reference was checked on 2026-11-27. Validity unknown, confidence unassessed. The record does not confirm a specific campus or intake.</p></div></details><details class="ex"><summary>档案缺少服务信息 · Missing service details</summary><div class="body prose"><blockquote>
 <p>虚构病例 / Fictional case · 模拟目录数据 / Synthetic directory data · 2026-12-30</p>
 </blockquote>
 <h2>输入 · Input</h2>

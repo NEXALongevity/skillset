@@ -98,7 +98,7 @@ try {
     const { url, init } = seen.at(-1);
     assert.equal(url, env.MED123_SEARCH_URL);
     assert.equal(init.method, "POST");
-    assert.equal(init.redirect, "error");
+    assert.equal(init.redirect, "manual");
     assert.equal(init.headers.Authorization, "Bearer " + env.MED123_SERVICE_TOKEN);
     assert.match(init.headers["X-Med123-Consumer"], /^[a-f0-9]{64}$/);
     assert.deepEqual(JSON.parse(init.body), { version: "1", locale: "en", ...expected });

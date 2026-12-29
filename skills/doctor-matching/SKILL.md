@@ -41,13 +41,21 @@ Prepare up to three directory results and a question list for a coordinator to v
 无需病历、身份或联系方式。旧流程中的 `needs_profile`、`case_summary` 不得传给目录。
 Do not request records or identifiers. Never forward a needs profile or case summary to directory tools.
 
+## 公开机构检索 · Public institution references
+
+使用 `catalog: "med123-public"` 时只查询机构层面的公开资料。先检查 `tools/list` 是否支持。用户只需提供公开院名、城市或明确专科。档案只能使用本次搜索返回的临时 ID。禁止发送病历、联系人或个案文本。不得把院名关键词当作优势专科。
+
+保留 `directory_url` 和 `evidence` 中的原始出处。政府名录的文件日期与专科索引的核对日分别显示。日期、有效期和可信度可能为未知，原样标注，不能补写。公开模式允许日期缺失，但必须有来源。不得确认具体院区、国际接诊或预约。下文的完整日期和可信度要求仅用于另行授权的受限目录。
+
+For public references, use only `med123-public` when advertised. Return the institution link and cited evidence. Distinguish source dates from checks. Keep unknown dates, validity and confidence unknown. A source is required. Never infer campus, acceptance or availability. Full date and confidence checks below apply only to separately authorized restricted results.
+
 ## 步骤 · Steps
 
 1. 按院名或城市用 `hospital-search`，按明确专科用 `specialty-search`。只对选定的公开 ID 用
    `hospital-profile`。名称或院区有歧义先请用户确认。
    Route by name or city, confirmed specialty, or one selected ID respectively. Resolve ambiguous campuses first.
 2. 仅由所选 Skill 调用 Skillset MCP `hospital_search`。先查 `tools/list`，确认支持
-   `catalog: "med123"` 且用户已授权。权限不足、调用失败或来源不符时，说明不可用并停止。
+   所选目录且用户已授权。权限不足、调用失败或来源不符时，说明不可用并停止。
    Require explicit catalog support and authorization. Stop on missing access, failure or unexpected sources.
    另查旧目录须单独同意并标明来源。A separate legacy reference search requires separate consent and attribution.
 3. 一次最多三条，仅合并同源同 ID 且一致的重复项。无结果就报告本次未命中，不补足数量、不推断接诊状况。

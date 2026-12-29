@@ -23,7 +23,8 @@ metadata:
 
 Find up to three hospitals by name or location and identify what the user still needs to confirm.
 
-> 接入验证中，需要 Med123 授权。Staged integration. Requires Med123 access.
+> 公开机构检索使用 `med123-public`。受限查询使用 `med123`，需单独授权。两个目录不能自动切换。
+> Use `med123-public` for public institution references. Restricted `med123` requires separate access. Never switch automatically.
 
 ## 何时使用 · When to use
 
@@ -36,7 +37,7 @@ Find up to three hospitals by name or location and identify what the user still 
 
 | 字段 Field | 说明 Description |
 |---|---|
-| `catalog` | 固定为 / Fixed to `med123` |
+| `catalog` | 公开机构 / Public `med123-public` · 另行授权 / Restricted `med123` |
 | `query`, `city`, `direction` | 院名、城市或专科，至少一项 / Public name, city or specialty. Require at least one. |
 | `locale`, `limit` | 语言 / Language `zh` or `en` · 条数 / Results 1–3 |
 
@@ -47,10 +48,18 @@ Find up to three hospitals by name or location and identify what the user still 
 `oncology`, `cardio-cerebrovascular`, `reproductive`, `checkup-longevity`,
 `tcm`, `hematology`, `orthopedics`, `aesthetics`.
 
+## 公开机构检索 · Public institution references
+
+使用 `catalog: "med123-public"` 时只查询机构层面的公开资料。先检查 `tools/list` 是否支持。用户只需提供公开院名、城市或明确专科。档案只能使用本次搜索返回的临时 ID。禁止发送病历、联系人或个案文本。不得把院名关键词当作优势专科。
+
+保留 `directory_url` 和 `evidence` 中的原始出处。政府名录的文件日期与专科索引的核对日分别显示。日期、有效期和可信度可能为未知，原样标注，不能补写。公开模式允许日期缺失，但必须有来源。不得确认具体院区、国际接诊或预约。下文的完整日期和可信度要求仅用于另行授权的受限目录。
+
+For public references, use only `med123-public` when advertised. Return the institution link and cited evidence. Distinguish source dates from checks. Keep unknown dates, validity and confidence unknown. A source is required. Never infer campus, acceptance or availability. Full date and confidence checks below apply only to separately authorized restricted results.
+
 ## 步骤 · Steps
 
 1. 先查 Skillset MCP（`/mcp/directory`）的 `tools/list`。只有 `hospital_search` 声明支持
-   `catalog: "med123"` 且用户已授权时才可调用。
+   所选目录且用户授权公开查询时才可调用。
    Check `tools/list` first. Require explicit schema support for the Med123 catalog and user authorization.
 2. 缺少权限、工具异常或返回其他数据源时，说明 Med123 不可用并停止。仅在用户另行同意后，才可
    通过 Skillset MCP 单独查旧目录，标注实际来源与日期，不混用结果。

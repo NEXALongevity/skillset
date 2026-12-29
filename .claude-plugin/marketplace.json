@@ -12,7 +12,7 @@
     {
       "name": "nexa-medical-travel",
       "source": "./",
-      "description": "39 open-source AI Skills for medical travel to China, including four workflows in staged testing. The 11 read-only MCP tools cover entry rules, quote comparison, hospital search and credential checks.",
+      "description": "39 open-source AI Skills for medical travel to China, including Med123 public institution references. The 11 read-only MCP tools cover entry rules, quote comparison, hospital search and credential checks.",
       "version": "0.3.0",
       "category": "healthcare",
       "homepage": "https://skills.nxlongevity.com",

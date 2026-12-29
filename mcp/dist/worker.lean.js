@@ -347,14 +347,23 @@ typeof env.MED123_LIMITER?.limit === "function" && publicHttps(env.MED123_SEARCH
 typeof env.MED123_SERVICE_TOKEN === "string" && !!env.MED123_SERVICE_TOKEN.trim();
 }
 const med123Id = "^[A-Za-z0-9][A-Za-z0-9_-]{2,79}$";
-function med123Schema(legacy) {
+function med123Schema(legacy, restricted, available) {
 const common = { catalog: { const: "med123", type: "string" }, locale: { type: "string", enum: ["zh", "en"] } };
 const search = S({ ...common, query: { type: "string", minLength: 2, maxLength: 80 },
 city: { type: "string", minLength: 2, maxLength: 48 }, direction: legacy.properties.direction,
 limit: { type: "integer", minimum: 1, maximum: 3, default: 3 } }, ["catalog"]);
 search.anyOf = ["query", "city", "direction"].map(field => ({ required: [field] }));
 const profile = S({ ...common, hospital_id: { type: "string", pattern: med123Id } }, ["catalog", "hospital_id"]);
-return { type: "object", oneOf: [legacy, search, profile] };
+const oneOf = [legacy];
+if (restricted) oneOf.push(search, profile);
+if (available) {
+for (const schema of [search, profile]) {
+oneOf.push({ ...schema, properties: { ...schema.properties,
+catalog: { type: "string", const: "med123-public" },
+...(schema === profile ? { hospital_id: { type: "string", pattern: "^pub-[a-f0-9-]{36}$" } } : {}) } });
+}
+}
+return { type: "object", oneOf };
 }
 const publicText = (s, max) => typeof s === "string" && s.length <= max && s === s.trim() &&
 /\p{L}/u.test(s) && !/\d{7}/.test(s) && /^[\p{L}\p{M}\p{N} .,'&()（）·’\-]+$/u.test(s);
@@ -365,7 +374,7 @@ function med123Request(a) {
 const profile = Object.hasOwn(a, "hospital_id");
 const allowed = profile ? ["hospital_id"] : ["query", "city", "direction", "limit"];
 const { locale = "en", query, city, direction, limit = 3 } = a;
-if (a.catalog !== "med123" || !["en", "zh"].includes(locale) ||
+if (!["med123", "med123-public"].includes(a.catalog) || !["en", "zh"].includes(locale) ||
 Object.keys(a).some(k => !["catalog", "locale", ...allowed].includes(k))) return null;
 if (profile) return publicId(a.hospital_id)
 ? { version: "1", operation: "profile", locale, hospital_id: a.hospital_id } : null;
@@ -400,7 +409,66 @@ return { ...fields, strengths: expired ? [] : strengths, freshness: expired ? "e
 return { data_source: "Med123", as_of, truncated, count: rows.length, results: rows,
 license: "Controlled directory. No bulk use or redistribution.", disclaimer: DISCLAIMER };
 }
-async function med123Search(args, env, auth, ctx) {
+async function publicDirectory(a, env, auth, ctx, peer) {
+const ns = env?.MED123_PUBLIC;
+if (!ns?.get || (!auth && !peer)) throw new Error("Med123 public directory unavailable.");
+const input = med123Request(a);
+if (!input) throw new Error("Use a public hospital name, city, specialty or one selected public ID.");
+try {
+const key = await sha256Hex("l1:" + (auth ? "key:" + auth.id : "peer:" + peer));
+const bound = ns.get(ns.idFromName(key));
+recordToolCall("hospital_search", env, ctx, auth);
+const response = await bound.fetch("https://med123.internal/v1/public/query", {
+method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input),
+});
+if (response.status === 429) return { error: "rate" };
+if (response.status === 404) return { error: "selection" };
+if (response.status === 400) return { error: "filters" };
+if (response.status !== 200) throw new Error();
+const { version, as_of, truncated, results } = await response.json();
+if (version !== "1" || !dateOnly(as_of) || typeof truncated !== "boolean" ||
+!Array.isArray(results) || results.length > (input.limit ?? 1) ||
+(input.hospital_id && (truncated || results.length !== 1 || results[0].id !== input.hospital_id)) ||
+new Set(results.map(row => row.id)).size !== results.length) throw new Error();
+const rows = results.map(row => {
+const { id, name_zh, name_en, city, directions, directory_url, evidence, source_url, verified_on } = row;
+if (!publicId(id) || !id.startsWith("pub-") || !publicText(name_zh, 140) ||
+(name_en !== undefined && !publicText(name_en, 180)) || !publicText(city, 48) ||
+!/^https:\/\/med123\.nxlongevity\.com\/hospital\/[a-z0-9-]{1,80}$/.test(directory_url) ||
+!Array.isArray(directions) || !directions.every(d => DIRECTIONS.includes(d)) ||
+(input.direction && !directions.includes(input.direction)) ||
+!Array.isArray(evidence) || !evidence.length || evidence.length > 9 ||
+!evidence.some(e => e.source_url === source_url) || (verified_on !== null && !dateOnly(verified_on))) throw new Error();
+const references = evidence.map(({ kind, direction, source_url, checked_on, source_date }) => {
+const u = new URL(source_url);
+if (u.search || u.hash || u.username || u.password || u.port) throw new Error();
+if (kind === "government_listing" && (source_date === null || dateOnly(source_date)) &&
+(source_url === directory_url || (["http:", "https:"].includes(u.protocol) && u.hostname.endsWith(".gov.cn"))))
+return { kind, source_url, source_date };
+if (kind === "specialty_reference" && directions.includes(direction) && dateOnly(checked_on) &&
+u.origin === "https://github.com" && u.pathname.endsWith("/" + direction + ".yaml"))
+return { kind, source_url, direction, checked_on };
+throw new Error();
+});
+if (!directions.every(d => references.some(e => e.direction === d))) throw new Error();
+return { id, name_zh, name_en, city, directions, strengths: [], directory_url, evidence: references,
+scope: "institution", source_url, verified_on, valid_until: null, freshness: "unknown", confidence: "not_assessed" };
+});
+return { data_source: "Med123", catalog: "med123-public", as_of, truncated, count: rows.length, results: rows,
+license: "Public references only. No bulk access. Specialty index based on NEXA Medical Travel Skills by NEXA Longevity (nxlongevity.com), CC BY 4.0. Grouped by institution, rankings omitted.",
+disclaimer: "Institution-level references only. Dates refer to sources. Campus, services, acceptance and availability are unverified. " + DISCLAIMER };
+} catch {
+return { error: "unavailable" };
+}
+}
+async function med123Search(args, env, auth, ctx, peer) {
+if (args.catalog === "med123-public") {
+const result = await publicDirectory(args, env, auth, ctx, peer);
+if (!result.error) return result;
+const errors = { rate: "Med123 public quota reached. Retry later.", filters: "Check public filters.",
+selection: "Med123 public selection expired or unavailable. Search again." };
+throw new Error(errors[result.error] || "Med123 public source unavailable. No substitute results returned.");
+}
 if (!med123Enabled(env, auth)) throw new Error("Med123 unavailable for this key or deployment.");
 const request = med123Request(args);
 if (!request) throw new Error("Invalid Med123 request. Send only public filters or one selected hospital ID.");
@@ -410,7 +478,7 @@ if ((await env.MED123_LIMITER.limit({ key }))?.success !== true) throw new Error
 const recorded = await recordToolCall("hospital_search", env, ctx, auth);
 if (!recorded) throw new Error();
 const response = await fetch(env.MED123_SEARCH_URL, {
-method: "POST", redirect: "error", signal: AbortSignal.timeout(5000),
+method: "POST", redirect: "manual", signal: AbortSignal.timeout(5000),
 headers: { "Content-Type": "application/json", Accept: "application/json",
 Authorization: "Bearer " + env.MED123_SERVICE_TOKEN, "X-Med123-Consumer": key },
 body: JSON.stringify(request), cache: "no-store",
@@ -752,7 +820,7 @@ by_path: byPath,
 daily,
 };
 }
-async function rpc(msg, group, env, ctx, auth = null) {
+async function rpc(msg, group, env, ctx, auth = null, peer = null) {
 const { id, method, params = {} } = msg;
 const ok = (result) => ({ jsonrpc: "2.0", id, result });
 const fail = (code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -765,9 +833,11 @@ case "ping": return ok({});
 case "tools/list":
 return ok({ tools: toolsFor(group).map(([name, t]) => {
 const controlled = name === "hospital_search" && med123Enabled(env, auth);
-return { name, description: t.description + (controlled
+const available = name === "hospital_search" && !!env?.MED123_PUBLIC?.get;
+return { name, description: t.description + (available
+? " Use catalog=med123-public for up to 3 Med123 public institution references, or one returned hospital_id. No patient data, paging or fallback." : "") + (controlled
 ? " Use catalog=med123 for authorized public queries or one selected hospital_id. No fallback or patient data." : ""),
-inputSchema: controlled ? med123Schema(t.inputSchema) : t.inputSchema,
+inputSchema: controlled || available ? med123Schema(t.inputSchema, controlled, available) : t.inputSchema,
 annotations: { readOnlyHint: true, openWorldHint: t.group === "directory" } };
 }) });
 case "tools/call": {
@@ -777,7 +847,7 @@ const controlled = entry[0] === "hospital_search" && controlledQuery(params.argu
 if (!controlled) recordToolCall(entry[0], env, ctx, auth);
 try {
 const raw = controlled
-? await med123Search(params.arguments, env, auth, ctx)
+? await med123Search(params.arguments, env, auth, ctx, peer)
 : await entry[1].fn(params.arguments || {}, env);
 const result = (raw && typeof raw === "object" && !Array.isArray(raw) && !raw.attribution)
 ? { ...raw, attribution: { provider: "NEXA Longevity", docs: SITE, specialist_directory: "https://china.nxlongevity.com/?lang=en", human_coordination: CARE_ORIGIN + "/start?utm_source=mcp" } }
@@ -1069,7 +1139,7 @@ if (Array.isArray(body)) {
 const out = (await Promise.all(body.map((m) => rpc(m, group, env, ctx, auth)))).filter(Boolean);
 return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
 }
-const res = await rpc(body, group, env, ctx, auth);
+const res = await rpc(body, group, env, ctx, auth, request.headers.get("CF-Connecting-IP"));
 return res ? json(res, 200, controlled || auth ? { "Cache-Control": "no-store" } : {}) : new Response(null, { status: 202, headers: CORS });
 }
 export default { fetch: handle };

@@ -32,6 +32,7 @@ jobs:
         run: |
           node mcp/test.mjs
           node mcp/med123.test.mjs
+          node mcp/med123/test.mjs
 
       - name: Verify MCP bundle is up to date
         run: |

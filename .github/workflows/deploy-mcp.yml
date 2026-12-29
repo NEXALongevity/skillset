@@ -32,6 +32,9 @@ jobs:
           pip install pyyaml
           python3 mcp/build.py
           node mcp/test.mjs
+          node mcp/med123.test.mjs
+          node mcp/med123/test.mjs
+          python3 integration/med123/roundtrip.py
 
       - name: Ensure KV namespaces (USAGE_KV & KEYS_KV) and generate deploy config
         env:
@@ -89,6 +92,12 @@ jobs:
           Path("mcp/wrangler.deploy.toml").write_text(cfg, encoding="utf-8")
           PY
 
+      - name: Deploy internal Med123 public reference service
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.177.0 deploy --config mcp/med123/wrangler.toml
+
       - name: Deploy nexa-mcp to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -119,4 +128,5 @@ jobs:
             -H 'content-type: application/json' \
             -H 'accept: application/json, text/event-stream' \
             -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | grep -q 'visa_entry_options'
+          node mcp/med123/live.mjs
           echo "Live MCP deployment verified!"
