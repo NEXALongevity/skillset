@@ -14,7 +14,7 @@ python3 scripts/build_openai_plugin.py
 ZIP 包内自动包含（不含任何密钥、`.env` 或内部笔记）：
 - `plugin.json` & `mcp.json`（便携式 Agent Plugins 标准清单，声明零鉴权远程 MCP `https://mcp.nxlongevity.com/mcp`）
 - `.codex-plugin/plugin.json` & `.mcp.json`（OpenAI / Codex 兼容清单与展示卡片元数据）
-- `skills/`（全部 35 个开源 `SKILL.md` 及虚构示例）
+- `skills/`（39 个开源工作流及示例，其中 4 个处于分阶段验证。请按 [Med123 对接说明](../project/med123-handoff.md) 核对运行条件。客户端无法执行术语查询脚本时保留原文，标记「术语待核」。）
 - `assets/brand/nexa-skills-mark.svg` & `nexa-skills-mark-512.png`
 - `LICENSE`、`LICENSE-CONTENT`、`mcp/TERMS.md`
 

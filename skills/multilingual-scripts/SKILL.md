@@ -1,6 +1,6 @@
 ---
 name: multilingual-scripts
-description: Provide reviewed, reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules. Use when drafting messages to patients.
+description: Draft reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules. Use when drafting messages to patients.
 metadata:
   version: 0.1.0
   stage: cross-cutting
@@ -18,7 +18,7 @@ metadata:
 
 为跨境医疗从业者提供常见场景的标准话术：首次沟通、说明费用、行程延误、转达医生的不好消息、出院交接，中英文加患者语言。话术遵守医学边界与宣传合规，可按场景复用。与 multilingual-communication 的区别：那个做实时翻译，这个提供标准话术模板。
 
-Reusable, reviewed scripts for common touchpoints: first contact, explaining fees, delays, relaying difficult news from a doctor and discharge, in Chinese, English and the patient's language, within medical and advertising rules. multilingual-communication translates live; this provides templates.
+These templates cover first contact, fees, delays, relaying a doctor’s message and discharge. Use `multilingual-communication` for live translation.
 
 ## 何时使用 · When to use
 
@@ -38,7 +38,7 @@ Reusable, reviewed scripts for common touchpoints: first contact, explaining fee
 ## 步骤 · Steps
 
 1. 选择场景模板，填入具体信息（用占位符 {…} 标出必须替换的部分）。
-2. 术语引用 shared/glossary.yaml。
+2. 中国医院分类、服务和专科称谓的中英互译按 `medical-terminology` v1.3.0 核对，仅采用适用范围内唯一精确匹配的译名。保留官方专名。未命中、有歧义、无法核验或涉及其他语言时，保留原文并标记 `[术语待核]`。
 3. 医学内容只转述医生原话，注明"医生说明"；不加入顾问自己的判断。
 4. 转达不好消息时：先确认患者希望谁在场、以何种方式得知；由医生本人告知诊断，顾问只协调与陪伴。
 5. 输出中文 + 患者语言对照，并跑 compliance-check。

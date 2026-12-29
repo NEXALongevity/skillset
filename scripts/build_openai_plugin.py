@@ -4,7 +4,7 @@
 Follows OpenAI's 2026 Plugin packaging layout (developers.openai.com/plugins/build/plugins):
 - Root portable manifests: plugin.json + mcp.json
 - Codex compatibility manifests: .codex-plugin/plugin.json + .mcp.json
-- All 35 skills under skills/<name>/SKILL.md (+ examples/)
+- Published SKILL.md files, Markdown examples and the approved lookup script only
 - Brand icon assets under assets/brand/
 - License and MCP Terms of Use (zero secrets, zero .env, zero internal notes)
 
@@ -33,6 +33,29 @@ REQUIRED_FILES = [
 ]
 
 
+def published_skills(root):
+    # Allowlist public content. Directory exports, dictionaries, local notes and caches stay out.
+    if root.is_symlink():
+        raise ValueError("The skills root must not be a symlink")
+    for folder in sorted(root.iterdir()):
+        if not folder.is_dir() or folder.is_symlink() or folder.name.startswith(("_", ".")):
+            continue
+        main = folder / "SKILL.md"
+        if not main.is_file() or main.is_symlink():
+            raise ValueError(f"Invalid Skill description in {folder.name}")
+        yield main
+        examples = folder / "examples"
+        if not examples.is_symlink():
+            for example in sorted(examples.glob("*.md")):
+                if example.is_file() and not example.is_symlink() and not example.name.startswith("."):
+                    yield example
+        if folder.name == "medical-terminology":
+            script = folder / "scripts" / "lookup.py"
+            if script.parent.is_symlink() or script.is_symlink() or not script.is_file():
+                raise ValueError("Missing or linked terminology lookup script")
+            yield script
+
+
 def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     for rel in REQUIRED_FILES:
@@ -42,10 +65,7 @@ def main():
         if rel.endswith(".json"):
             json.loads(p.read_text(encoding="utf-8"))
 
-    skill_files = sorted(
-        p for p in (ROOT / "skills").rglob("*")
-        if p.is_file() and not p.name.startswith(".") and "__pycache__" not in p.parts
-    )
+    skill_files = list(published_skills(ROOT / "skills"))
     if not skill_files:
         raise RuntimeError("No skill files found under skills/")
 

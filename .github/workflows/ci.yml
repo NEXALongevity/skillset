@@ -25,8 +25,13 @@ jobs:
       - name: Validate Skills and hospital data
         run: python3 scripts/validate.py
 
-      - name: Run MCP smoke tests
-        run: node mcp/test.mjs
+      - name: Test terminology and plugin contents offline
+        run: python3 -m unittest discover -s tests
+
+      - name: Run MCP smoke and Med123 contract tests
+        run: |
+          node mcp/test.mjs
+          node mcp/med123.test.mjs
 
       - name: Verify MCP bundle is up to date
         run: |

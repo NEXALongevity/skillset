@@ -3,7 +3,7 @@
 > **Version**: v1.0 (2026-12-26)  
 > **Scope**: `NEXALongevity/skillset` (`skills.nxlongevity.com` + `mcp.nxlongevity.com`)  
 > **Audience**: NEXA 产品、运营、BD 团队及跨仓库协作 AI Agents（Codex / Claude / Antigravity）  
-> **Companion Docs**: [项目复盘与 90 天试验建议](../project/review-2026-12-26.md) · [35 项内容审计](../project/portfolio-2026-12-26.md) · [双语协调员试用表](../shared/coordinator-pilot.md) · [AI 生态目录提交包](DIRECTORY_SUBMISSIONS.md)
+> **Companion Docs**: [项目复盘与 90 天试验建议](../project/review-2026-12-26.md) · [2026-12-26 内容审计（当时 35 项）](../project/portfolio-2026-12-26.md) · [双语协调员试用表](../shared/coordinator-pilot.md) · [AI 生态目录提交包](DIRECTORY_SUBMISSIONS.md)
 
 ---
 
@@ -15,7 +15,7 @@
 |---|---|---|
 | **1. 上手门槛过高** | 非技术受众（海外患者、跨境医疗协调员、诊所、TPA）不会装命令行，也不会看终端里的原始 JSON；纯文档模板要求用户手动配置，流失率 > 95%。 | **零配置直达**：网页端默认展示「人类可读的可视化卡片/对比表」，同时通过 **ChatGPT & Codex Plugin（Skills + MCP）** 一键上架官方插件目录，把首次体验压缩到 **5 秒内**。 |
 | **2. AI 生态被动发现缺口** | 开发者与 AI Agent 不会凭空输入独立域名，而是通过 **ChatGPT Plugin Directory**、Official MCP Registry、Smithery、Glama、`skills.sh`、Claude Plugin Marketplace 与 `awesome-*` 列表寻找工具。 | **先占领生态入口**：垂直「跨境医疗 / 中国就医」在各大 AI 目录中几乎为零竞争蓝海，一次提交即可获得长期复利分发。 |
-| **3. 首次触点过重（选择悖论）** | 「35 个开源医疗 Skill + 8 大专科 + 16 国指南」适合做权威背书，但不适合做第一眼获客钩子——用户不知道先点哪一个。 | **用 3 把「尖刀场景」获客**：把 35 个 Skill 收敛为 3 个自带搜索量与转发欲的单点工具，再自然沉淀到全套工作流与 NEXA Care 履约。 |
+| **3. 首次触点过重（选择悖论）** | 「39 个工作流（含 4 个分阶段验证项）+ 8 大专科 + 16 国指南」适合做权威背书，但不适合做第一眼获客钩子——用户不知道先点哪一个。 | **用 3 把「尖刀场景」获客**：从现有目录选出 3 个自带搜索量与转发欲的单点工具，再自然沉淀到全套工作流与 NEXA Care 履约。 |
 
 ---
 
@@ -33,7 +33,7 @@
 
 ---
 
-### 支柱二：3 把「尖刀场景」替代「35 个 Skill 大全」对外获客
+### 支柱二：3 把「尖刀场景」替代「全部 Skills」对外获客
 
 所有对外文章、社媒帖、主站导流卡片与 B2B 演示，统一优先围绕以下 **3 个高频刚需切口**：
 

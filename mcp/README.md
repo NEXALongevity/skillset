@@ -20,7 +20,9 @@ A free, read-only [Model Context Protocol](https://modelcontextprotocol.io) serv
 
 **Doctor & facility credential check.** Looks a hospital up in the NEXA knowledge base (public ranking source, year, verified date) and returns the official channels to verify a doctor, facility, aesthetic scope, drug or device (NHC physician registry, NHC facility lists, NMPA database). It does not perform the official lookup itself.
 
-**Hospital & doctor directory.** NEXA Care is the master database for doctors and hospitals. When the Worker has `CARE_MCP_BASE` set, `hospital_search` and `doctor_search` read Care's MCP view, which returns only published records cleared for public MCP use (public source or rights-holder permission). Until then, or if Care is unreachable, `hospital_search` falls back to the 8-center open snapshot in `data/hospitals` and `doctor_search` returns no results. Care results are covered by the [MCP Terms of Use](TERMS.md), not CC BY, and are never copied into this repository.
+**Med123 directory (staged, disabled by default).** The [P0 handoff and draft API](../project/med123-handoff.md) cover authorized MCP calls to `hospital_search` with `catalog=med123`. The gateway checks access, limits the response and returns evidence or a closed error. Provider maintains the underlying records. This path never queries Provider, Care or a snapshot directly. Run `node mcp/med123.test.mjs` with synthetic fixtures.
+
+**Legacy hospital & doctor directory.** When the Worker has `CARE_MCP_BASE` set, `hospital_search` and `doctor_search` read Care's MCP view, which returns only published records cleared for public MCP use (public source or rights-holder permission). Until then, or if Care is unreachable, `hospital_search` falls back to the 8-center open snapshot in `data/hospitals` and `doctor_search` returns no results. Care results are covered by the [MCP Terms of Use](TERMS.md), not CC BY, and are never copied into this repository.
 
 **NEXA consultation link.** `nexa_consultation_link` returns the NEXA Care page where the patient submits their own request. This server never receives or forwards patient information.
 

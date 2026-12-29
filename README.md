@@ -6,7 +6,7 @@
 
 Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://skills.nxlongevity.com>
 
-[项目复盘与 90 天建议 · 2026-12-26](project/review-2026-12-26.md) · [35 项内容审计与验收](project/portfolio-2026-12-26.md) · [Coordinator worksheet · EN / 中文](shared/coordinator-pilot.md) · [增长与生态分发手册](growth/GROWTH_PLAYBOOK.md) · [AI 目录提交包](growth/DIRECTORY_SUBMISSIONS.md)
+[项目复盘与 90 天建议 · 2026-12-26](project/review-2026-12-26.md) · [2026-12-26 内容审计与验收（当时 35 项）](project/portfolio-2026-12-26.md) · [Coordinator worksheet · EN / 中文](shared/coordinator-pilot.md) · [增长与生态分发手册](growth/GROWTH_PLAYBOOK.md) · [AI 目录提交包](growth/DIRECTORY_SUBMISSIONS.md)
 
 ---
 
@@ -19,7 +19,7 @@ Maintained by **[NEXA Longevity](https://nxlongevity.com)** · Site: <https://sk
 
 ### 2. 一行命令安装到 AI Agent（Claude Code / Cursor / Codex / OpenClaw）
 ```bash
-# 安装全部 35 个 Skills（skills.sh / Agent Skills 标准）
+# 从仓库的 39 个 Skills 中选择安装（skills.sh / Agent Skills 标准）
 npx skills add NEXALongevity/skillset
 
 # 一行接入免费只读远程 MCP（11 个实时工具，免登录）
@@ -41,7 +41,13 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 - 国际患者及家属、中国医生与医疗机构、海外合作伙伴
 - 在 Claude、ChatGPT、Cursor、Codex 等 AI 工具中调用 Skills 与 MCP 的开发者
 
-## Skills（共 35 个）
+## Skills（共 39 个）
+
+[Med123 对接说明 · Integration handoff](project/med123-handoff.md)
+
+**新增 4 个工作流，正在分阶段验证。** 医院搜索、医院档案和按专科查医院共用 `hospital_search`。Med123 医院目录需要单独授权与配置，公开 MCP 的查询结果无法证明该目录已接通。[医疗专业术语库 v1.3.0](skills/medical-terminology/SKILL.md) 仅核对 28 项中英文通用称谓，需在本地运行脚本并验证指定版本。无法核对时保留原文，交由人工复核。
+
+Four new workflows are in staged testing. Three share the hospital search tool. Access to the Med123 hospital directory requires separate authorization and configuration. The terminology workflow checks Chinese and English labels locally and flags unresolved terms for review.
 
 单项版本以各目录的 `SKILL.md` 为准，完整版本见[机器可读目录](docs/skills.json)。MCP 服务和 GitHub Release 另行编号。
 
@@ -49,7 +55,10 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 |---|---|---|---|---|
 | 了解 Learn | 中医康养目的地 TCM & Wellness Destinations | `skills/tcm-wellness-destinations` | v0.1 |  |
 | 了解 Learn | 中国医疗体系导览 China Healthcare Guide | `skills/china-healthcare-guide` | v0.1 |  |
-| 了解 Learn | 医生与机构档案查询 Hospital & Doctor Lookup | `skills/hospital-lookup` | v0.1 |  |
+| 了解 Learn | 医院查询兼容入口 Hospital Lookup Router | `skills/hospital-lookup` | v0.2.0 |  |
+| 了解 Learn | 医院搜索 Hospital Search | `skills/hospital-search` | v0.1.0 | ★ MCP |
+| 了解 Learn | 医院档案 Hospital Profile | `skills/hospital-profile` | v0.1.0 | ★ MCP |
+| 了解 Learn | 按专科查医院 Specialty Search | `skills/specialty-search` | v0.1.0 | ★ MCP |
 | 了解 Learn | 治疗方案对比 Treatment Option Comparison | `skills/treatment-comparison` | v0.1 |  |
 | 评估 Assess | 中医体质辨识 TCM Body Constitution Self-Assessment | `skills/tcm-constitution` | v0.1 |  |
 | 评估 Assess | 体检报告解读 Check-up Report Explainer | `skills/checkup-report-explainer` | v0.1 |  |
@@ -58,7 +67,7 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 | 评估 Assess | 病历翻译 Medical Record Translation | `skills/medical-record-translation` | v0.1 |  |
 | 评估 Assess | 第二诊疗意见准备 Second Opinion Preparation | `skills/second-opinion-prep` | v0.3 |  |
 | 评估 Assess | 长寿与生物年龄评估 Longevity & Biological Age Assessment | `skills/longevity-bioage` | v0.1 |  |
-| 匹配 Match | 医生与方案匹配 Doctor & Treatment Matching | `skills/doctor-matching` | v0.1 |  |
+| 匹配 Match | 候选医院与待确认事项 Hospital Options and Open Questions | `skills/doctor-matching` | v0.2.0 |  |
 | 匹配 Match | 医生与机构资质核验 Doctor & Facility Credential Check | `skills/credential-verification` | v0.1 | ★ MCP |
 | 匹配 Match | 医生号源查询与预约 Specialist Appointment Booking | `skills/appointment-booking` | v0.1 |  |
 | 匹配 Match | 医美项目对比与资质核验 Aesthetic Procedure Comparison & Verification | `skills/aesthetics-compare-verify` | v0.1 | ★ MCP |
@@ -78,6 +87,7 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 | 全程 All | 合作医院尽职调查 Partner Hospital Due Diligence | `skills/partner-hospital-due-diligence` | v0.1 |  |
 | 全程 All | 合同风险检查 Contract Risk Check | `skills/contract-risk-check` | v0.1 |  |
 | 全程 All | 合规与风险检查 Compliance & Risk Check | `skills/compliance-check` | v0.1 |  |
+| 全程 All | 医疗专业术语库 Medical Terminology Dictionary | `skills/medical-terminology` | v1.3.0 |  |
 | 全程 All | 多语言沟通 Multilingual Communication | `skills/multilingual-communication` | v0.1 |  |
 | 全程 All | 多语言沟通话术 Multilingual Communication Scripts | `skills/multilingual-scripts` | v0.1 |  |
 | 全程 All | 案例记录与复盘 Case Record & Review | `skills/case-review` | v0.1 |  |

@@ -331,7 +331,109 @@ source_url: h.source_url,
 verified_on: h.verified_on,
 }));
 }
+function publicHttps(value) {
+if (typeof value !== "string" || value.length > 512 || !/^https:\/\//.test(value)) return false;
+try {
+const u = new URL(value);
+return !u.username && !u.password && !u.port && !u.search && !u.hash &&
+/\.[a-z]{2,}$/.test(u.hostname) && !/\.(local|internal|localhost)$/.test(u.hostname);
+} catch { return false; }
+}
+function med123Enabled(env, auth) {
+return Array.isArray(auth?.scopes) && auth.scopes.includes("med123:read") &&
+Number.isSafeInteger(auth.monthly_quota) && auth.monthly_quota > 0 &&
+typeof env?.USAGE_KV?.get === "function" && typeof env.USAGE_KV.put === "function" &&
+typeof env.MED123_LIMITER?.limit === "function" && publicHttps(env.MED123_SEARCH_URL) &&
+typeof env.MED123_SERVICE_TOKEN === "string" && !!env.MED123_SERVICE_TOKEN.trim();
+}
+const med123Id = "^[A-Za-z0-9][A-Za-z0-9_-]{2,79}$";
+function med123Schema(legacy) {
+const common = { catalog: { const: "med123", type: "string" }, locale: { type: "string", enum: ["zh", "en"] } };
+const search = S({ ...common, query: { type: "string", minLength: 2, maxLength: 80 },
+city: { type: "string", minLength: 2, maxLength: 48 }, direction: legacy.properties.direction,
+limit: { type: "integer", minimum: 1, maximum: 3, default: 3 } }, ["catalog"]);
+search.anyOf = ["query", "city", "direction"].map(field => ({ required: [field] }));
+const profile = S({ ...common, hospital_id: { type: "string", pattern: med123Id } }, ["catalog", "hospital_id"]);
+return { type: "object", oneOf: [legacy, search, profile] };
+}
+const publicText = (s, max) => typeof s === "string" && s.length <= max && s === s.trim() &&
+/\p{L}/u.test(s) && !/\d{7}/.test(s) && /^[\p{L}\p{M}\p{N} .,'&()（）·’\-]+$/u.test(s);
+const publicId = s => typeof s === "string" && new RegExp(med123Id).test(s);
+const dateOnly = s => typeof s === "string" && /^\d{4}-\d\d-\d\d$/.test(s) &&
+Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
+function med123Request(a) {
+const profile = Object.hasOwn(a, "hospital_id");
+const allowed = profile ? ["hospital_id"] : ["query", "city", "direction", "limit"];
+const { locale = "en", query, city, direction, limit = 3 } = a;
+if (a.catalog !== "med123" || !["en", "zh"].includes(locale) ||
+Object.keys(a).some(k => !["catalog", "locale", ...allowed].includes(k))) return null;
+if (profile) return publicId(a.hospital_id)
+? { version: "1", operation: "profile", locale, hospital_id: a.hospital_id } : null;
+if (!(query || city || direction) || !Number.isInteger(limit) || limit < 1 || limit > 3 ||
+(direction !== undefined && !DIRECTIONS.includes(direction)) ||
+(query !== undefined && (!publicText(query, 80) || query.length < 2)) ||
+(city !== undefined && (!publicText(city, 48) || city.length < 2))) return null;
+return { version: "1", operation: direction ? "specialty" : "search", locale, query, city, direction, limit };
+}
+function med123Response(body, request) {
+const today = new Date().toISOString().slice(0, 10);
+const { version, results, as_of, truncated } = body;
+if (version !== "1" || !dateOnly(as_of) || as_of > today || typeof truncated !== "boolean" ||
+Object.keys(body).some(k => !["version", "results", "as_of", "truncated"].includes(k)) ||
+!Array.isArray(results) || results.length > (request.limit ?? 1) ||
+(request.hospital_id && (truncated || results.length !== 1)) ||
+new Set(results.map(r => r.id)).size !== results.length) throw new Error();
+const rows = results.map(r => {
+const { id, name_zh, name_en, city, directions, strengths, source_url, verified_on, valid_until, confidence } = r;
+const fields = { id, name_zh, name_en, city, directions, strengths, source_url, verified_on, valid_until, confidence };
+if (Object.keys(r).some(k => !Object.hasOwn(fields, k)) || !publicId(id) ||
+(request.hospital_id && request.hospital_id !== id) || !publicText(name_zh, 120) ||
+(name_en !== undefined && !publicText(name_en, 160)) || !publicText(city, 48) ||
+!Array.isArray(directions) || directions.length > DIRECTIONS.length || !directions.every(d => DIRECTIONS.includes(d)) ||
+(request.direction && !directions.includes(request.direction)) ||
+!Array.isArray(strengths) || strengths.length > 8 || !strengths.every(s => publicText(s, 80)) ||
+!publicHttps(source_url) || !dateOnly(verified_on) || !dateOnly(valid_until) ||
+verified_on > as_of || valid_until < verified_on || !["low", "medium", "high"].includes(confidence)) throw new Error();
+return { ...fields, freshness: today > valid_until ? "expired" : "current" };
+});
+return { data_source: "Med123", as_of, truncated, count: rows.length, results: rows,
+license: "Controlled directory. No bulk use or redistribution.", disclaimer: DISCLAIMER };
+}
+async function med123Search(args, env, auth, ctx) {
+if (!med123Enabled(env, auth)) throw new Error("Med123 unavailable for this key or deployment.");
+const request = med123Request(args);
+if (!request) throw new Error("Invalid Med123 request. Send only public filters or one selected hospital ID.");
+try {
+const key = await sha256Hex("med123:" + auth.id);
+if ((await env.MED123_LIMITER.limit({ key }))?.success !== true) throw new Error();
+const recorded = await recordToolCall("hospital_search", env, ctx, auth);
+if (!recorded) throw new Error();
+const response = await fetch(env.MED123_SEARCH_URL, {
+method: "POST", redirect: "error", signal: AbortSignal.timeout(5000),
+headers: { "Content-Type": "application/json", Accept: "application/json",
+Authorization: "Bearer " + env.MED123_SERVICE_TOKEN, "X-Med123-Consumer": key },
+body: JSON.stringify(request), cache: "no-store",
+});
+if (response.status !== 200 || !/^application\/json\s*(?:;|$)/i.test(response.headers.get("content-type"))) throw new Error();
+const reader = response.body.getReader();
+const decoder = new TextDecoder("utf-8", { fatal: true });
+let bytes = 0, text = "";
+for (;;) {
+const { done, value } = await reader.read();
+if (done) break;
+if ((bytes += value.byteLength) > 32768) { await reader.cancel(); throw new Error(); }
+text += decoder.decode(value, { stream: true });
+}
+return med123Response(JSON.parse(text + decoder.decode()), request);
+} catch {
+throw new Error("Med123 unavailable or response unverified. No substitute results returned.");
+}
+}
+function controlledQuery(args) {
+return args != null && (Object.hasOwn(args, "catalog") || Object.hasOwn(args, "hospital_id"));
+}
 async function hospitalSearch(a, env) {
+if (controlledQuery(a)) throw new Error("Controlled catalogs require an authorized MCP request.");
 const dir = a.direction ? norm(a.direction).replace(/ /g, "-") : undefined;
 if (dir && !DIRECTIONS.includes(dir)) {
 throw new Error(`Unknown direction '${a.direction}'. Use one of: ${DIRECTIONS.join(", ")}`);
@@ -470,12 +572,13 @@ return { auth: null, error: json({ error: "Invalid or inactive API key." }, 401)
 }
 return { auth: rec, error: null };
 }
-async function readKeyUsage(keyRec, env) {
+async function readKeyUsage(keyRec, env, strict = false) {
 const month = utcMonth();
 const k = `usage:key:${keyRec.id}:${month}`;
 let cur = null;
 if (env && env.USAGE_KV && typeof env.USAGE_KV.get === "function") {
-try { cur = await env.USAGE_KV.get(k, "json"); } catch (_) {}
+try { cur = await env.USAGE_KV.get(k, "json"); } catch (_) { if (strict) return null; }
+if (strict && cur !== null && (!Number.isSafeInteger(cur?.total) || cur.total < 0)) return null;
 } else {
 cur = MEM_KEY_USAGE.get(`${keyRec.id}:${month}`) || null;
 }
@@ -511,10 +614,11 @@ try {
 const cur = await env.USAGE_KV.get(keyBucket, "json");
 const next = bumpBucket(cur, toolName, { id: auth.id, org: auth.org || "", tier: auth.tier || "registered", month });
 await env.USAGE_KV.put(keyBucket, JSON.stringify(next), { expirationTtl: 180 * 86400 });
-} catch (_) {}
+return true;
+} catch (_) { return false; }
 })());
 }
-const all = Promise.all(tasks);
+const all = Promise.all(tasks).then(([, keyRecorded]) => keyRecorded === true);
 if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(all);
 return all;
 }
@@ -658,13 +762,22 @@ return ok({ protocolVersion: pv, capabilities: { tools: { listChanged: false } }
 }
 case "ping": return ok({});
 case "tools/list":
-return ok({ tools: toolsFor(group).map(([name, t]) => ({ name, description: t.description, inputSchema: t.inputSchema, annotations: { readOnlyHint: true, openWorldHint: t.group === "directory" } })) });
+return ok({ tools: toolsFor(group).map(([name, t]) => {
+const controlled = name === "hospital_search" && med123Enabled(env, auth);
+return { name, description: t.description + (controlled
+? " Use catalog=med123 for authorized public queries or one selected hospital_id. No fallback or patient data." : ""),
+inputSchema: controlled ? med123Schema(t.inputSchema) : t.inputSchema,
+annotations: { readOnlyHint: true, openWorldHint: t.group === "directory" } };
+}) });
 case "tools/call": {
 const entry = toolsFor(group).find(([n]) => n === params.name);
 if (!entry) return fail(-32602, `Unknown tool: ${params.name}`);
-recordToolCall(entry[0], env, ctx, auth);
+const controlled = entry[0] === "hospital_search" && controlledQuery(params.arguments);
+if (!controlled) recordToolCall(entry[0], env, ctx, auth);
 try {
-const raw = await entry[1].fn(params.arguments || {}, env);
+const raw = controlled
+? await med123Search(params.arguments, env, auth, ctx)
+: await entry[1].fn(params.arguments || {}, env);
 const result = (raw && typeof raw === "object" && !Array.isArray(raw) && !raw.attribution)
 ? { ...raw, attribution: { provider: "NEXA Longevity", docs: SITE, specialist_directory: "https://china.nxlongevity.com/?lang=en", human_coordination: CARE_ORIGIN + "/start?utm_source=mcp" } }
 : raw;
@@ -776,7 +889,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta n
 </ul>
 <h2>Related Resources</h2>
 <ul>
-<li><a href="${SITE}/">NEXA Skills — 35 Open-Source AI Skills &amp; Country Guides</a></li>
+<li><a href="${SITE}/">NEXA Skills — 39 Open-Source AI Skills &amp; Country Guides</a></li>
 <li><a href="https://china.nxlongevity.com/?lang=en">NEXA China Health — Specialist Doctors &amp; Hospitals</a></li>
 <li><a href="${CARE_ORIGIN}/start?utm_source=mcp">NEXA Care — Human Care Coordination &amp; Remote Second Opinions</a></li>
 <li><a href="https://github.com/NEXALongevity/skillset">GitHub Repository (Apache-2.0 / CC BY 4.0)</a></li>
@@ -789,7 +902,7 @@ function robotsTxt() {
 return new Response("User-agent: *\nAllow: /\n", { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 }
 function mcpLlmsTxt() {
-const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools, ChatGPT / Codex / Claude / Cursor): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n- OpenAPI 3.1 REST Bridge (Coze / Dify / n8n / REST clients): https://mcp.nxlongevity.com/openapi.json\n\n## Documentation & Companion Sites\n- [NEXA Skills & 35 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
+const txt = `# NEXA Medical Travel MCP Server\n\n> Free, read-only remote Streamable HTTP MCP server (v${SERVER.version}) for cross-border medical travel to China, maintained by NEXA Longevity.\n\n## Endpoints\n- Primary MCP (all tools, ChatGPT / Codex / Claude / Cursor): https://mcp.nxlongevity.com/mcp\n- Visa & Entry Policy: https://mcp.nxlongevity.com/mcp/visa\n- Itemized Cost & Quote Comparison: https://mcp.nxlongevity.com/mcp/cost\n- Hospital & Doctor Verification: https://mcp.nxlongevity.com/mcp/credentials\n- Specialist & Hospital Directory: https://mcp.nxlongevity.com/mcp/directory\n- OpenAPI 3.1 REST Bridge (Coze / Dify / n8n / REST clients): https://mcp.nxlongevity.com/openapi.json\n\n## Documentation & Companion Sites\n- [NEXA Skills & 39 Workflows](${SITE}/)\n- [NEXA Skills llms.txt](${SITE}/llms.txt)\n- [NEXA China Health Directory](https://china.nxlongevity.com/?lang=en)\n- [NEXA Care Human Coordination](${CARE_ORIGIN}/start?utm_source=mcp)\n- [GitHub Source](https://github.com/NEXALongevity/skillset)\n`;
 return new Response(txt, { status: 200, headers: { "Content-Type": "text/plain; charset=utf-8", ...CORS } });
 }
 function landing(env = {}) {
@@ -934,8 +1047,12 @@ if (authErr) return authErr;
 let body;
 try { body = await request.json(); } catch (_) { return json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400); }
 const calls = (Array.isArray(body) ? body : [body]).filter((m) => m && m.method === "tools/call").length;
+const controlled = (Array.isArray(body) ? body : [body]).some(m =>
+m?.method === "tools/call" && m.params?.name === "hospital_search" && controlledQuery(m.params.arguments));
+if (controlled && Array.isArray(body)) return json({ error: "No batch catalog requests." }, 400);
 if (auth && calls > 0 && typeof auth.monthly_quota === "number" && auth.monthly_quota > 0) {
-const usage = await readKeyUsage(auth, env);
+const usage = await readKeyUsage(auth, env, controlled);
+if (!usage) return json({ error: "Quota unavailable." }, 503);
 if (usage.used + calls > auth.monthly_quota) {
 return json({
 error: "Monthly quota exceeded for this registered MCP key.",
@@ -952,6 +1069,6 @@ const out = (await Promise.all(body.map((m) => rpc(m, group, env, ctx, auth)))).
 return out.length ? json(out) : new Response(null, { status: 202, headers: CORS });
 }
 const res = await rpc(body, group, env, ctx, auth);
-return res ? json(res) : new Response(null, { status: 202, headers: CORS });
+return res ? json(res, 200, controlled || auth ? { "Cache-Control": "no-store" } : {}) : new Response(null, { status: 202, headers: CORS });
 }
 export default { fetch: handle };

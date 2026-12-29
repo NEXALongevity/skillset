@@ -1,38 +1,24 @@
-# 示例 1：澳大利亚患者膝关节置换候选医院
+# 骨科服务核对 · Orthopedics intake questions
 
-> 虚构病例 / Fictional case
+> 虚构病例 / Fictional case · 模拟目录数据 / Synthetic directory data
 
-## 输入 Input
+## 输入 · Input
 
-- needs_profile：方向 骨科；诉求 右膝关节置换；偏好城市 上海或北京；语言 英语；预算 自费，中等；时间 2027 年 3 月
-- case_summary：右膝重度骨关节炎（K-L 4 级），既往史与用药史待补充
-- preferences：需要英语服务
+已确认专科为骨科，希望核对示例市医院是否提供英语接待。
+The confirmed specialty is orthopedics. A coordinator needs to check English intake in Example City.
 
-## 输出 Output
+模拟 `tools/list` 支持 Med123，用户已授权。The mock catalog supports this authorized search.
 
-```
-【匹配结果 / Shortlist】基于本库 v0.1 数据（骨科，共 10 家候选，偏好城市内 7 家）
+## 输出 · Output
 
-| 顺序 | 医院 | 城市 | 得分 | 匹配理由 | 来源与核实日期 |
-|---|---|---|---|---|---|
-| 1 | 北京积水潭医院 | 北京 | 7 | 骨科排名第 1，在偏好城市 | 复旦版 2023 骨科；2026-11-27 |
-| 2 | 上海市第六人民医院 | 上海 | 7 | 骨科排名第 2，在偏好城市 | 同上 |
-| 3 | 中国人民解放军总医院 | 北京 | 7 | 骨科排名第 3，在偏好城市 | 同上 |
-| 4 | 北京大学第三医院 | 北京 | 6 | 骨科排名第 4，在偏好城市 | 同上 |
-| 5 | 中国医学科学院北京协和医院 | 北京 | 6 | 骨科排名第 5，在偏好城市 | 同上 |
+`specialty-search` 仅查询 `orthopedics` 与示例市，最多三条。只返回一条。
+The query uses only the specialty and city as filters. One mock record was returned within the cap of three.
 
-打分明细（每项 0–2，满分 10）：专科匹配 1（骨科覆盖关节置换，亚专科强项待确认）＋公开排名（前 3 得 2，第 4–10 得 1）＋国际化服务 0（本库 v0.1 未收录国际部信息）＋地理 2（在偏好城市）＋信息新鲜度 2。
+示例青杉医院，示例市，骨科。Example Cedar Hospital, Example City, orthopedics.
 
-【逐家说明 / Notes】
-1. 北京积水潭医院
-   - 匹配点：骨科专科声誉排名第 1
-   - 待确认：是否设国际医疗部或特需门诊、英语服务、外籍患者关节置换的等待时间与费用区间
-2. 上海市第六人民医院
-   - 匹配点：骨科排名第 2，位于上海
-   - 待确认：同上
+模拟 Med123 / Mock Med123 · https://example.org/mock/cedar
+核实 / Verified 2026-11-28 · 有效至 / Valid until 2027-01-28 · 截至 / As of 2026-12-30 · confidence=medium · freshness=current
 
-【下一步 / Next step】先补全既往史与用药史，再向积水潭和上海六院各提交一份病历摘要，询问是否接收及排期。
-
-【说明】打分规则见本 Skill，排名引自公开名单，仅作初筛参考，不代表疗效比较。
-本结果为服务初筛，不构成就医推荐或医疗建议，最终方案以执业医生评估为准。
-```
+请顾问核实具体院区、英语接待时间、是否需预约口译。合作关系未知。未联系医院。
+Coordinator to confirm the campus, English intake hours and interpreter arrangements. Affiliations unknown.
+No outreach took place. 仅供协调 / Coordination only.

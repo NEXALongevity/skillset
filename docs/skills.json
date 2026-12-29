@@ -9,7 +9,7 @@
     "content": "CC-BY-4.0"
   },
   "counts": {
-    "skills": 35,
+    "skills": 39,
     "hospital_records": 81,
     "unique_hospitals": 67,
     "mcp_services": 4,
@@ -33,18 +33,63 @@
     },
     {
       "name": "hospital-lookup",
-      "title_zh": "医生与机构档案查询",
-      "title_en": "Hospital & Doctor Lookup",
+      "title_zh": "医院查询兼容入口",
+      "title_en": "Hospital Lookup Router",
+      "stage": "learn",
+      "version": "0.2.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "description": "Route a legacy hospital lookup to hospital-search, specialty-search or hospital-profile. Use for public institution discovery and identity checks. Preserve the selected source and access limits.",
+      "url": "https://skills.nxlongevity.com/skills/hospital-lookup.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/hospital-lookup/SKILL.md"
+    },
+    {
+      "name": "hospital-profile",
+      "title_zh": "医院档案",
+      "title_en": "Hospital Profile",
       "stage": "learn",
       "version": "0.1.0",
       "languages": [
         "zh",
         "en"
       ],
-      "mcp": null,
-      "description": "Search the verified hospital knowledge base by specialty direction, city, hospital type or ranking, and return sourced profiles. Use when an advisor or patient asks which Chinese hospitals are strong in a field or where.",
-      "url": "https://skills.nxlongevity.com/skills/hospital-lookup.html",
-      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/hospital-lookup/SKILL.md"
+      "mcp": "nexa-travel-mcp/hospital_search",
+      "description": "Summarise one named hospital from Skillset MCP search results. Resolve namesakes and campuses first, then separate sourced public facts from unresolved questions.",
+      "url": "https://skills.nxlongevity.com/skills/hospital-profile.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/hospital-profile/SKILL.md"
+    },
+    {
+      "name": "hospital-search",
+      "title_zh": "医院搜索",
+      "title_en": "Hospital Search",
+      "stage": "learn",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": "nexa-travel-mcp/hospital_search",
+      "description": "Find a few hospitals by a public name or city using Skillset MCP. Show source, dates and gaps. Use for discovery before resolving a single institution or campus.",
+      "url": "https://skills.nxlongevity.com/skills/hospital-search.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/hospital-search/SKILL.md"
+    },
+    {
+      "name": "specialty-search",
+      "title_zh": "按专科查医院",
+      "title_en": "Specialty Search",
+      "stage": "learn",
+      "version": "0.1.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": "nexa-travel-mcp/hospital_search",
+      "description": "Find hospitals listed under an explicitly requested specialty using Skillset MCP. Confirm supported categories and flag uncertain coverage without inferring treatment availability.",
+      "url": "https://skills.nxlongevity.com/skills/specialty-search.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/specialty-search/SKILL.md"
     },
     {
       "name": "tcm-wellness-destinations",
@@ -141,7 +186,7 @@
         "en"
       ],
       "mcp": null,
-      "description": "Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient's language using the shared glossary, keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.",
+      "description": "Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient's language while keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.",
       "url": "https://skills.nxlongevity.com/skills/medical-record-translation.html",
       "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-record-translation/SKILL.md"
     },
@@ -261,16 +306,16 @@
     },
     {
       "name": "doctor-matching",
-      "title_zh": "医生与方案匹配",
-      "title_en": "Doctor & Treatment Matching",
+      "title_zh": "候选医院与待确认事项",
+      "title_en": "Hospital Options and Open Questions",
       "stage": "match",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "languages": [
         "zh",
         "en"
       ],
       "mcp": null,
-      "description": "Shortlist candidate hospitals (and, from v0.2, doctors) for a patient from the verified knowledge base, ranked by condition fit, budget, timing, language and location, with reasons and sources. Use after needs assessment and record summary.",
+      "description": "Prepare a short, unranked set of hospital options and questions for a human coordinator using public directory filters. Use after a specialty is confirmed. Never select a doctor or treatment.",
       "url": "https://skills.nxlongevity.com/skills/doctor-matching.html",
       "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/doctor-matching/SKILL.md",
       "review_status": "pending",
@@ -530,6 +575,21 @@
       "reviewed_on": ""
     },
     {
+      "name": "medical-terminology",
+      "title_zh": "医疗专业术语库",
+      "title_en": "Medical Terminology Dictionary",
+      "stage": "cross-cutting",
+      "version": "1.3.0",
+      "languages": [
+        "zh",
+        "en"
+      ],
+      "mcp": null,
+      "description": "Look up one exact Chinese or English label for a hospital category or service in China using the approved Med123 dictionary, preserving the original and flagging anything uncertain for review.",
+      "url": "https://skills.nxlongevity.com/skills/medical-terminology.html",
+      "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/medical-terminology/SKILL.md"
+    },
+    {
       "name": "multilingual-communication",
       "title_zh": "多语言沟通",
       "title_en": "Multilingual Communication",
@@ -540,7 +600,7 @@
         "en"
       ],
       "mcp": null,
-      "description": "Translate and adapt medical-travel communication between Chinese and the patient's language using the shared glossary. Use for patient messages, hospital correspondence, appointment notes and interpreting scripts.",
+      "description": "Translate and adapt medical-travel communication between Chinese and the patient's language. Use for patient messages, hospital correspondence, appointment notes and interpreting scripts.",
       "url": "https://skills.nxlongevity.com/skills/multilingual-communication.html",
       "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/multilingual-communication/SKILL.md"
     },
@@ -555,7 +615,7 @@
         "en"
       ],
       "mcp": null,
-      "description": "Provide reviewed, reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules. Use when drafting messages to patients.",
+      "description": "Draft reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules. Use when drafting messages to patients.",
       "url": "https://skills.nxlongevity.com/skills/multilingual-scripts.html",
       "raw_url": "https://raw.githubusercontent.com/NEXALongevity/skillset/main/skills/multilingual-scripts/SKILL.md"
     },

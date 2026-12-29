@@ -1,8 +1,10 @@
 ---
 name: doctor-matching
-description: Shortlist candidate hospitals (and, from v0.2, doctors) for a patient from the verified knowledge base, ranked by condition fit, budget, timing, language and location, with reasons and sources. Use after needs assessment and record summary.
+description: >-
+  Prepare a short, unranked set of hospital options and questions for a human coordinator using
+  public directory filters. Use after a specialty is confirmed. Never select a doctor or treatment.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   stage: match
   owner: NEXA Longevity
   medical_review_required: true
@@ -13,71 +15,69 @@ metadata:
   author: NEXA Longevity
 ---
 
-# 医生与方案匹配 · Doctor & Treatment Matching
+# 候选医院与待确认事项 · Hospital Options and Open Questions
 
 ## 用途 · Purpose
 
-根据患者的需求档案和病历摘要，从本库知识库中筛出 3 至 5 家候选机构，逐一说明匹配理由、需要确认的问题和信息来源，帮助顾问在 48 小时内给出有依据的候选方案。v0.1 只匹配到医院层面；医生档案在 v0.2 加入后，再细化到专家。
+将已明确的专科和地点要求整理成最多三家医院的查询结果，供顾问逐项向院方确认。
 
-Shortlist 3-5 candidate hospitals from the knowledge base, each with reasons, open questions and sources. v0.1 matches at hospital level; doctor-level matching arrives with doctor profiles in v0.2.
+Prepare up to three directory results and a question list for a coordinator to verify with each hospital.
 
 ## 何时使用 · When to use
 
-- `needs-assessment` 标记为"适合推进"之后
-- 患者要求在几家医院之间比较时
-- 首选机构无法接收，需要替补候选时
+- 用户已明确院名、地点或专科，希望核对公开机构信息或接诊流程。
+  Use for public hospital information or intake questions with a known name, location or specialty.
+- 需要判断病情、选择专科、医生或治疗时，交由执业医生评估。不根据症状推定科室。
+  Leave clinical decisions to licensed clinicians. Never infer a specialty from symptoms.
 
 ## 输入 · Inputs
 
-| 字段 Field | 说明 Description | 必需 Required |
-|---|---|---|
-| needs_profile | `needs-assessment` 输出的需求档案 | 是 |
-| case_summary | `medical-record-summary` 输出的摘要 | 建议 |
-| preferences | 城市偏好、语言、是否需要国际部、预算上限 | 否 |
-| exclude | 已排除的机构 | 否 |
+| 字段 Field | 用途 Use |
+|---|---|
+| 院名、城市或一个已确认专科 / Name, city or one confirmed specialty | 检索条件 / Public filters |
+| 已选公开 ID / Selected public ID | 可选，查一家医院 / Optional single profile |
+| 语言服务、接诊安排等问题 / Language and intake questions | 留给顾问确认 / For the coordinator only |
+
+无需病历、身份或联系方式。旧流程中的 `needs_profile`、`case_summary` 不得传给目录。
+Do not request records or identifiers. Never forward a needs profile or case summary to directory tools.
 
 ## 步骤 · Steps
 
-1. **确定方向**：从需求档案取方向；跨方向时（如肿瘤合并心脏病）分别检索并标注。
-2. **建候选池**：调用 `hospital-lookup` 取该方向全部记录，去掉 exclude。
-3. **逐项打分**（每项 0 至 2 分，写明依据）：
-   - 专科匹配：`strengths` 或 `ranking.specialty` 是否覆盖患者的具体病种或诉求
-   - 公开排名：方向内排名前 3 得 2 分，4 至 10 得 1 分
-   - 国际化服务：有公开的国际医疗部得 2 分，有特需门诊得 1 分，未知 0 分
-   - 地理与交通：是否在患者偏好城市，或是否有直飞患者所在地的国际航班（不确定写"待确认"，给 0 分）
-   - 信息新鲜度：`verified_on` 在 12 个月内得 2 分，否则 0 分
-4. **排序**：按总分排序，取前 3 至 5 家；同分时优先排名更高者。
-5. **列出待确认问题**：每家机构需要向医院确认的事项，如是否接收外籍患者、等待时间、大致费用区间、语言支持。
-6. **给出下一步**：建议先向哪 1 至 2 家提交病历摘要，或安排远程会诊。
+1. 按院名或城市用 `hospital-search`，按明确专科用 `specialty-search`。只对选定的公开 ID 用
+   `hospital-profile`。名称或院区有歧义先请用户确认。
+   Route by name or city, confirmed specialty, or one selected ID respectively. Resolve ambiguous campuses first.
+2. 仅由所选 Skill 调用 Skillset MCP `hospital_search`。先查 `tools/list`，确认支持
+   `catalog: "med123"` 且用户已授权。权限不足、调用失败或来源不符时，说明不可用并停止。
+   Require explicit catalog support and authorization. Stop on missing access, failure or unexpected sources.
+   另查旧目录须单独同意并标明来源。A separate legacy reference search requires separate consent and attribution.
+3. 一次最多三条，仅合并同源同 ID 且一致的重复项。无结果就报告本次未命中，不补足数量、不推断接诊状况。
+   Limit searches to three. Collapse consistent duplicates from the same source and ID. Leave empty results empty.
+4. 核对来源、日期、可信度和时效。缺失、过期、冲突的信息标为待核实。将接诊范围、等候时间、语言与费用
+   留作院方书面确认的问题。Check evidence and dates. Flag gaps, expiry and conflicts. Ask the hospital to
+   confirm intake, waiting time, language support and charges in writing.
+5. 顾问复核后再对外提供结果。披露已知合作关系，不因付费关系调整名单。
+   Require human review before sharing. Disclose known relationships and keep payment out of selection.
 
 ## 输出格式 · Output format
 
 ```
-【匹配结果 / Shortlist】基于本库 v0.1 数据（<方向>，共 <n> 家候选）
-
-| 顺序 | 医院 | 城市 | 得分 | 匹配理由 | 来源与核实日期 |
-
-【逐家说明 / Notes】
-1. <医院>
-   - 匹配点：…
-   - 待确认：…
-
-【下一步 / Next step】…
-
-【说明】打分规则见本 Skill，排名引自公开名单，仅作初筛参考，不代表疗效比较。
-<标准医学声明>
+条件和来源 / Filters and source · 状态 / Status
+医院 / Hospital | 城市 / City | 目录标签 / Tags | 来源 / source_url | 核实 / verified_on | 有效至 / valid_until
+可信度 / confidence · 时效 / freshness · 院方待确认 / Questions for the hospital
+顾问复核事项 / Coordinator review · 已知合作关系 / Known affiliations
 ```
 
 ## 边界与禁止事项 · Boundaries
 
-- 候选只能来自知识库；库里没有合适机构时如实说明，不凭记忆补充。
-- 不比较疗效、不承诺能约到专家或某个时间、不报具体价格。
-- 不根据机构是否付费合作调整排序；若存在合作关系，须在输出中如实披露。
-- 匹配结果须经顾问复核后才发给患者。
+- 不评分、不推荐具体医生、医院或治疗，不承诺疗效、价格、档期或接诊。不自动联系医院或发送病历。
+  No scoring, recommendations, guarantees, outreach or record transfer.
+- 不直连 API、Provider 或本地数据，不批量查询、翻页或留存目录。证照路径仅用 `verification_guide` 指引。
+  No direct API, Provider or local data access, bulk queries, paging or storage. Licence guidance only.
 
 ## 医学声明 · Disclaimer
 
-本结果为服务初筛，不构成就医推荐或医疗建议，最终方案以执业医生评估为准。This is a service shortlist, not a medical recommendation.
+这是服务协调清单。目录信息不能判断个体医疗适用性，医疗决定由执业医生作出。
+For coordination only. Directory listings do not establish suitability. Medical decisions belong to clinicians.
 
 ---
 © NEXA Longevity · CC BY 4.0 · https://skills.nxlongevity.com

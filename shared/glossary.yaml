@@ -1,6 +1,8 @@
 # 医学术语表 v0.1 · Medical Glossary v0.1
-# 全库共用。新增术语先加到这里，再在 Skill 中使用。
-# Shared by all Skills. Add a term here before using a new translation.
+# 旧版参考，未纳入 Med123 1.3.0 审核，不作为自动翻译或回退来源。
+# 中国医院分类、服务和专科称谓仅按 medical-terminology v1.3.0 中英词条核对。
+# Legacy reference only. Never use these entries as reviewed labels or a fallback.
+# Preserve official names. Keep unresolved terms in the original language for review.
 # © NEXA Longevity · CC BY 4.0
 
 hospital_system:
