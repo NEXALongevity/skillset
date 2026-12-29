@@ -25,7 +25,9 @@ OUT = ROOT / "docs"
 REPO = "https://github.com/NEXALongevity/skillset"
 RAW_REPO = "https://raw.githubusercontent.com/NEXALongevity/skillset/main"
 SITE_URL = "https://skills.nxlongevity.com"
-VERSION = "v0.2"
+# The catalog release and MCP server have independent version histories.
+VERSION = "v" + json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+MCP_VERSION = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))["version"]
 MCP_URL = "https://mcp.nxlongevity.com/mcp"
 
 STAGES = [
@@ -986,7 +988,8 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
             '<span id="lang-cur">中文</span><span class="caret" aria-hidden="true">▾</span></button>'
             f'<div class="lang-menu" id="lang-menu" role="listbox">{opts}</div></div>'
         )
-        i18n_script = f'<script src="{up}i18n.js"></script>'
+        version_query = f"?v={VERSION}" if canonical == f"{SITE_URL}/" else ""
+        i18n_script = f'<script src="{up}i18n.js{version_query}"></script>'
     canon_tag = f'\n<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -1261,7 +1264,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="pg rv" id="playground" data-endpoint="{MCP_URL}">
   <div id="mcp-pg" data-endpoint="{MCP_URL}">
     <div class="pg-head">
-      <div class="pg-title"><span class="dot"></span>Interactive Live Tools · 在线免费工具 · v0.3.0</div>
+      <div class="pg-title"><span class="dot"></span>Interactive Live Tools · 在线免费工具 · v{MCP_VERSION}</div>
       <div class="pg-tabs">
         <button type="button" class="on" data-tool="visa_entry_options">Visa Checker · 免签自查</button>
         <button type="button" data-tool="compare_quotes">Quote Compare · 报价对比</button>
@@ -1363,7 +1366,7 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" id="data" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv" data-i18n="data_kicker">Verified knowledge base &amp; governance</div>
 <h2 class="title rv" data-i18n="data_title">只收录有出处的数据。</h2>
-<p class="sub rv" style="margin-bottom:20px" data-i18n="data_sub">{VERSION} 共八大卓越专科 {total} 条医院记录（{len(ids)} 家医院 · {len(cities)} 座城市），全部来自复旦版 2023 专科声誉排行榜与国家中医药管理局 2025 官方双中心名单；直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。</p>
+<p class="sub rv" style="margin-bottom:20px" data-i18n="data_sub">公开知识库涵盖八大卓越专科 {total} 条医院记录（{len(ids)} 家医院 · {len(cities)} 座城市），全部来自复旦版 2023 专科声誉排行榜与国家中医药管理局 2025 官方双中心名单；直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。</p>
 
 <details class="fold rv"><summary><span data-i18n="data_fold_summary">展开八大卓越专科 {len(ids)} 家医院明细与城市分布图表</span></summary>
 <div class="fold-body">
@@ -1373,7 +1376,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="src">来源：<a href="https://www.fdygs.com/news2023-1.aspx">复旦版 2023 年度中国医院专科声誉排行榜</a> · <a href="http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html">国家中医药管理局 2025 首批 11 家双中心名单</a> · 核实截至 2026-12-04 · 仅作公开参考，不代表临床推荐。</div></div>
 </div></div></details>
 
-<details class="fold rv" id="roadmap"><summary><span data-i18n="road_fold_summary">查看医学边界原则与 v0.1–v0.3 演进路线图</span></summary>
+<details class="fold rv" id="roadmap"><summary><span data-i18n="road_fold_summary">查看医学边界原则与产品路线图</span></summary>
 <div class="fold-body">
 <div class="prin">
 <div><div class="k">01 / SOURCED</div><h4>来源可溯</h4><p>医院与政策信息只用官方公开资料，逐条标注来源与核实日期。</p></div>
@@ -1385,8 +1388,8 @@ def index_page(skills, by_dir, cities, ids):
 <div class="ver"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
 <li>8 个 P0 Skills</li><li>6 个方向 60 条医院记录，全部注明来源</li><li>医学术语表、开发规范与自动校验</li></ul></div>
 <div class="ver now"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
-<li>{len(skills)} 个 Skills + 交互式旅程回放</li><li>八大卓越专科（含中医整合 + 阶段重点血液病）{total} 条核实记录</li><li>3 个实时 MCP + 在线 Playground + 轻量注册 Key 与 KV 统计</li><li>5 语种切换（含阿语 RTL）+ 16 国就医指南 + 零安装模板</li></ul></div>
-<div class="ver"><span class="v">v0.3</span><span class="st" style="color:var(--muted)">Next</span><ul>
+<li>{len(skills)} 个 Skills + 交互式旅程回放</li><li>八大卓越专科（含中医整合 + 阶段重点血液病）{total} 条核实记录</li><li>11 个 MCP 工具 + 在线 Playground + 轻量注册 Key 与 KV 统计</li><li>5 语种切换（含阿语 RTL）+ 16 国就医指南 + 零安装模板</li></ul></div>
+<div class="ver"><span class="v">下一步</span><span class="st" style="color:var(--muted)">Next</span><ul>
 <li>医疗类 Skills 医学审核与 NEXA Care 医生目录 MCP 对接</li><li>第 8 卓越专科席位按阶段轮换推广 + 脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>2027 签证续期自动监测 + 更多周边及友好国家指南</li></ul></div>
 </div></div></details>
 </div></section>
@@ -1531,7 +1534,7 @@ def write_machine_files(skills, by_dir, ids):
     mcp_card = {
         "name": "nexa-medical-travel-mcp",
         "display_name": "NEXA Medical Travel MCP",
-        "version": "0.3.0",
+        "version": MCP_VERSION,
         "description": "Free, read-only MCP server for cross-border medical travel to China: visa & entry policy, cost checklists & quote comparison, official credential verification channels, hospital/doctor directory, and zero-PII NEXA Care consultation links.",
         "provider": {"name": "NEXA Longevity", "url": "https://nxlongevity.com"},
         "transport": "streamable-http",
@@ -1572,7 +1575,7 @@ def write_machine_files(skills, by_dir, ids):
     llms = [
         "# NEXA Medical Travel Skills",
         "",
-        "> Open-source AI Skills (CC BY 4.0) and free read-only MCP infrastructure (v0.3.0, 11 tools) for cross-border medical travel to China, maintained by NEXA Longevity.",
+        f"> Open-source AI Skills (CC BY 4.0) and free read-only MCP infrastructure (v{MCP_VERSION}, 11 tools) for cross-border medical travel to China, maintained by NEXA Longevity.",
         "",
         "## Core Boundaries",
         "- Information and workflow support ONLY. Never diagnose, prescribe, or recommend treatments. Always defer medical decisions to a licensed physician.",
@@ -1582,7 +1585,7 @@ def write_machine_files(skills, by_dir, ids):
         "## Machine-Readable Endpoints",
         f"- Full catalog for LLMs: {SITE_URL}/llms-full.txt",
         f"- Skills JSON manifest: {SITE_URL}/skills.json",
-        f"- MCP discovery card (v0.3.0, 11 tools): {SITE_URL}/.well-known/mcp.json",
+        f"- MCP discovery card (v{MCP_VERSION}, 11 tools): {SITE_URL}/.well-known/mcp.json",
         f"- Live MCP endpoint (Streamable HTTP, no auth; optional Bearer key): {MCP_URL}",
         "- OpenAPI 3.1 REST bridge (Coze / Dify / n8n / REST clients): https://mcp.nxlongevity.com/openapi.json",
         f"- MCP Terms of Use (for NEXA Care directory results): {REPO}/blob/main/mcp/TERMS.md",
@@ -1613,7 +1616,7 @@ def write_machine_files(skills, by_dir, ids):
         f"## 8 Centers of Excellence Hospital Directories ({len(active_dirs)})",
     ] + [f"- {en} ({zh}){' [Featured Spotlight]' if key == SPOTLIGHT_DIRECTION else ''}: {SITE_URL}/specialties/{key}.html" for key, zh, en, _ in active_dirs] + [
         "",
-        "## Live MCP Tools (v0.3.0 · 11 tools across 4 routes)",
+        f"## Live MCP Tools (v{MCP_VERSION} · 11 tools across 4 routes)",
         f"Endpoint: `{MCP_URL}` (routes: `/mcp`, `/mcp/visa`, `/mcp/cost`, `/mcp/credentials`, `/mcp/directory`; POST JSON-RPC 2.0, `Accept: application/json, text/event-stream`, no auth; optional `Authorization: Bearer <key>`)",
         "- `visa_entry_options(nationality, stay_days?, entry_date?, purpose?, passport_type?, destination_province?, onward_ticket?)`",
         "- `visa_policy_sources()`",
@@ -1998,7 +2001,8 @@ def partner_page(skill_count):
 def main():
     skills = load_skills()
     translations = {
-        lang: {key: label.replace("{skill_count}", str(len(skills))) for key, label in labels.items()}
+        lang: {key: label.replace("{skill_count}", str(len(skills))).replace("{version}", VERSION)
+               for key, label in labels.items()}
         for lang, labels in UI_I18N.items()
     }
     if OUT.exists():
