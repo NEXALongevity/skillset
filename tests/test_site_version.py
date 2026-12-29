@@ -1,23 +1,45 @@
-"""Keep translated release labels in sync with the catalog manifest."""
+"""Keep release metadata in the catalog and roadmap, separate from homepage copy."""
+import hashlib
 import json
+import re
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
 
 
 class SiteVersionTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.home = (DOCS / "index.html").read_text(encoding="utf-8")
+        cls.js = (DOCS / "i18n.js").read_text(encoding="utf-8")
+
     def test_published_labels(self):
         release = "v" + json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
-        docs = ROOT / "docs"
-        home = (docs / "index.html").read_text(encoding="utf-8")
-        catalog = json.loads((docs / "skills.json").read_text(encoding="utf-8"))
+        catalog = json.loads((DOCS / "skills.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["version"], release)
-        self.assertIn(f'<span class="v">{release}</span><span class="st">● Live', home)
-        self.assertIn(f'i18n.js?v={release}', home)
-        js = (docs / "i18n.js").read_text(encoding="utf-8")
-        translations = json.loads(js.removeprefix("window.NEXA_I18N=").strip().removesuffix(";"))
-        self.assertIn(f'data-i18n="hero_eyebrow">{translations["zh"]["hero_eyebrow"]}</span>', home)
-        for lang, labels in translations.items():
+        self.assertIn(f'<span class="v">{release}</span><span class="st">● Live', self.home)
+
+    def test_homepage_assets_follow_content(self):
+        css = (DOCS / "style.css").read_text(encoding="utf-8")
+        asset_id = hashlib.sha256((css + self.js).encode()).hexdigest()[:12]
+        for asset in ("style.css", "i18n.js"):
+            self.assertIn(f'"{asset}?v={asset_id}"', self.home)
+
+    def test_homepage_copy(self):
+        hero = self.home.split('<section class="hero">', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(hero.count("<p "), 1)
+        self.assertNotIn("Open-source Skills &amp; live MCP infrastructure", hero)
+        self.assertNotRegex(self.home.split("<footer>", 1)[0], r"(?i)<br\b")
+        self.assertNotRegex(hero, r"\bv\d+\.\d+")
+        translations = json.loads(self.js.removeprefix("window.NEXA_I18N=").strip().removesuffix(";"))
+        self.assertIn(f'data-i18n="hero_eyebrow">{translations["zh"]["hero_eyebrow"]}</span>', hero)
+        keys = set(re.findall(r'data-i18n="([^"]+)"', self.home))
+        for lang in ("zh", "en", "ar", "ru", "es"):
             with self.subTest(lang=lang):
-                self.assertIn(release, labels["hero_eyebrow"].split())
+                labels = translations[lang]
+                self.assertFalse(keys.difference(labels))
+                for key in keys:
+                    if key.startswith("hero_") or key == "pg_title":
+                        self.assertNotRegex(labels[key], r"(?i)\bv\d+\.\d+|\{version\}|<br\b|[\r\n]")

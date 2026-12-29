@@ -6,6 +6,7 @@ Requires: pyyaml, markdown
 """
 import collections
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -132,36 +133,45 @@ a{color:inherit}
 @media(max-width:760px){.nav nav a:not(.gh){display:none}}
 
 /* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
-#ribbons{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+.hero{position:relative;display:flex;align-items:center;padding:clamp(104px,10vw,152px) 0 clamp(40px,5vw,76px);overflow:hidden}
+#ribbons{position:absolute;inset:0;width:100%;height:100%;opacity:.56}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%,#000 30%,transparent 80%)}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:200px;background:linear-gradient(transparent,var(--bg))}
 .hero .wrap{position:relative;z-index:2;width:100%}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font:12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.06);padding:8px 14px;border-radius:999px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:pulse 2s infinite}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:12px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.hero h1{font-size:clamp(40px,7.2vw,92px);line-height:1.02;letter-spacing:-.035em;margin:28px 0 24px;font-weight:700}
-.hero h1 .zh{display:block;font-size:.5em;letter-spacing:.02em;font-weight:600;margin-top:18px;color:var(--fg)}
-.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:640px;margin:0}
+.hero h1{font-size:clamp(36px,7vw,88px);line-height:1.09;letter-spacing:-.035em;margin:22px 0;font-weight:700}
+.hero h1,h2.title,.band h2,.stat span{text-wrap:balance}
+.hero h1:lang(zh),.hero h1:lang(ar){line-height:1.25;letter-spacing:normal}
+.hero h1,h2.title,.stat,.card .go,.pg-vis{overflow-wrap:anywhere}
+.hero p,.block p,.dir ol li,footer .disc{text-wrap:pretty}
+.block[id],#trace,#playground,#roadmap{scroll-margin-top:80px}
+.lead{font-size:clamp(16px,1.6vw,19px);color:#b1bccf;margin:0}
 .lead b{color:var(--fg);font-weight:600}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.cta .btn{justify-content:center;text-align:center;text-wrap:balance}
+@media(max-width:760px){
+  .cta{display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px}
+  .cta .btn{padding:11px 14px}
+}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s}
 .btn.primary{background:var(--grad);color:#05070d;box-shadow:0 10px 40px -10px rgba(46,230,200,.5)}
 .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(46,230,200,.7)}
 .btn.ghost{border:1px solid var(--panel-b);background:var(--panel)}
 .btn.ghost:hover{border-color:rgba(255,255,255,.25)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:72px;max-width:780px;background:var(--panel-b);border:1px solid var(--panel-b);border-radius:16px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:clamp(32px,4vw,56px);background:var(--panel-b);border:1px solid var(--panel-b);border-radius:16px;overflow:hidden}
 .stat{background:rgba(5,7,13,.75);padding:20px 22px;backdrop-filter:blur(6px)}
-.stat b{display:block;font:600 34px/1 var(--mono);letter-spacing:-.02em}
-.stat span{font-size:13px;color:var(--muted)}
-@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat b{display:block;font:600 clamp(26px,3vw,34px)/1.2 var(--mono);letter-spacing:-.02em}
+.stat span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:14px}}
 
 /* sections */
-section.block{padding:120px 0;position:relative}
-.kicker{font:12px/1 var(--mono);letter-spacing:.16em;color:var(--teal);text-transform:uppercase;margin-bottom:18px}
+section.block{padding:clamp(40px,5vw,76px) 0;position:relative}
+.kicker{font:12px/1.5 var(--mono);letter-spacing:.16em;color:var(--teal);text-transform:uppercase;margin-bottom:18px}
 .kicker::before{content:"// ";color:var(--dim)}
 h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em;margin:0 0 18px;font-weight:700}
-.sub{color:var(--muted);max-width:640px;margin:0 0 56px;font-size:17px}
+.sub{color:var(--muted);margin:0 0 clamp(24px,3vw,40px);font-size:17px}
 
 /* pipeline */
 .pipe{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
@@ -190,8 +200,8 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .tag{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--panel-b);padding:4px 8px;border-radius:6px}
 .card h3{margin:0 0 4px;font-size:19px}
 .card .en{font:12px var(--mono);color:var(--dim);margin-bottom:12px}
-.card p{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.65;max-height:calc(1.65em*4);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.card .go{margin-top:auto;font:12px var(--mono);color:var(--teal)}
+.card p{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.65}
+.card .go{direction:ltr;margin-top:auto;font:12px var(--mono);color:var(--teal)}
 
 /* terminal */
 .split{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
@@ -200,7 +210,7 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .term .bar{display:flex;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--panel-b);background:rgba(255,255,255,.02)}
 .term .bar i{width:11px;height:11px;border-radius:50%;background:#2a3244}
 .term .bar span{margin-left:10px;color:var(--dim);font-size:12px}
-.term pre{margin:0;padding:22px 22px 26px;overflow-x:auto;white-space:pre}
+.term pre{margin:0;padding:22px 22px 26px;direction:ltr;white-space:pre-wrap;overflow-wrap:anywhere}
 .c-dim{color:var(--dim)}.c-t{color:var(--teal)}.c-b{color:var(--blue)}.c-v{color:var(--violet)}.c-p{color:var(--pink)}.c-w{color:var(--fg)}
 .cursor{display:inline-block;width:8px;height:16px;background:var(--teal);vertical-align:-3px;animation:pulse 1s steps(1) infinite}
 .steps{list-style:none;padding:0;margin:0;counter-reset:s}
@@ -212,13 +222,13 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 /* data */
 .data{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
 @media(max-width:900px){.data{grid-template-columns:1fr}}
-.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.dirs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px}
 .dir{padding:20px;border-radius:16px;background:var(--panel);border:1px solid var(--panel-b)}
 .dir .top{display:flex;justify-content:space-between;align-items:baseline}
 .dir h4{margin:0;font-size:17px}.dir .n{font:600 26px var(--mono)}
 .dir .en{font:11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
 .dir ol{margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
-.dir ol li{display:flex;gap:10px;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dir ol li{display:flex;gap:10px;padding:3px 0;text-spacing-trim:space-all}
 .dir ol li span{font-family:var(--mono);color:var(--dim);width:18px;flex:none}
 .dir details{margin-top:6px;font-size:13px;color:var(--muted)}
 .dir summary{cursor:pointer;font:12px var(--mono);color:var(--teal);list-style:none}
@@ -245,7 +255,7 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .road{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:760px){.road{grid-template-columns:1fr}}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.filters button{font:12px var(--mono);letter-spacing:.06em;color:var(--muted);background:var(--panel);border:1px solid var(--panel-b);padding:8px 14px;border-radius:999px;cursor:pointer}
+.filters button{font:12px var(--mono);letter-spacing:.03em;color:var(--muted);background:var(--panel);border:1px solid var(--panel-b);padding:8px 12px;border-radius:999px;cursor:pointer}
 .filters button.on,.filters button:hover{color:var(--fg);border-color:var(--teal)}
 .card.hide{display:none}
 .badge{font:10px var(--mono);letter-spacing:.1em;color:#05070d;background:var(--grad);padding:3px 7px;border-radius:6px;margin-left:6px}
@@ -254,7 +264,7 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .mcp{padding:26px;border-radius:20px;background:var(--panel);border:1px solid var(--panel-b);display:flex;flex-direction:column;min-width:0}
 .mcp .k{font:11px var(--mono);letter-spacing:.12em;color:var(--teal)}
 .mcp h4{margin:10px 0 6px;font-size:20px}.mcp p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 14px;flex:1}
-.mcp code{display:block;font:12px var(--mono);color:var(--fg);background:#070b14;border:1px solid var(--panel-b);border-radius:10px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.mcp code{display:block;font:12px var(--mono);color:var(--fg);background:#070b14;border:1px solid var(--panel-b);border-radius:10px;padding:10px 12px}
 .mcp ul{margin:0 0 14px;padding:0;list-style:none;font:12.5px var(--mono);color:var(--muted)}.mcp li{padding:3px 0}.mcp li::before{content:"→ ";color:var(--violet)}
 .road.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.road.three{grid-template-columns:1fr}}
 .ver{padding:30px;border-radius:20px;border:1px solid var(--panel-b);background:var(--panel)}
@@ -266,14 +276,15 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 
 /* cta band + footer */
 .band{margin:0 auto;padding:72px 48px;border-radius:28px;text-align:center;position:relative;overflow:hidden;border:1px solid var(--panel-b);background:radial-gradient(800px 300px at 50% 0%,rgba(61,139,255,.25),transparent),radial-gradient(600px 300px at 80% 100%,rgba(155,123,255,.2),transparent),var(--bg2)}
-.band h2{font-size:clamp(28px,4vw,46px);margin:0 0 14px;letter-spacing:-.02em}
-.band p{color:var(--muted);margin:0 auto 32px;max-width:560px}
+.band h2{line-height:1.2;font-size:clamp(28px,4vw,46px);margin:0 0 14px;letter-spacing:-.02em}
+.band p{color:var(--muted);margin:0 auto 28px}
+.band p:last-child{margin-bottom:0}
 .band .cta{justify-content:center;margin:0}
 @media(max-width:600px){.band{padding:48px 20px}}
 footer{padding:64px 0 48px;color:var(--dim);font-size:13px}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--panel-b);padding-top:32px}
 footer a{color:var(--muted)}
-.disc{max-width:620px;line-height:1.7}
+.disc{flex:1 1 420px;line-height:1.7}
 
 /* reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
@@ -316,8 +327,8 @@ footer a{color:var(--muted)}
 
 /* AI-Native additions */
 .agent-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:22px;font:12px var(--mono);color:var(--muted)}
-.agent-bar .lbl{color:var(--dim);letter-spacing:.08em;text-transform:uppercase}
-.agent-bar a{text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid var(--panel-b);background:rgba(255,255,255,.025);color:var(--teal);transition:border-color .2s}
+.agent-bar .lbl{color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.agent-bar a{direction:ltr;text-decoration:none;padding:4px 10px;border-radius:8px;border:1px solid var(--panel-b);background:rgba(255,255,255,.025);color:var(--teal);transition:border-color .2s}
 .agent-bar a:hover{border-color:var(--teal)}
 .rbadge{display:inline-flex;align-items:center;gap:5px;font:10.5px var(--mono);padding:3px 7px;border-radius:6px;letter-spacing:.04em}
 .rbadge.pend{color:#ffb86b;border:1px solid rgba(255,184,107,.28);background:rgba(255,184,107,.07)}
@@ -346,6 +357,7 @@ footer a{color:var(--muted)}
 .pg-field textarea{min-height:142px;resize:vertical;line-height:1.5;font-size:12px}
 .pg-field input:focus,.pg-field select:focus,.pg-field textarea:focus{border-color:var(--teal)}
 .pg-field select option{background:#0a0f1c;color:var(--fg)}
+#pg-fields>.pg-field+.pg-row{margin-top:10px}
 .pg-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pg-presets{display:flex;flex-wrap:wrap;gap:6px}
 .pg-presets button{font:11.5px var(--mono);color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--panel-b);padding:4px 9px;border-radius:999px;cursor:pointer}
@@ -355,7 +367,7 @@ footer a{color:var(--muted)}
 .pg-pill{padding:3px 9px;border-radius:999px;border:1px solid var(--panel-b);font:11.5px var(--mono)}
 .pg-pill.ok{color:var(--teal);border-color:rgba(46,230,200,.35);background:rgba(46,230,200,.08)}
 .pg-pill.err{color:var(--pink);border-color:rgba(255,122,198,.35);background:rgba(255,122,198,.08)}
-.pg-pre{margin:0;padding:14px;border-radius:12px;background:#05070d;border:1px solid var(--panel-b);font:12.5px/1.65 var(--mono);color:#cfd6e6;overflow:auto;max-height:380px;white-space:pre-wrap;word-break:break-word}
+.pg-pre{margin:0;padding:14px;border-radius:12px;background:#05070d;border:1px solid var(--panel-b);font:12.5px/1.65 var(--mono);color:#cfd6e6;overflow:auto;max-height:380px;white-space:pre-wrap}
 .pg-vis{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow:auto;padding-right:2px}
 .v-sum{padding:12px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.35);background:rgba(46,230,200,.06);font-size:14px;line-height:1.55}
 .v-sum b{color:var(--teal)}
@@ -385,7 +397,9 @@ footer a{color:var(--muted)}
 @media(max-width:900px){.install-grid{grid-template-columns:1fr}}
 .install-box{padding:14px 16px;border-radius:14px;border:1px solid var(--panel-b);background:#070b14;display:flex;flex-direction:column;gap:8px}
 .install-box .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.06em}
-.install-box code{font:12px/1.5 var(--mono);color:#dce3f2;word-break:break-all;background:#05070d;padding:8px 10px;border-radius:8px;border:1px solid var(--panel-b)}
+.install-box .copy-btn{flex:none}
+.install-box code{font:12px/1.5 var(--mono);color:#dce3f2;background:#05070d;padding:8px 10px;border-radius:8px;border:1px solid var(--panel-b)}
+.mcp code,.install-box code,.tr-box pre,.pg-pre{direction:ltr;overflow-wrap:anywhere}
 .pg-view-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .pg-view-tabs button{font:11.5px var(--mono);color:var(--dim);background:transparent;border:0;padding:4px 8px;cursor:pointer;border-radius:6px}
 .pg-view-tabs button.on{color:var(--fg);background:rgba(255,255,255,.07)}
@@ -475,7 +489,7 @@ html[dir="rtl"] .pg-in{border-right:0;border-left:1px solid var(--panel-b)}
 @media(max-width:700px){.tr-grid{grid-template-columns:1fr}}
 .tr-box{background:#05070d;border:1px solid var(--panel-b);border-radius:12px;padding:12px 14px;min-width:0}
 .tr-box .lbl{font:11px var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
-.tr-box pre{margin:0;font:12px/1.6 var(--mono);color:#cfd6e6;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.tr-box pre{margin:0;font:12px/1.6 var(--mono);color:#cfd6e6;white-space:pre-wrap;max-height:240px;overflow:auto}
 .tr-guard{padding:11px 14px;border-radius:12px;border:1px solid rgba(46,230,200,.3);background:rgba(46,230,200,.06);font:12.5px var(--mono);color:var(--teal);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tr-ctrl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
@@ -496,6 +510,12 @@ html[lang="es"] details.fold>summary::after{content:"+ Ver más"}
 html[lang="es"] details.fold[open]>summary::after{content:"− Ocultar"}
 details.fold[open]>summary{border-bottom:1px solid var(--panel-b)}
 details.fold>.fold-body{padding:20px 22px}
+@media(max-width:520px){
+  details.fold>summary,details.fold>.fold-body{padding:16px}
+  html[lang] details.fold>summary::after{content:"+";font-size:18px}
+  html[lang] details.fold[open]>summary::after{content:"−"}
+  .pg-row{grid-template-columns:1fr}
+}
 """
 
 JS = r"""
@@ -969,7 +989,8 @@ CF_WEB_ANALYTICS = (
 )
 
 
-def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=None):
+def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=None, asset_id=None):
+    version_query = f"?v={asset_id}" if asset_id else ""
     up = "../" * depth
     lang_sw = ""
     i18n_script = ""
@@ -988,7 +1009,6 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
             '<span id="lang-cur">中文</span><span class="caret" aria-hidden="true">▾</span></button>'
             f'<div class="lang-menu" id="lang-menu" role="listbox">{opts}</div></div>'
         )
-        version_query = f"?v={VERSION}" if canonical == f"{SITE_URL}/" else ""
         i18n_script = f'<script src="{up}i18n.js{version_query}"></script>'
     canon_tag = f'\n<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
@@ -1002,7 +1022,7 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
 <meta name="theme-color" content="#05070d">
 <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css">{ld_tag}</head><body>{SVG_DEFS}
+<link rel="stylesheet" href="{up}style.css{version_query}">{ld_tag}</head><body>{SVG_DEFS}
 <header class="nav"><div class="wrap">
 <a class="logo" href="{up}index.html">{LOGO_MARK_SVG}<span class="logo-text"><span class="logo-word">NEXA</span><span class="logo-pill">SKILLS</span></span></a>
 <nav><a href="{up}index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="{up}index.html#skills" data-i18n="nav_skills">Skills</a><a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a><a href="{up}specialties/index.html" data-i18n="nav_centers">卓越专科</a><a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a><a href="{up}status.html" data-i18n="nav_status">状态</a>{lang_sw}
@@ -1116,7 +1136,7 @@ def skill_page(s):
     return shell(f'{s["zh"]} · {s["en"]} | NEXA Skills', s["desc"], body, 1)
 
 
-def index_page(skills, by_dir, cities, ids):
+def index_page(skills, by_dir, cities, ids, asset_id):
     total = sum(len(v) for v in by_dir.values())
     by_stage = collections.defaultdict(list)
     for s in skills:
@@ -1189,12 +1209,10 @@ def index_page(skills, by_dir, cities, ids):
 
     body = f"""
 <section class="hero"><canvas id="ribbons" aria-hidden="true"></canvas><div class="wrap">
-<span class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">AI-Native 开源基础设施 · {VERSION} live</span></span>
-<h1><span class="grad" data-i18n="hero_h1_top">AI Skills</span> <span data-i18n="hero_h1_mid">for<br>medical travel to China.</span><span class="zh" data-i18n="hero_h1_sub">跨境医疗旅游 Skills 库</span></h1>
+<span class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">AI-Native 开源基础设施</span></span>
+<h1><span class="grad" data-i18n="hero_h1_top">跨境就医</span> <span data-i18n="hero_h1_mid">AI Skills 库</span></h1>
 <p class="lead" data-i18n="hero_lead">把中国顶尖医疗资源，变成任何 AI 都能调用的专业能力。从病情评估、医院匹配到签证行程，每一步都有统一、可溯源、守医学边界的标准流程。</p>
-<p class="lead" style="margin-top:10px;font-size:15px">Open-source Skills &amp; live MCP infrastructure · 中文 · English · العربية · Русский · Español</p>
-<div class="cta"><a class="btn primary" href="#playground" data-i18n="hero_cta_pg">⚡ 在线试用 MCP Playground →</a><a class="btn ghost" href="#skills" data-i18n="hero_cta_skills">浏览 {len(skills)} 个 Skills</a><a class="btn ghost" href="guides/index.html" data-i18n="hero_cta_guides">🌍 全球 16 国就医指南</a></div>
-<div class="agent-bar"><span class="lbl">Agent-Readable Endpoints</span><a href="llms.txt">/llms.txt</a><a href="llms-full.txt">/llms-full.txt</a><a href="skills.json">/skills.json</a><a href=".well-known/mcp.json">/.well-known/mcp.json</a><a href="guides/index.html">/guides</a><a href="status.html">/status</a></div>
+<div class="cta"><a class="btn primary" href="#playground" data-i18n="hero_cta_pg">在线试用 MCP Playground →</a><a class="btn ghost" href="#skills" data-i18n="hero_cta_skills">浏览 {len(skills)} 个 Skills</a><a class="btn ghost" href="guides/index.html" data-i18n="hero_cta_guides">全球 16 国就医指南</a></div>
 <div class="stats">
 <div class="stat"><b class="grad">{len(skills)}</b><span data-i18n="stat_skills">个工作流</span></div>
 <div class="stat"><b>{len(ids)}</b><span data-i18n="stat_hosp">家医院 · {len(cities)} 座城市</span></div>
@@ -1264,13 +1282,13 @@ def index_page(skills, by_dir, cities, ids):
 <div class="pg rv" id="playground" data-endpoint="{MCP_URL}">
   <div id="mcp-pg" data-endpoint="{MCP_URL}">
     <div class="pg-head">
-      <div class="pg-title"><span class="dot"></span>Interactive Live Tools · 在线免费工具 · v{MCP_VERSION}</div>
+      <div class="pg-title"><span class="dot"></span><span data-i18n="pg_title">在线试用 MCP 工具</span></div>
       <div class="pg-tabs">
-        <button type="button" class="on" data-tool="visa_entry_options">Visa Checker · 免签自查</button>
-        <button type="button" data-tool="compare_quotes">Quote Compare · 报价对比</button>
-        <button type="button" data-tool="cost_checklist">Cost Checklist · 费用清单</button>
-        <button type="button" data-tool="hospital_search">Hospitals · 医院检索</button>
-        <button type="button" data-tool="credential_lookup">Credentials · 资质核验</button>
+        <button type="button" class="on" data-tool="visa_entry_options" data-i18n="pg_visa">免签自查</button>
+        <button type="button" data-tool="compare_quotes" data-i18n="pg_compare">报价对比</button>
+        <button type="button" data-tool="cost_checklist" data-i18n="pg_cost">费用清单</button>
+        <button type="button" data-tool="hospital_search" data-i18n="pg_hospitals">医院检索</button>
+        <button type="button" data-tool="credential_lookup" data-i18n="pg_credentials">资质核验</button>
       </div>
     </div>
     <div class="pg-body">
@@ -1317,7 +1335,9 @@ def index_page(skills, by_dir, cities, ids):
   </div>
 </div>
 
-<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情（/visa · /cost · /credentials · /directory）</span></summary>
+<div class="agent-bar"><span class="lbl" data-i18n="agent_links">AI Agent 接入链接</span><a href="llms.txt">/llms.txt</a><a href="llms-full.txt">/llms-full.txt</a><a href="skills.json">/skills.json</a><a href=".well-known/mcp.json">/.well-known/mcp.json</a><a href="guides/index.html">/guides</a><a href="status.html">/status</a></div>
+
+<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情</span></summary>
 <div class="fold-body">
 <div class="mcps" style="margin-top:0">
 <div class="mcp"><div class="k">/mcp/visa</div><h4 data-i18n="mcp_visa_title">签证与入境政策查询</h4>
@@ -1398,7 +1418,7 @@ def index_page(skills, by_dir, cities, ids):
 <h2 data-i18n="cta_title">一起定义跨境医疗的标准</h2>
 <p data-i18n="cta_sub">欢迎医生、医疗机构、跨境医疗从业者和开发者参与贡献。每一个 Skill，都让下一位国际患者少走一段弯路。</p>
 <div class="cta"><a class="btn primary" href="partner.html" data-i18n="cta_partner_btn">申请机构注册 MCP Key →</a><a class="btn ghost" href="{REPO}" data-i18n="cta_contrib">参与贡献 Contribute →</a><a class="btn ghost" href="{LINKEDIN_URL}" data-i18n="cta_li">LinkedIn 官方主页</a></div>
-<p style="margin-top:18px;font-size:13px;color:var(--dim)" data-i18n="cta_community_note">海外社群：GitHub Discussions · NEXA LinkedIn · 国内微信交流群筹建中</p>
+<p style="margin-top:18px;font-size:13px" data-i18n="cta_community_note">海外社群：GitHub Discussions · NEXA LinkedIn · 国内微信交流群筹建中</p>
 </div></div></section>
 """
     home_ld = {
@@ -1422,7 +1442,7 @@ def index_page(skills, by_dir, cities, ids):
         ],
     }
     return shell("NEXA Skills · 跨境医疗旅游 Skills 库 | AI Skills for medical travel to China",
-                 "Open-source AI Skills & live MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", body, 0, canonical=f"{SITE_URL}/", json_ld=home_ld)
+                 "Open-source AI Skills & live MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", body, 0, canonical=f"{SITE_URL}/", json_ld=home_ld, asset_id=asset_id)
 
 
 def status_page(skills, by_dir, ids):
@@ -2001,7 +2021,7 @@ def partner_page(skill_count):
 def main():
     skills = load_skills()
     translations = {
-        lang: {key: label.replace("{skill_count}", str(len(skills))).replace("{version}", VERSION)
+        lang: {key: label.replace("{skill_count}", str(len(skills)))
                for key, label in labels.items()}
         for lang, labels in UI_I18N.items()
     }
@@ -2011,7 +2031,10 @@ def main():
     (OUT / "guides").mkdir(parents=True)
     (OUT / "specialties").mkdir(parents=True)
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
-    (OUT / "i18n.js").write_text("window.NEXA_I18N=" + json.dumps(translations, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    i18n_js = "window.NEXA_I18N=" + json.dumps(translations, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    (OUT / "i18n.js").write_text(i18n_js, encoding="utf-8")
+    # Homepage assets can change between catalog releases.
+    asset_id = hashlib.sha256((CSS + i18n_js).encode()).hexdigest()[:12]
     (OUT / "CNAME").write_text("skills.nxlongevity.com\n")
     (OUT / ".nojekyll").write_text("")
     brand_dir = ROOT / "assets" / "brand"
@@ -2035,7 +2058,7 @@ def main():
         if recs:
             (OUT / "specialties" / f"{key}.html").write_text(specialty_page(key, zh, en, spec, recs), encoding="utf-8")
             spec_count += 1
-    (OUT / "index.html").write_text(index_page(skills, by_dir, cities, ids), encoding="utf-8")
+    (OUT / "index.html").write_text(index_page(skills, by_dir, cities, ids, asset_id), encoding="utf-8")
     (OUT / "partner.html").write_text(partner_page(len(skills)), encoding="utf-8")
     (OUT / "status.html").write_text(status_page(skills, by_dir, ids), encoding="utf-8")
     write_machine_files(skills, by_dir, ids)
