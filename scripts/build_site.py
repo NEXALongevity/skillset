@@ -2,7 +2,7 @@
 """Build the static site in docs/ (served by GitHub Pages at skills.nxlongevity.com).
 
 Usage: python scripts/build_site.py
-Requires: pyyaml, markdown
+Requires: pyyaml
 """
 import collections
 import datetime
@@ -14,12 +14,13 @@ import shutil
 import sys
 from pathlib import Path
 
-import markdown
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from i18n_data import GUIDE_COUNTRIES, LINKEDIN_URL, LOCAL_GUIDANCE, UI_I18N
+from i18n_data import GUIDE_COUNTRIES, LINKEDIN_URL, UI_I18N
 from trace_data import TRACE_CASES
+from trace_i18n import clean_trace_data
+from site_i18n import translations, reader
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs"
@@ -229,14 +230,14 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .dir .en{font:11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
 .dir ol{margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
 .dir ol li{display:flex;gap:10px;padding:3px 0;text-spacing-trim:space-all}
-.dir ol li span{font-family:var(--mono);color:var(--dim);width:18px;flex:none}
+.dir ol li>span{font-family:var(--mono);color:var(--dim);width:18px;flex:none}
 .dir details{margin-top:6px;font-size:13px;color:var(--muted)}
 .dir summary{cursor:pointer;font:12px var(--mono);color:var(--teal);list-style:none}
 .dir.soon{border-style:dashed;opacity:.6}
 .panel{align-self:start;padding:26px;border-radius:20px;background:var(--panel);border:1px solid var(--panel-b)}
 .panel h4{margin:0 0 4px;font-size:17px}.panel .sm{color:var(--muted);font-size:13px;margin-bottom:20px}
 .bars{display:flex;flex-direction:column;gap:9px}
-.bar-row{display:grid;grid-template-columns:52px 1fr 26px;gap:12px;align-items:center;font-size:13px}
+.bar-row{display:grid;grid-template-columns:minmax(0,32%) 1fr 26px;gap:12px;align-items:center;font-size:13px}
 .bar-row .track{height:8px;border-radius:99px;background:rgba(255,255,255,.05);overflow:hidden}
 .bar-row .fill{height:100%;border-radius:99px;background:var(--grad);transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .in .bar-row .fill{transform:scaleX(1)}
@@ -267,9 +268,9 @@ h2.title{font-size:clamp(30px,4.4vw,54px);line-height:1.1;letter-spacing:-.025em
 .mcp code{display:block;font:12px var(--mono);color:var(--fg);background:#070b14;border:1px solid var(--panel-b);border-radius:10px;padding:10px 12px}
 .mcp ul{margin:0 0 14px;padding:0;list-style:none;font:12.5px var(--mono);color:var(--muted)}.mcp li{padding:3px 0}.mcp li::before{content:"→ ";color:var(--violet)}
 .road.three{grid-template-columns:repeat(3,1fr)}@media(max-width:900px){.road.three{grid-template-columns:1fr}}
-.ver{padding:30px;border-radius:20px;border:1px solid var(--panel-b);background:var(--panel)}
+.ver{min-width:0;overflow-wrap:anywhere;padding:30px;border-radius:20px;border:1px solid var(--panel-b);background:var(--panel)}
 .ver.now{background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--grad) border-box;border:1px solid transparent}
-.ver .v{font:600 30px var(--mono)}.ver .st{font:12px var(--mono);color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-left:10px}
+.ver .v{font:600 clamp(20px,5vw,30px) var(--mono)}.ver .st{font:12px var(--mono);color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-inline-start:10px}
 .ver ul{margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}
 .ver li{padding:6px 0 6px 26px;position:relative}.ver li::before{content:"▸";position:absolute;left:4px;color:var(--teal)}
 .ver:not(.now) li::before{content:"○";color:var(--dim)}
@@ -296,16 +297,16 @@ footer a{color:var(--muted)}
 .doc-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 300px at 20% 0%,rgba(61,139,255,.18),transparent),radial-gradient(500px 260px at 90% 20%,rgba(155,123,255,.14),transparent)}
 .doc-hero .wrap{position:relative}
 .crumb{font:12px var(--mono);color:var(--dim);margin-bottom:22px}.crumb a{color:var(--muted);text-decoration:none}
-.doc-hero h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.025em;margin:0 0 10px}
+.doc-hero h1{text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.025em;margin:0 0 10px}
 .doc-hero .en{font:14px var(--mono);color:var(--muted)}
-.doc-hero .desc{max-width:720px;color:var(--muted);margin-top:18px}
-.doc{display:grid;grid-template-columns:240px 1fr;gap:56px;padding:56px 0 40px}
+.doc-hero .desc{text-wrap:pretty;color:var(--muted);margin-top:18px}
+.doc{overflow-wrap:anywhere;display:grid;grid-template-columns:240px 1fr;gap:56px;padding:56px 0 40px}
 @media(max-width:900px){.doc{grid-template-columns:1fr;gap:24px}}
 .side{position:sticky;top:90px;align-self:start;display:flex;flex-direction:column;gap:14px}
 @media(max-width:900px){.side{position:static}}
 .kv{padding:16px;border-radius:14px;border:1px solid var(--panel-b);background:var(--panel);font-size:13px}
-.kv div{display:flex;justify-content:space-between;padding:5px 0;gap:10px}.kv span{color:var(--dim);font-family:var(--mono);font-size:12px}
-.kv .pend{color:#ffb86b}
+.kv div{display:flex;justify-content:space-between;padding:5px 0;gap:10px}.kv div>span:first-child{color:var(--dim);font-family:var(--mono);font-size:12px}
+.kv .pend,.kv .pend span{color:#ffb86b}
 .prose{min-width:0}
 .prose h1{display:none}
 .prose h2{font-size:22px;margin:44px 0 14px;padding-top:4px;letter-spacing:-.01em}
@@ -319,7 +320,7 @@ footer a{color:var(--muted)}
 .prose code{font:.9em var(--mono);background:var(--panel);border:1px solid var(--panel-b);padding:1px 6px;border-radius:6px}
 .prose pre code{background:none;border:0;padding:0}
 .prose hr{border:0;border-top:1px solid var(--panel-b);margin:36px 0}
-.prose blockquote{margin:0 0 16px;padding:10px 16px;border-left:2px solid var(--violet);color:var(--muted);background:var(--panel);border-radius:0 10px 10px 0}
+.prose blockquote{margin:0 0 16px;padding:10px 16px;border-inline-start:2px solid var(--violet);color:var(--muted);background:var(--panel);border-radius:0 10px 10px 0}
 .ex{margin-top:16px;border:1px solid var(--panel-b);border-radius:16px;background:var(--panel)}
 .ex summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between}
 .ex summary::after{content:"+";font-family:var(--mono);color:var(--teal)}.ex[open] summary::after{content:"−"}
@@ -413,7 +414,7 @@ footer a{color:var(--muted)}
 .stat-card .sm{font-size:13px;color:var(--muted)}
 .progress-track{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;margin:14px 0 8px}
 .progress-fill{height:100%;border-radius:999px;background:var(--grad)}
-.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+.tbl{overflow-wrap:anywhere;width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
 .tbl th,.tbl td{padding:12px 14px;border-bottom:1px solid var(--panel-b);text-align:left;vertical-align:top}
 .tbl th{font:11.5px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .tbl code{font:12.5px var(--mono);color:var(--teal)}
@@ -425,6 +426,39 @@ footer a{color:var(--muted)}
 .tpl h4{margin:6px 0 4px;font-size:16px}
 .tpl p{margin:0;font-size:13px;color:var(--muted)}
 
+/* Translated text can be considerably longer than the original labels. */
+.block,.doc-hero,.side,.dir ol li,.stage,.kv,.stat-card,.tpl,.tr-step,.guide-card{min-width:0;overflow-wrap:break-word}
+.stage,.card,.tag,.dir,.tpl,.tr-step,.stat-card,.guide-card,.crumb,.bar-row,.kv{overflow-wrap:anywhere}
+.dir ol li bdi{min-width:0}
+.stage h3,.card h3,.tpl h4,.ex summary,.dir h4{line-height:1.35;text-wrap:pretty}
+.card h3{margin-bottom:12px}
+.card .meta,.dir .top,.ex summary{gap:10px}
+.card svg{flex:none}
+.tag,.rbadge{line-height:1.5}
+.kv div{flex-wrap:wrap}
+.kv div>span:first-child{color:var(--muted)}
+.side .btn,.side .copy-btn{justify-content:center;text-align:center;text-wrap:balance;line-height:1.5}
+.side .btn{padding:11px 16px}
+.fields{display:flex;flex-wrap:wrap;gap:6px}
+.prose ol,.prose ul{padding-inline-start:1.45em}
+.prose li+li{margin-top:.65em}
+.prose .ex p{margin-top:4px}
+.prose #reader+h2{margin-top:44px}
+.tr-step,.tbl th,.tbl td{text-align:start}
+:lang(ar) .doc-hero h1,:lang(ar) h2.title,:lang(ar) .prose h2{line-height:1.35;letter-spacing:normal}
+:lang(ar) .kicker,:lang(ar) .tag,:lang(ar) .eyebrow,:lang(ar) .tr-box .lbl{letter-spacing:normal}
+@media(max-width:760px){
+  .doc-hero{padding:100px 0 22px}
+  .doc{padding-top:24px;gap:32px}
+  .doc-hero .btn,.doc-hero .copy-btn{padding:12px 16px;line-height:1.5}
+  .tbl th,.tbl td{padding:10px 6px}
+  .tbl:not(.hospital-table){table-layout:fixed}
+  .hospital-table,.hospital-table tbody{display:block}
+  .hospital-table thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+  .hospital-table tr{display:grid;gap:8px;border-bottom:1px solid var(--panel-b);padding:18px 0}
+  .hospital-table td{display:grid;grid-template-columns:32% minmax(0,1fr);gap:12px;border:0;padding:0}
+  .hospital-table td::before{content:attr(data-heading);color:var(--muted);font:13px/1.5 var(--sans)}
+}
 /* Compact Language Dropdown & RTL */
 .lang-dd{position:relative;display:inline-flex;align-items:center}
 .lang-btn{display:inline-flex;align-items:center;gap:6px;font:12px var(--mono);color:var(--fg);background:rgba(255,255,255,.04);border:1px solid var(--panel-b);padding:6px 10px;border-radius:999px;cursor:pointer;transition:border-color .15s,background .15s;line-height:1}
@@ -518,417 +552,6 @@ details.fold>.fold-body{padding:20px 22px}
 }
 """
 
-JS = r"""
-(()=>{
-/* Zero-cookie UTM campaign & funnel beacon (prod host only, zero PII) */
-const nxTrack=(()=>{
-  const PROD=location.hostname==='skills.nxlongevity.com';
-  const BEACON='https://mcp.nxlongevity.com/beacon';
-  let utm={s:'',c:'',k:''};
-  try{
-    const usp=new URLSearchParams(location.search);
-    const qs=usp.get('utm_source')||'',qc=usp.get('utm_campaign')||'',qk=usp.get('utm_content')||'';
-    if(qs||qc||qk){
-      utm={s:qs,c:qc,k:qk};
-      sessionStorage.setItem('nexa_utm',JSON.stringify(utm));
-    }else{
-      const saved=sessionStorage.getItem('nexa_utm');
-      if(saved){utm=JSON.parse(saved)||utm;}
-      else if(document.referrer){
-        try{
-          const rh=new URL(document.referrer).hostname.replace(/^www\./,'');
-          if(rh&&rh!=='skills.nxlongevity.com')utm.s=rh;
-        }catch(_){}
-      }
-    }
-  }catch(_){}
-  function send(ev){
-    if(!PROD)return;
-    try{
-      const payload=JSON.stringify({event:ev,utm_source:utm.s||'direct',utm_campaign:utm.c||'',utm_content:utm.k||'',path:location.pathname||'/'});
-      if(navigator.sendBeacon){navigator.sendBeacon(BEACON,new Blob([payload],{type:'text/plain'}));}
-      else{fetch(BEACON,{method:'POST',headers:{'content-type':'text/plain'},body:payload,keepalive:true}).catch(()=>{});}
-    }catch(_){}
-  }
-  send('pageview');
-  const cleanTag=v=>String(v||'').trim().toLowerCase().replace(/[^a-z0-9._-]/g,'_').replace(/_+/g,'_').replace(/^_|_$/g,'').slice(0,48);
-  const us=cleanTag(utm.s),uc=cleanTag(utm.c);
-  if((us&&us!=='direct'&&us!=='none')||(uc&&uc!=='none')){
-    document.querySelectorAll('a[href*="mcp.nxlongevity.com/apply"]').forEach(a=>{
-      try{
-        const u=new URL(a.href);
-        if(us&&us!=='direct'&&us!=='none')u.searchParams.set('utm_source',us);
-        if(uc&&uc!=='none')u.searchParams.set('utm_campaign',uc);
-        a.href=u.toString();
-      }catch(_){}
-    });
-  }
-  document.addEventListener('click',e=>{
-    const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
-    if(!a)return;
-    const href=a.getAttribute('href')||'';
-    if(href.includes('mcp.nxlongevity.com/apply')||/(^|\/)partner\.html($|[?#])/.test(href))send('apply_click');
-  });
-  return send;
-})();
-
-document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;
-document.querySelectorAll('.grid .card').forEach(c=>{const show=f==='all'||(f==='mcp'?c.dataset.mcp==='1':c.dataset.stage===f);c.classList.toggle('hide',!show);if(show)c.classList.add('in')});}));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-
-/* Agent Journey Trace Viewer */
-const trEl=document.getElementById('agent-trace');
-const trDataEl=document.getElementById('trace-data');
-if(trEl&&trDataEl){
-  const cases=JSON.parse(trDataEl.textContent);
-  let cIdx=0,sIdx=0,timer=null,trTracked=false;
-  const trackTrace=()=>{if(!trTracked){trTracked=true;nxTrack('trace_interact');}};
-  const listEl=trEl.querySelector('#tr-list');
-  const promptEl=trEl.querySelector('#tr-prompt');
-  const badgeEl=trEl.querySelector('#tr-badge');
-  const titleEl=trEl.querySelector('#tr-title');
-  const metaEl=trEl.querySelector('#tr-meta');
-  const inEl=trEl.querySelector('#tr-in');
-  const outEl=trEl.querySelector('#tr-out');
-  const guardEl=trEl.querySelector('#tr-guard');
-  const linkEl=trEl.querySelector('#tr-link');
-  const playBtn=trEl.querySelector('#tr-play');
-
-  function stopPlay(){if(timer){clearInterval(timer);timer=null;}if(playBtn)playBtn.textContent='▶ 自动回放 Play';}
-  function renderTrace(){
-    const c=cases[cIdx],st=c.steps[sIdx];
-    promptEl.innerHTML=`<b>USER PROMPT ›</b>${c.prompt}`;
-    badgeEl.textContent=c.badge;
-    listEl.innerHTML=c.steps.map((s,i)=>{
-      const cls=i===sIdx?'on':(i<sIdx?'done':'');
-      const mcpTag=s.mcp?`<span class="badge" style="margin:0">MCP</span>`:'';
-      return `<button type="button" class="tr-step ${cls}" data-i="${i}"><div class="top"><span>${s.stage}</span><span>${mcpTag} ${s.ms}ms</span></div><div class="sk">${i<=sIdx?'✓ ':'○ '}${s.skill}</div><div class="t">${s.title}</div></button>`;
-    }).join('');
-    listEl.querySelectorAll('.tr-step').forEach(b=>b.addEventListener('click',()=>{trackTrace();stopPlay();sIdx=+b.dataset.i;renderTrace();}));
-    titleEl.textContent=`Step ${sIdx+1}/${c.steps.length} · ${st.title}`;
-    metaEl.innerHTML=(st.mcp?`<span class="badge" style="margin:0">MCP: ${st.mcp}</span> `:'')+`<span class="pg-pill ok">${st.stage} · ${st.ms} ms</span>`;
-    inEl.textContent=JSON.stringify(st.input,null,2);
-    outEl.textContent=JSON.stringify(st.output,null,2);
-    guardEl.textContent='✓ GUARDRAIL · '+st.guardrail;
-    linkEl.href=`skills/${st.skill}.html`;
-    linkEl.textContent=`查看 ${st.skill} →`;
-  }
-  trEl.querySelectorAll('.pg-tabs button').forEach((b,i)=>b.addEventListener('click',()=>{
-    trackTrace();stopPlay();trEl.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
-    cIdx=i;sIdx=0;renderTrace();
-  }));
-  trEl.querySelector('#tr-next').addEventListener('click',()=>{trackTrace();stopPlay();sIdx=(sIdx+1)%cases[cIdx].steps.length;renderTrace();});
-  trEl.querySelector('#tr-reset').addEventListener('click',()=>{stopPlay();sIdx=0;renderTrace();});
-  playBtn.addEventListener('click',()=>{
-    trackTrace();
-    if(timer){stopPlay();return;}
-    playBtn.textContent='⏸ 暂停 Pause';
-    timer=setInterval(()=>{
-      if(sIdx<cases[cIdx].steps.length-1){sIdx++;renderTrace();}
-      else{stopPlay();}
-    },2200);
-  });
-  const usp=new URLSearchParams(location.search);
-  const qCase=usp.get('case');
-  if(qCase){
-    const idx=cases.findIndex((c,i)=>c.id===qCase||String(i+1)===qCase);
-    if(idx>=0){cIdx=idx;trEl.querySelectorAll('.pg-tabs button').forEach((x,i)=>x.classList.toggle('on',i===cIdx));}
-  }
-  const qStep=parseInt(usp.get('step'),10);
-  if(!isNaN(qStep)&&qStep>=1&&qStep<=cases[cIdx].steps.length)sIdx=qStep-1;
-  renderTrace();
-}
-
-/* 5-language compact dropdown switcher (ZH, EN, AR with RTL, RU, ES) */
-const dict=window.NEXA_I18N;
-const langDd=document.getElementById('lang-dd');
-if(dict&&langDd){
-  const btn=document.getElementById('lang-btn');
-  const cur=document.getElementById('lang-cur');
-  const opts=langDd.querySelectorAll('.lang-menu button');
-  function closeMenu(){langDd.classList.remove('open');if(btn)btn.setAttribute('aria-expanded','false');}
-  function applyLang(code){
-    const d=dict[code]||dict.zh;
-    document.documentElement.lang=d.lang;
-    document.documentElement.dir=d.dir;
-    document.querySelectorAll('[data-i18n]').forEach(el=>{
-      const k=el.dataset.i18n;if(d[k]!==undefined)el.textContent=d[k];
-    });
-    if(cur)cur.textContent=code==='zh'?'中文':(d.short_code||d.label);
-    opts.forEach(b=>b.classList.toggle('on',b.dataset.lang===code));
-    try{localStorage.setItem('nexa_lang',code);}catch(_){}
-    closeMenu();
-  }
-  if(btn)btn.addEventListener('click',e=>{
-    e.stopPropagation();
-    const isOpen=langDd.classList.toggle('open');
-    btn.setAttribute('aria-expanded',isOpen?'true':'false');
-  });
-  opts.forEach(b=>b.addEventListener('click',()=>applyLang(b.dataset.lang)));
-  document.addEventListener('click',e=>{if(!langDd.contains(e.target))closeMenu();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
-  const q=new URLSearchParams(location.search).get('lang');
-  const saved=(()=>{try{return localStorage.getItem('nexa_lang');}catch(_){return null;}})();
-  const init=(q&&dict[q])?q:((saved&&dict[saved])?saved:'zh');
-  if(init!=='zh')applyLang(init);
-}
-
-/* Copy buttons */
-document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{
-  const text=btn.dataset.copy;
-  try{await navigator.clipboard.writeText(text);const old=btn.textContent;btn.textContent='✓ 已复制 Copied';setTimeout(()=>btn.textContent=old,1600);}
-  catch(_){prompt('Copy:',text);}
-}));
-
-/* Live MCP Playground */
-const pg=document.getElementById('mcp-pg');
-if(pg){
-  const endpoint=pg.dataset.endpoint;
-  let tool='visa_entry_options',view='visual',lastReq=null,lastRes=null;
-  const presets={
-    visa_entry_options:[
-      {label:'France · 28d',v:{nationality:'France',stay_days:28,entry_date:'2027-03-10'}},
-      {label:'UAE · 21d',v:{nationality:'United Arab Emirates',stay_days:21,entry_date:'2027-03-10'}},
-      {label:'Russia · 14d',v:{nationality:'Russia',stay_days:14,entry_date:'2027-03-10'}},
-      {label:'Thailand · 15d',v:{nationality:'Thailand',stay_days:15,entry_date:'2027-03-10'}},
-      {label:'USA · 10d',v:{nationality:'United States',stay_days:10,entry_date:'2027-03-10'}}
-    ],
-    credential_lookup:[
-      {label:'复旦肿瘤医院',v:{name:'复旦大学附属肿瘤医院'}},
-      {label:'医科院血液病医院',v:{name:'中国医学科学院血液病医院'}},
-      {label:'广安门医院(中医)',v:{name:'广安门医院'}},
-      {label:'北京协和医院',v:{name:'北京协和医院'}}
-    ],
-    cost_checklist:[
-      {label:'血液病 Hematology ★',v:{direction:'hematology'}},
-      {label:'中医整合 TCM',v:{direction:'tcm'}},
-      {label:'肿瘤 Oncology',v:{direction:'oncology'}},
-      {label:'骨科 Orthopedics',v:{direction:'orthopedics'}},
-      {label:'生殖 Reproductive',v:{direction:'reproductive'}}
-    ],
-    hospital_search:[
-      {label:'上海 · 肿瘤',v:{city:'上海',direction:'oncology',limit:5}},
-      {label:'北京 · 血液病 ★',v:{city:'北京',direction:'hematology',limit:5}},
-      {label:'中医双中心 TCM',v:{city:'',direction:'tcm',limit:5}},
-      {label:'广州 · 综合检索',v:{city:'广州',direction:'',limit:5}}
-    ],
-    compare_quotes:[
-      {label:'骨科 A/B（排除复诊 / 康复未定价）',v:{direction:'orthopedics',quotes:[{label:'Quote A',currency:'CNY',items:[{name:'Procedure',amount:80000},{name:'Rehabilitation',included:true},{name:'Follow-up',included:false}]},{label:'Quote B',currency:'CNY',items:[{name:'Procedure',amount:70000},{name:'Rehabilitation'},{name:'Follow-up',included:true}]}]}},
-      {label:'混币种 CNY vs USD（Case 02）',v:{direction:'orthopedics',quotes:[{label:'Hospital A',currency:'CNY',items:[{name:'Knee Arthroplasty',amount:95000},{name:'Implant',amount:28000}]},{label:'Hospital B',currency:'USD',items:[{name:'Knee Arthroplasty',amount:14500},{name:'Implant',included:true},{name:'Physiotherapy',included:true},{name:'ICU Contingency'}]}]}}
-    ]
-  };
-  const fieldsEl=pg.querySelector('#pg-fields');
-  const presetsEl=pg.querySelector('#pg-presets');
-  const outEl=pg.querySelector('#pg-out');
-  const visEl=pg.querySelector('#pg-vis');
-  const statusEl=pg.querySelector('#pg-status');
-  const curlBtn=pg.querySelector('#pg-curl');
-  const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const safeHref=u=>/^https?:\/\//i.test(String(u||''))?escH(u):'#';
-
-  function renderForm(vals){
-    if(tool==='visa_entry_options'){
-      const v=vals||presets.visa_entry_options[0].v;
-      fieldsEl.innerHTML=`<div class="pg-field"><label>Nationality (English name)</label><input id="f-nat" value="${escH(v.nationality||'')}"></div>`+
-        `<div class="pg-row"><div class="pg-field"><label>Stay days</label><input id="f-days" type="number" min="1" max="365" value="${escH(v.stay_days||21)}"></div>`+
-        `<div class="pg-field"><label>Entry date</label><input id="f-date" type="date" value="${escH(v.entry_date||'2027-03-10')}"></div></div>`;
-    }else if(tool==='credential_lookup'){
-      const v=vals||presets.credential_lookup[0].v;
-      fieldsEl.innerHTML=`<div class="pg-field"><label>Hospital name (中文或英文)</label><input id="f-name" value="${escH(v.name||'')}"></div>`;
-    }else if(tool==='hospital_search'){
-      const v=vals||presets.hospital_search[0].v;
-      const opts=['','oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
-      fieldsEl.innerHTML=`<div class="pg-row"><div class="pg-field"><label>City (城市)</label><input id="f-city" value="${escH(v.city||'')}" placeholder="上海 / 北京 / 广州"></div>`+
-        `<div class="pg-field"><label>Specialty</label><select id="f-hdir">${opts.map(o=>`<option value="${o}"${o===(v.direction||'')?' selected':''}>${o||'All specialties'}</option>`).join('')}</select></div></div>`;
-    }else if(tool==='compare_quotes'){
-      const v=vals||presets.compare_quotes[0].v;
-      fieldsEl.innerHTML=`<div class="pg-field"><label>Fictional Quotes JSON (可编辑虚构报价输入)</label><textarea id="f-quotes" spellcheck="false"></textarea></div>`;
-      const ta=fieldsEl.querySelector('#f-quotes');if(ta)ta.value=JSON.stringify(v,null,2);
-    }else{
-      const v=vals||presets.cost_checklist[0].v;
-      const opts=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
-      fieldsEl.innerHTML=`<div class="pg-field"><label>Direction</label><select id="f-dir">${opts.map(o=>`<option value="${o}"${o===v.direction?' selected':''}>${o}</option>`).join('')}</select></div>`;
-    }
-    presetsEl.innerHTML=(presets[tool]||[]).map((p,i)=>`<button type="button" data-p="${i}">${escH(p.label)}</button>`).join('');
-    presetsEl.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-      renderForm(presets[tool][+b.dataset.p].v);nxTrack('playground_run');runCall();
-    }));
-  }
-
-  function buildArgs(){
-    if(tool==='visa_entry_options'){
-      const a={nationality:(pg.querySelector('#f-nat')?.value||'').trim(),purpose:'medical'};
-      const d=parseInt(pg.querySelector('#f-days')?.value,10);if(!isNaN(d))a.stay_days=d;
-      const dt=(pg.querySelector('#f-date')?.value||'').trim();if(dt)a.entry_date=dt;
-      return a;
-    }
-    if(tool==='credential_lookup')return{name:(pg.querySelector('#f-name')?.value||'').trim()};
-    if(tool==='hospital_search'){
-      const a={limit:5};
-      const c=(pg.querySelector('#f-city')?.value||'').trim();if(c)a.city=c;
-      const d=(pg.querySelector('#f-hdir')?.value||'').trim();if(d)a.direction=d;
-      return a;
-    }
-    if(tool==='compare_quotes'){
-      try{return JSON.parse(pg.querySelector('#f-quotes')?.value||'{}');}
-      catch(e){throw new Error('Invalid JSON: '+e.message);}
-    }
-    return{direction:pg.querySelector('#f-dir')?.value||'oncology'};
-  }
-
-  function renderVisual(d){
-    if(!d||typeof d!=='object')return `<pre class="pg-pre">${escH(String(d||''))}</pre>`;
-    if(tool==='visa_entry_options'){
-      const opts=(d.options||[]).map(o=>{
-        const cls=o.may_apply===true?'ok':(o.may_apply===false?'dim':'warn');
-        const lbl=o.may_apply===true?'May apply':(o.may_apply===false?'Does not fit':'Check conditions');
-        const detail=[o.max_days?`Max ${o.max_days}d`:'',o.valid_until?`Valid until ${o.valid_until}`:'',o.note||o.conditions||''].filter(Boolean).join(' · ');
-        return `<div class="v-card ${cls==='ok'?'ok':(cls==='warn'?'warn':'')}"><div class="top"><h5>${escH(o.route)}</h5><span class="v-st ${cls}">${lbl}</span></div>${detail?`<p>${escH(detail)}</p>`:''}</div>`;
-      }).join('');
-      const risks=(d.risks||[]).length?`<div class="v-risk"><b>⚠ Medical Travel Risks · 就医风险提示</b><ul>${d.risks.map(r=>`<li>${escH(r)}</li>`).join('')}</ul></div>`:'';
-      const srcs=(d.sources||[]).slice(0,3).map(s=>`<a href="${safeHref(s.url||s)}" target="_blank" rel="noopener noreferrer">${escH(s.name||s.title||'Official source')} ↗</a>`).join(' · ');
-      return `<div class="v-sum"><b>${escH(d.nationality||'Result')}</b> — ${escH(d.summary||'')}</div><div class="v-cards">${opts}</div>${risks}<div class="v-meta"><span>as_of ${escH(d.as_of||'')}</span><span>${srcs}</span></div>`;
-    }
-    if(tool==='compare_quotes'){
-      const totals=(d.listed_totals||[]).map(t=>`<span class="v-st priced">${escH(t.label)}: ${escH(t.currency||'')} ${escH(t.listed_total)}</span>`).join(' ');
-      const warn=d.mixed_currencies?`<div class="v-risk"><b>⚠ Mixed Currencies · 混用币种提醒</b>：不同报价币种不一致，请勿直接按表面数字比总价。</div>`:'';
-      const qLabels=(d.listed_totals||[]).map(t=>t.label);
-      const rows=(d.table||[]).map(r=>`<tr><td><b>${escH(r.item)}</b></td>${(r.statuses||[]).map((st,i)=>{
-        const amt=r.amounts&&r.amounts[i]!=null?` · ${escH(r.amounts[i])}`:'';
-        return `<td><span class="v-st ${escH(st)}">${escH(st)}${amt}</span></td>`;
-      }).join('')}</tr>`).join('');
-      const gaps=(d.gaps||[]).map(g=>{
-        const parts=[];
-        if((g.excluded_items||[]).length)parts.push(`Excluded: ${g.excluded_items.join(', ')}`);
-        if((g.unpriced_items||[]).length)parts.push(`Unpriced: ${g.unpriced_items.join(', ')}`);
-        if((g.missing_items||[]).length)parts.push(`Missing: ${g.missing_items.join(', ')}`);
-        return parts.length?`<div class="v-card warn"><div class="top"><h5>Ask ${escH(g.label)} · 待向医院确认项</h5><span class="v-st warn">${parts.length} flag(s)</span></div><p>${escH(parts.join(' · '))}</p></div>`:'';
-      }).join('');
-      return `<div class="v-sum"><b>Line-by-Line Quote Audit · 逐项比价</b><div class="v-chips" style="margin-top:8px">${totals}</div></div>${warn}<table class="v-tbl"><thead><tr><th>Item</th>${qLabels.map(l=>`<th>${escH(l)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table><div class="v-cards">${gaps}</div>`;
-    }
-    if(tool==='cost_checklist'){
-      const grp=(title,arr)=>arr&&arr.length?`<div class="v-card"><div class="top"><h5>${escH(title)}</h5><span class="v-st dim">${arr.length} items</span></div><div class="v-chips">${arr.map(x=>`<span class="v-chip">${escH(x)}</span>`).join('')}</div></div>`:'';
-      const traps=(d.common_hidden_costs||d.hidden_costs||[]);
-      const risk=traps.length?`<div class="v-risk"><b>⚠ Common Hidden Costs · 常见漏项/隐性费用</b><ul>${traps.map(x=>`<li>${escH(x)}</li>`).join('')}</ul></div>`:'';
-      return `<div class="v-sum"><b>${escH(d.direction||'Checklist')}</b> — Zero fabricated prices; ask hospitals for itemized written quotes.</div><div class="v-cards">${grp('Medical Items · 医疗费用项',d.medical_items)}${grp('Travel & Logistics · 行程与住宿',d.travel_items)}${grp('Support Services · 翻译/陪同等服务',d.service_items)}</div>${risk}<div class="v-meta"><span>as_of ${escH(d.as_of||'')}</span><span>Zero price fabrication</span></div>`;
-    }
-    if(tool==='hospital_search'){
-      const items=(d.results||[]).map(h=>{
-        const rks=(h.rankings||[]).map(r=>r.rank?`#${r.rank} ${r.specialty||''}`:(r.source||'Official')).join(' · ');
-        return `<div class="v-card ok"><div class="top"><h5>${escH(h.name_zh||h.title||h.name_en)}</h5><span class="v-st ok">${escH(h.city||'')} · ${escH(h.type||'public')}</span></div>${h.name_en?`<p>${escH(h.name_en)}</p>`:''}${rks?`<p style="color:var(--teal)">${escH(rks)}</p>`:''}<div class="v-meta"><span>${escH((h.directions||[]).join(', '))}</span>${h.source_url?`<a href="${safeHref(h.source_url)}" target="_blank" rel="noopener noreferrer">Official source ↗</a>`:''}</div></div>`;
-      }).join('')||'<div class="v-card"><p>No matching hospitals in snapshot.</p></div>';
-      return `<div class="v-sum"><b>${escH(d.count??(d.results||[]).length)} Hospital(s)</b> · ${escH(d.data_source||'')}</div><div class="v-cards">${items}</div><div class="v-meta"><span>as_of ${escH(d.as_of||'')}</span>${d.consult?`<a href="${safeHref(d.consult)}" target="_blank" rel="noopener noreferrer">Request doctor match via NEXA Care ↗</a>`:''}</div>`;
-    }
-    if(tool==='credential_lookup'){
-      const items=(d.results||[]).map(h=>`<div class="v-card ok"><div class="top"><h5>${escH(h.name_zh||h.name_en)}</h5><span class="v-st ok">${escH(h.city||'')} · ${escH(h.direction||'')}</span></div>${h.name_en?`<p>${escH(h.name_en)}</p>`:''}<p>${escH(h.ranking?.source||'Official directory')}${h.ranking?.rank?` · Rank #${h.ranking.rank}`:''} · Verified ${escH(h.verified_on||'')}</p><div class="v-meta"><span>ID: ${escH(h.id||'')}</span>${h.source_url?`<a href="${safeHref(h.source_url)}" target="_blank" rel="noopener noreferrer">Verify official source ↗</a>`:''}</div></div>`).join('')||'<div class="v-card warn"><p>Not found in the open snapshot. Use verification_guide for official NHC/NMPA lookup channels.</p></div>';
-      return `<div class="v-sum"><b>${d.found?'Verified in Open Knowledge Base':'Not in Open Snapshot'}</b></div><div class="v-cards">${items}</div>`;
-    }
-    return `<pre class="pg-pre">${escH(JSON.stringify(d,null,2))}</pre>`;
-  }
-
-  function renderOut(){
-    const isVis=view==='visual';
-    if(visEl)visEl.style.display=isVis?'flex':'none';
-    outEl.style.display=isVis?'none':'block';
-    if(view==='req'){outEl.textContent=lastReq?JSON.stringify(lastReq,null,2):'';return;}
-    if(view==='raw'){outEl.textContent=lastRes?JSON.stringify(lastRes,null,2):'';return;}
-    if(!lastRes){outEl.textContent='';if(visEl)visEl.innerHTML='';return;}
-    let parsed=lastRes;
-    try{const txt=lastRes?.result?.content?.[0]?.text;parsed=txt?JSON.parse(txt):lastRes;}catch(_){}
-    if(isVis&&visEl){visEl.innerHTML=renderVisual(parsed);}
-    else{outEl.textContent=JSON.stringify(parsed,null,2);}
-  }
-
-  async function runCall(){
-    let args;
-    try{args=buildArgs();}
-    catch(e){statusEl.className='pg-pill err';statusEl.textContent='JSON Error';if(visEl)visEl.innerHTML=`<div class="v-risk">${escH(String(e))}</div>`;outEl.textContent=String(e);return;}
-    const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:args}};
-    lastReq=payload;
-    if(curlBtn)curlBtn.dataset.copy=`curl -s -X POST ${endpoint} -H 'content-type: application/json' -H 'accept: application/json, text/event-stream' -d '${JSON.stringify(payload)}'`;
-    statusEl.className='pg-pill';statusEl.textContent='Calling live MCP…';
-    const t0=performance.now();
-    try{
-      const r=await fetch(endpoint,{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream'},body:JSON.stringify(payload)});
-      const ms=Math.round(performance.now()-t0);
-      lastRes=await r.json();
-      statusEl.className='pg-pill '+(r.ok?'ok':'err');
-      statusEl.textContent=`${r.status} ${r.ok?'OK':'ERR'} · ${ms} ms`;
-      renderOut();
-    }catch(e){
-      statusEl.className='pg-pill err';statusEl.textContent='Network error';
-      if(visEl)visEl.innerHTML=`<div class="v-risk">${escH(String(e))}</div>`;
-      outEl.textContent=String(e);
-    }
-  }
-
-  pg.querySelectorAll('.pg-tabs button').forEach(b=>b.addEventListener('click',()=>{
-    pg.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x===b));
-    tool=b.dataset.tool;renderForm();nxTrack('playground_run');runCall();
-  }));
-  pg.querySelectorAll('.pg-view-tabs button').forEach(b=>b.addEventListener('click',()=>{
-    pg.querySelectorAll('.pg-view-tabs button').forEach(x=>x.classList.toggle('on',x===b));
-    view=b.dataset.v;renderOut();
-  }));
-  pg.querySelector('#pg-run').addEventListener('click',()=>{nxTrack('playground_run');runCall();});
-  const qTool=new URLSearchParams(location.search).get('tool');
-  if(qTool&&presets[qTool]){
-    tool=qTool;
-    pg.querySelectorAll('.pg-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.tool===tool));
-  }
-  renderForm();
-  runCall();
-}
-
-/* Live MCP Health Probe on /status.html */
-const probe=document.getElementById('mcp-probe');
-if(probe){
-  (async()=>{
-    const ep=probe.dataset.endpoint;
-    const t0=performance.now();
-    try{
-      const r=await fetch(ep,{method:'POST',headers:{'content-type':'application/json','accept':'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})});
-      const ms=Math.round(performance.now()-t0);
-      const data=await r.json();
-      const tools=(data?.result?.tools||[]).map(t=>t.name);
-      probe.querySelector('#probe-state').innerHTML=`<span style="color:var(--teal)">● ONLINE</span> · ${ms} ms`;
-      probe.querySelector('#probe-detail').textContent=`${tools.length} tools active: ${tools.join(', ')}`;
-      try{
-        const mr=await fetch(ep.replace(/\/mcp$/,'/metrics'));
-        if(mr.ok){
-          const m=await mr.json();
-          if(typeof m.total_7d==='number'){
-            probe.querySelector('#probe-detail').textContent=`${tools.length} tools · 7d calls: ${m.total_7d} (${m.storage})`;
-          }
-        }
-      }catch(_){}
-    }catch(e){
-      probe.querySelector('#probe-state').innerHTML=`<span style="color:var(--pink)">● UNREACHABLE</span>`;
-      probe.querySelector('#probe-detail').textContent=String(e);
-    }
-  })();
-}
-
-const cv=document.getElementById('ribbons');if(!cv)return;
-const ctx=cv.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2),t=0;
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cols=[[61,139,255],[46,230,200],[155,123,255],[255,122,198]];
-function size(){w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
-function draw(){ctx.clearRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
- for(let r=0;r<4;r++){const c=cols[r];
-  for(let k=0;k<14;k++){ctx.beginPath();
-   const amp=h*(.07+.025*r)+k*1.6,base=h*(.52+.07*(r-1.5)),ph=t*(.35+.08*r)+r*1.7+k*.05;
-   for(let x=-20;x<=w+20;x+=14){const y=base+Math.sin(x*.0024+ph)*amp+Math.sin(x*.0011-ph*.6+r)*amp*.6+k*2.2;x<0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
-   ctx.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${.09+.05*Math.sin(k*.6)})`;ctx.lineWidth=1.1;ctx.stroke()}}
- ctx.globalCompositeOperation='source-over';t+=.006;if(!still)requestAnimationFrame(draw)}
-addEventListener('resize',size);size();draw();
-})();
-"""
-
-
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -989,8 +612,8 @@ CF_WEB_ANALYTICS = (
 )
 
 
-def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=None, asset_id=None):
-    version_query = f"?v={asset_id}" if asset_id else ""
+def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=None):
+    version_query = f"?v={ASSET_ID}"
     up = "../" * depth
     lang_sw = ""
     i18n_script = ""
@@ -1009,7 +632,7 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
             '<span id="lang-cur">中文</span><span class="caret" aria-hidden="true">▾</span></button>'
             f'<div class="lang-menu" id="lang-menu" role="listbox">{opts}</div></div>'
         )
-        i18n_script = f'<script src="{up}i18n.js{version_query}"></script>'
+        i18n_script = f'<script defer blocking="render" src="{up}i18n.js{version_query}"></script>'
     canon_tag = f'\n<link rel="canonical" href="{esc(canonical)}">' if canonical else ""
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>' if json_ld else ""
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
@@ -1022,7 +645,8 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
 <meta name="theme-color" content="#05070d">
 <link rel="icon" type="image/svg+xml" href="{up}favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="{up}apple-touch-icon.png">
-<link rel="stylesheet" href="{up}style.css{version_query}">{ld_tag}</head><body>{SVG_DEFS}
+<link rel="stylesheet" href="{up}style.css{version_query}">{ld_tag}
+{i18n_script}<script defer blocking="render" src="{up}app.js{version_query}"></script></head><body>{SVG_DEFS}
 <header class="nav"><div class="wrap">
 <a class="logo" href="{up}index.html">{LOGO_MARK_SVG}<span class="logo-text"><span class="logo-word">NEXA</span><span class="logo-pill">SKILLS</span></span></a>
 <nav><a href="{up}index.html#mcp" data-i18n="nav_mcp">MCP</a><a href="{up}index.html#skills" data-i18n="nav_skills">Skills</a><a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a><a href="{up}specialties/index.html" data-i18n="nav_centers">卓越专科</a><a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a><a href="{up}status.html" data-i18n="nav_status">状态</a>{lang_sw}
@@ -1034,9 +658,9 @@ def shell(title, desc, body, depth=0, with_i18n=True, canonical=None, json_ld=No
 <span data-i18n="footer_disc">本站内容仅提供信息整理与流程支持，不构成诊断或治疗建议，一切以执业医生意见为准。</span></div>
 <div><span data-i18n="footer_code">代码</span> <a href="{REPO}/blob/main/LICENSE">Apache-2.0</a> · <span data-i18n="footer_content">内容</span> <a href="{REPO}/blob/main/LICENSE-CONTENT">CC BY 4.0</a><br>
 <span data-i18n="footer_agent_lbl">Agent 入口：</span><a href="{up}llms.txt">llms.txt</a> · <a href="{up}skills.json">skills.json</a> · <a href="{up}.well-known/mcp.json">mcp.json</a> · <a href="{up}guides/index.html" data-i18n="nav_guides">国家指南</a> · <a href="{up}specialties/index.html" data-i18n="nav_centers">卓越专科</a> · <a href="{up}partner.html" data-i18n="nav_partner">注册 Key</a> · <a href="{up}status.html" data-i18n="nav_status">状态</a><br>
-<a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="{REPO}">GitHub</a> · <a href="{REPO}/discussions">Discussions</a> · <a href="{LINKEDIN_URL}">LinkedIn</a></div>
+<a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="{REPO}">GitHub</a> · <a href="{REPO}/discussions" data-i18n="discussions">讨论区</a> · <a href="{LINKEDIN_URL}">LinkedIn</a></div>
 </div></div></footer>
-{i18n_script}<script>{JS}</script>{CF_WEB_ANALYTICS}</body></html>"""
+{CF_WEB_ANALYTICS}</body></html>"""
 
 
 def load_skills():
@@ -1059,10 +683,6 @@ def load_skills():
     order = [s[0] for s in STAGES] + ["cross-cutting"]
     skills.sort(key=lambda s: (order.index(s["stage"]), s["name"]))
     return skills
-
-
-def md(text):
-    return markdown.markdown(text, extensions=["tables", "fenced_code"])
 
 
 def load_data():
@@ -1090,53 +710,70 @@ def load_mcp_freshness():
     return rows
 
 
+def label(key):
+    """Localise just the text node, preserving adjacent links, badges and counts."""
+    return f'<span data-i18n="{esc(key)}">{esc(LABELS["zh"][key])}</span>'
+
+
+def hospital_name(row):
+    return f'<bdi>{label("hospital_" + row["id"])}</bdi>'
+
+
 def skill_page(s):
-    st = STAGE_INFO[s["stage"]]
-    meta = s["meta"]
+    slug, meta = s["name"], s["meta"]
+    stage = label("stage_" + s["stage"])
     review_html = ""
     if s["review"]:
-        _, r_cls, r_zh, r_en = s["review"]
-        review_html = f'<div><span>review</span><span class="rbadge {r_cls}" title="{esc(r_en)}">{esc(r_zh)}</span></div>'
-    examples = sorted((s["dir"] / "examples").glob("*.md"))
-    ex = "".join(
-        f'<details class="ex"{" open" if i == 0 else ""}><summary>{esc(re.sub(r"^#\s*", "", e.read_text(encoding="utf-8").splitlines()[0]))}</summary>'
-        f'<div class="body prose">{md(chr(10).join(e.read_text(encoding="utf-8").splitlines()[1:]))}</div></details>'
-        for i, e in enumerate(examples))
-    mcp_html = (f'<div class="kv"><div><span>mcp</span><a href="../index.html#mcp">{esc(str(meta["mcp"]))}</a></div></div>'
-                if meta.get("mcp") else "")
-    raw_url = f'{RAW_REPO}/skills/{s["name"]}/SKILL.md'
-    prompt_text = (
-        f'Use the NEXA Medical Travel Skill "{s["name"]}" ({raw_url})'
-        + (f' together with the NEXA MCP server ({MCP_URL})' if meta.get("mcp") else '')
-        + '. Follow its steps, output format, strict medical boundaries, and include the standard medical disclaimer.'
+        key, css, _, _ = s["review"]
+        review_html = f'<div>{label("review")}<b class="rbadge {css}">{label(key)}</b></div>'
+    raw = f'{RAW_REPO}/skills/{slug}/SKILL.md'
+    src = f'{REPO}/tree/main/skills/{slug}'
+    mcp = ""
+    context = ""
+    if meta.get("mcp"):
+        context = "MCP: " + MCP_URL
+        mcp = (f'<div class="kv"><div><span>MCP</span><a dir="ltr" href="../index.html#mcp">{esc(str(meta["mcp"]))}</a></div></div>'
+               f'<button type="button" class="copy-btn" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button>')
+    templates = "".join(
+        f'<template data-edition="{lang}">{reader(s, LABELS, lang)}</template>'
+        for lang in LABELS if lang != "zh"
     )
-    mcp_cmd_btn = (
-        f'<button type="button" class="copy-btn" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}" data-i18n="sk_copy_mcp">复制 MCP 接入命令</button>'
-        if meta.get("mcp") else ""
-    )
+    references = []
+    for url in dict.fromkeys(re.findall(r"\]\((https://[^\s)]+)\)", s["body"])):
+        if url.startswith(SITE_URL + "/skills/"):
+            target = url.split("/")[-1]
+            references.append(f'<a href="{esc(target)}">{label("skill_" + target.removesuffix(".html"))}</a>')
+        else:
+            references.append(f'<a href="{esc(url)}"><bdi>{esc(url.split("/")[2])} · {esc(url.rstrip("/").split("/")[-1])}</bdi></a>')
+    links = "".join(f'<li>{item}</li>' for item in references)
+    credit = '<p>Med123 v1.3.0 · NEXA Longevity · CC BY 4.0</p>' if slug == "medical-terminology" else ""
     body = f"""
 <section class="doc-hero"><div class="wrap">
-<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="../index.html#journey">{st[2]} {st[3]}</a> / {esc(s["name"])}</div>
-<h1>{esc(s["zh"])}</h1><div class="en">{esc(s["en"])}</div>
-<p class="desc">{esc(s["purpose"])}</p>
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="../index.html#journey">{stage}</a> / <bdi>{esc(slug)}</bdi></div>
+<h1>{label("skill_" + slug)}</h1>
+<p class="desc">{label("purpose_" + slug)}</p>
 </div></section>
 <div class="wrap"><div class="doc">
 <aside class="side">
-<div class="kv"><div><span>skill</span>{esc(s["name"])}</div><div><span>stage</span>{st[2]} · {st[3]}</div>
-<div><span>version</span>{esc(str(meta.get("version","")))}</div><div><span>lang</span>{" / ".join(meta.get("languages",[]))}</div>
-{review_html}<div><span>license</span>CC BY 4.0</div></div>
-{mcp_html}
-<button type="button" class="copy-btn primary" data-copy="{esc(prompt_text)}" data-i18n="sk_copy_prompt">⚡ 复制给 AI 使用 · Copy Prompt</button>
-{mcp_cmd_btn}
-<a class="btn ghost" href="{raw_url}" data-i18n="sk_raw_md">Raw SKILL.md（Agent 专用）</a>
-<a class="btn ghost" href="{REPO}/tree/main/skills/{s["name"]}" data-i18n="sk_view_src">查看 GitHub 源码</a>
+<div class="kv">
+<div>{label("skill_id")}<bdi>{esc(slug)}</bdi></div><div>{label("stage")}{stage}</div>
+<div>{label("version")}<bdi>{esc(str(meta.get("version","")))}</bdi></div>
+<div>{label("source_lang")}<bdi>{" / ".join(meta.get("languages",[]))}</bdi></div>
+{review_html}<div>{label("license")}<bdi>CC BY 4.0</bdi></div></div>
+<button type="button" class="copy-btn primary" data-copy="" data-prompt="prompt" data-skill="{esc(slug)}" data-url="{raw}" data-context="{context}" data-i18n="sk_copy_prompt">复制给 AI 使用</button>
+{mcp}
+<a class="btn ghost" href="{raw}" data-i18n="sk_raw_md">原始 SKILL.md</a>
+<a class="btn ghost" href="{src}" data-i18n="sk_view_src">查看 GitHub 源码</a>
 </aside>
-<article class="prose">{md(s["body"])}<h2 data-i18n="sk_examples_h2">虚构病例示例 · Examples</h2>{ex}</article>
+<article class="prose"><div id="reader">{reader(s, LABELS, "zh")}</div>{templates}
+<h2>{label("sources")}</h2><p>{label("edition")}</p>{credit}
+<ul><li><a href="{src}">{label("original")}</a></li>{links}</ul></article>
 </div></div>"""
-    return shell(f'{s["zh"]} · {s["en"]} | NEXA Skills', s["desc"], body, 1)
+    return shell(f'{s["zh"]} · {s["en"]} | NEXA Skills', s["desc"], body, 1,
+                 canonical=f"{SITE_URL}/skills/{slug}.html")
 
 
-def index_page(skills, by_dir, cities, ids, asset_id):
+def index_page(skills, by_dir, cities, ids):
     total = sum(len(v) for v in by_dir.values())
     by_stage = collections.defaultdict(list)
     for s in skills:
@@ -1145,11 +782,11 @@ def index_page(skills, by_dir, cities, ids, asset_id):
     pipe = []
     for key, num, zh, en in STAGES:
         items = by_stage.get(key, [])
-        chips = "".join(f'<a class="chip" href="skills/{s["name"]}.html">{esc(s["zh"])}</a>' for s in items) \
+        chips = "".join(f'<a class="chip" href="skills/{s["name"]}.html">{label("skill_" + s["name"])}</a>' for s in items) \
             or '<span class="chip soon">即将上线</span>'
         pipe.append(f'<div class="stage {"on" if items else "off"} rv"><div class="node">{num}</div>'
-                    f'<h3>{zh}<small>{en.upper()}</small></h3><div class="chips">{chips}</div></div>')
-    always = "".join(f'<a class="chip" href="skills/{s["name"]}.html">{esc(s["zh"])}</a>' for s in by_stage["cross-cutting"])
+                    f'<h3>{label("stage_" + key)}</h3><div class="chips">{chips}</div></div>')
+    always = "".join(f'<a class="chip" href="skills/{s["name"]}.html">{label("skill_" + s["name"])}</a>' for s in by_stage["cross-cutting"])
 
     cards = []
     for s in skills:
@@ -1158,16 +795,15 @@ def index_page(skills, by_dir, cities, ids, asset_id):
         review_badge = ""
         if s["review"]:
             r_key, r_cls, _, _ = s["review"]
-            short_lbl = {"medical_reviewed": "已医学审核", "scope_reviewed": "来源复核", "pending": "待 Care 审核"}[r_key]
-            review_badge = f'<span class="rbadge {r_cls}">{short_lbl}</span>'
+            review_badge = f'<span class="rbadge {r_cls}">{label(r_key)}</span>'
         cards.append(f'<a class="card rv" data-stage="{s["stage"]}" data-mcp="{1 if s["meta"].get("mcp") else 0}" href="skills/{s["name"]}.html"><div class="meta">'
-                     f'<svg viewBox="0 0 24 24">{ICON.get(s["name"], "")}</svg><span class="tag">{st[1]} · {st[3]}{badge}</span></div>'
-                     f'<h3>{esc(s["zh"])}</h3><div class="en">{esc(s["en"])}</div><p>{esc(s["purpose"])}</p>'
+                     f'<svg viewBox="0 0 24 24">{ICON.get(s["name"], "")}</svg><span class="tag">{st[1]} · {label("stage_" + s["stage"])}{badge}</span></div>'
+                     f'<h3>{label("skill_" + s["name"])}</h3><p>{label("purpose_" + s["name"])}</p>'
                      f'<div class="foot"><span class="go">./skills/{s["name"]} →</span>{review_badge}</div></a>')
 
     present = [st for st in STAGES + [CROSS] if by_stage.get(st[0])]
-    filters = '<button class="on" data-f="all">全部 All · ' + str(len(skills)) + '</button>' + "".join(
-        f'<button data-f="{st[0]}">{st[2]} {st[3]} · {len(by_stage[st[0]])}</button>' for st in present) + \
+    filters = '<button class="on" data-f="all">' + label("all") + ' · ' + str(len(skills)) + '</button>' + "".join(
+        f'<button data-f="{st[0]}">{label("stage_" + st[0])} · {len(by_stage[st[0]])}</button>' for st in present) + \
         f'<button data-f="mcp">★ MCP · {sum(1 for s in skills if s["meta"].get("mcp"))}</button>'
 
     dirs = []
@@ -1180,32 +816,26 @@ def index_page(skills, by_dir, cities, ids, asset_id):
         def row_li(idx, r):
             rk = (r.get("ranking") or {}).get("rank")
             num = f"{rk:02d}" if isinstance(rk, int) else f"{idx + 1:02d}"
-            return f'<li><span>{num}</span>{esc(r["name_zh"])}</li>'
+            return f'<li><span>{num}</span>{hospital_name(r)}</li>'
         top = "".join(row_li(i, r) for i, r in enumerate(recs[:3]))
         rest = "".join(row_li(i + 3, r) for i, r in enumerate(recs[3:]))
-        spot = f' <span class="badge">★ 阶段重点</span>' if key == SPOTLIGHT_DIRECTION else ""
-        dirs.append(f'<div class="dir rv"><div class="top"><h4><a href="specialties/{key}.html" style="text-decoration:none">{zh}</a>{spot}</h4><span class="n">{len(recs)}</span></div>'
-                    f'<div class="en">{en} · {esc(spec or "")}</div><ol>{top}</ol>'
-                    f'<details><summary>+ 查看全部 {len(recs)} 家</summary><ol>{rest}</ol></details></div>')
+        spot = f' <span class="badge">{label("spotlight_badge")}</span>' if key == SPOTLIGHT_DIRECTION else ""
+        dirs.append(f'<div class="dir rv"><div class="top"><h4><a href="specialties/{key}.html" style="text-decoration:none">{label("dir_" + key)}</a>{spot}</h4><span class="n">{len(recs)}</span></div>'
+                    f'<div class="en">{label("natcm" if key == "tcm" else "fudan")}</div><ol>{top}</ol>'
+                    f'<details><summary>+ {label("show_all")} ({len(recs)})</summary><ol>{rest}</ol></details></div>')
     mx = max(cities.values())
-    bars = "".join(f'<div class="bar-row"><span>{esc(c)}</span><div class="track"><div class="fill" style="width:{n / mx * 100:.0f}%"></div></div><span class="v">{n}</span></div>'
+    bars = "".join(f'<div class="bar-row"><span>{label("city_" + c)}</span><div class="track"><div class="fill" style="width:{n / mx * 100:.0f}%"></div></div><span class="v">{n}</span></div>'
                    for c, n in cities.most_common(10))
 
-    term = f"""<span class="c-dim"># 1 · 一行接入实时 MCP（免登录）</span>
+    term = f"""<span class="c-dim"># 1 · {label("connect")}</span>
 <span class="c-t">$</span> claude mcp add --transport http nexa-travel {MCP_URL}
 
-<span class="c-dim"># 2 · 或克隆全部 Skills 到本地</span>
+<span class="c-dim"># 2 · {label("clone")}</span>
 <span class="c-t">$</span> git clone {REPO} &amp;&amp; cp -r skillset/skills/* ~/.claude/skills/
 
-<span class="c-dim"># 3 · 用自然语言调用 just ask</span>
-<span class="c-v">›</span> <span class="c-w">一位 47 岁泰国患者，左乳浸润性导管癌，想来广州看第二意见</span>
-
-<span class="c-b">●</span> needs-assessment        <span class="c-t">✓</span> 适合推进 · 肿瘤
-<span class="c-b">●</span> medical-record-summary  <span class="c-t">✓</span> 4 份材料 → 中英双语摘要
-<span class="c-b">●</span> compliance-check        <span class="c-t">✓</span> 跨境传输已获同意
-<span class="c-b">●</span> hospital-lookup         <span class="c-t">✓</span> 肿瘤学 · 最多 3 家 · 核对来源
-<span class="c-b">●</span> doctor-matching         <span class="c-t">✓</span> 候选 3 家 · 含待确认问题
-<span class="c-p">◆</span> 输出已附医学声明 · 以执业医生意见为准 <span class="cursor"></span>"""
+<span class="c-dim"># 3 · {label("try")}</span>
+<span class="c-v">›</span> <span class="c-w">{label("try_example")}</span>
+<span class="c-b">●</span> credential-verification <span class="c-t">✓</span> {label("try_result")}<span class="cursor"></span>"""
 
     body = f"""
 <section class="hero"><canvas id="ribbons" aria-hidden="true"></canvas><div class="wrap">
@@ -1232,7 +862,7 @@ def index_page(skills, by_dir, cities, ids, asset_id):
     <div class="tr-head">
       <div class="pg-title"><span class="dot"></span><span data-i18n="trace_title">Agent Journey Trace Replay · 端到端执行回放</span></div>
       <div class="pg-tabs">
-        {"".join(f'<button type="button"{" class=\"on\"" if i == 0 else ""}>{esc(c["tab"])}</button>' for i, c in enumerate(TRACE_CASES))}
+        {"".join(f'<button type="button"{" class=\"on\"" if i == 0 else ""}>{label(f"trace_{i}_tab")}</button>' for i, c in enumerate(TRACE_CASES))}
       </div>
     </div>
     <div class="tr-prompt">
@@ -1247,23 +877,23 @@ def index_page(skills, by_dir, cities, ids, asset_id):
           <div id="tr-meta"></div>
         </div>
         <div class="tr-grid">
-          <div class="tr-box"><div class="lbl">Input / Tool Arguments</div><pre id="tr-in"></pre></div>
-          <div class="tr-box"><div class="lbl">Sourced Output</div><pre id="tr-out"></pre></div>
+          <div class="tr-box"><div class="lbl">{label("trace_input")}</div><pre id="tr-in"></pre></div>
+          <div class="tr-box"><div class="lbl">{label("trace_output")}</div><pre id="tr-out"></pre></div>
         </div>
         <div class="tr-guard">
           <span id="tr-guard"></span>
           <a id="tr-link" href="#" style="color:var(--fg);text-decoration:none;border-bottom:1px solid var(--teal)"></a>
         </div>
         <div class="tr-ctrl">
-          <button type="button" class="copy-btn primary" id="tr-play">▶ 自动回放 Play</button>
-          <button type="button" class="copy-btn" id="tr-next">下一步 Step →</button>
-          <button type="button" class="copy-btn" id="tr-reset">↺ 重置 Reset</button>
+          <button type="button" class="copy-btn primary" id="tr-play">{label("tr_play")}</button>
+          <button type="button" class="copy-btn" id="tr-next">{label("tr_next")}</button>
+          <button type="button" class="copy-btn" id="tr-reset">{label("tr_reset")}</button>
         </div>
       </div>
     </div>
   </div>
 </div>
-<script id="trace-data" type="application/json">{json.dumps(TRACE_CASES, ensure_ascii=False)}</script>
+<script id="trace-data" type="application/json">{json.dumps(clean_trace_data(TRACE_CASES), ensure_ascii=False)}</script>
 </div></section>
 
 <section class="block" id="skills" style="padding-top:40px"><div class="wrap">
@@ -1305,16 +935,16 @@ def index_page(skills, by_dir, cities, ids, asset_id):
       </div>
       <div class="pg-out">
         <div class="pg-meta">
-          <span class="pg-pill" id="pg-status">Ready</span>
+          <span class="pg-pill" id="pg-status">{label("play_pending")}</span>
           <div class="pg-view-tabs">
-            <button type="button" class="on" data-v="visual">Visual · 可视化</button>
-            <button type="button" data-v="parsed">Result JSON</button>
-            <button type="button" data-v="req">RPC Request</button>
-            <button type="button" data-v="raw">Raw</button>
+            <button type="button" class="on" data-v="visual" data-i18n="visual">可视化</button>
+            <button type="button" data-v="parsed" data-i18n="parsed">结果 JSON</button>
+            <button type="button" data-v="req" data-i18n="request">RPC 请求</button>
+            <button type="button" data-v="raw" data-i18n="raw">原始响应</button>
           </div>
         </div>
-        <div class="pg-vis" id="pg-vis">Loading live response…</div>
-        <pre class="pg-pre" id="pg-out" style="display:none">Loading live response…</pre>
+        <div class="pg-vis" id="pg-vis">{label("play_pending")}</div>
+        <pre class="pg-pre" id="pg-out" style="display:none">{label("play_pending")}</pre>
       </div>
     </div>
   </div>
@@ -1322,15 +952,15 @@ def index_page(skills, by_dir, cities, ids, asset_id):
 
 <div class="install-grid rv">
   <div class="install-box">
-    <div class="top"><span>01 · Agent Skills CLI (skills.sh / Cursor / Codex)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="npx skills add NEXALongevity/skillset">Copy</button></div>
+    <div class="top"><span>01 · Agent Skills CLI (skills.sh / Cursor / Codex)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="npx skills add NEXALongevity/skillset" data-i18n="copy">复制</button></div>
     <code>npx skills add NEXALongevity/skillset</code>
   </div>
   <div class="install-box">
-    <div class="top"><span>02 · Remote MCP (ChatGPT / Codex / Claude)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}">Copy</button></div>
+    <div class="top"><span>02 · Remote MCP (ChatGPT / Codex / Claude)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="claude mcp add --transport http nexa-travel {MCP_URL}" data-i18n="copy">复制</button></div>
     <code>claude mcp add --transport http nexa-travel {MCP_URL}</code>
   </div>
   <div class="install-box">
-    <div class="top"><span>03 · OpenAPI 3.1 REST (Coze / Dify / n8n)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="https://mcp.nxlongevity.com/openapi.json">Copy</button></div>
+    <div class="top"><span>03 · OpenAPI 3.1 REST (Coze / Dify / n8n)</span><button type="button" class="copy-btn" style="padding:3px 9px" data-copy="https://mcp.nxlongevity.com/openapi.json" data-i18n="copy">复制</button></div>
     <code>https://mcp.nxlongevity.com/openapi.json</code>
   </div>
 </div>
@@ -1360,14 +990,14 @@ def index_page(skills, by_dir, cities, ids, asset_id):
 <h2 class="title rv" data-i18n="start_title">两分钟接入，顾问变专家团。</h2>
 <p class="sub rv" style="margin-bottom:28px" data-i18n="start_sub">面向非技术跨境医疗顾问提供零安装模板；面向全球高需求客源地提供 16 国官方就医指南与八大卓越专科（含阶段重点专题：血液病）。</p>
 <div class="tpl-grid rv" style="margin-top:0">
-  <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4 data-i18n="tpl_claude_t">Claude Project 模板 →</h4><p data-i18n="tpl_claude_d">在 Claude.ai 中选择工作流并连接只读 MCP，无需命令行。</p></a>
+  <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Claude</div><h4 data-i18n="tpl_claude_t">Claude Project 模板 →</h4><p data-i18n="tpl_claude_d">在 Claude.ai 中选择工作流并连接只读 MCP，无需命令行。</p></a>
   <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">ChatGPT &amp; Codex · 02</div><h4 data-i18n="tpl_gpt_t">ChatGPT &amp; Codex 插件指南 →</h4><p data-i18n="tpl_gpt_d">原生 Skills + 远程 MCP 插件打包与接入，适配 ChatGPT Chat / Work 与 Codex。</p></a>
-  <a class="tpl" href="partner.html" style="border-color:rgba(46,230,200,.35)"><div class="k">Partner · MCP Key</div><h4 data-i18n="tpl_partner_t">申请机构注册 MCP Key →</h4><p data-i18n="tpl_partner_d">绑定机构配额、查看月度用量，优先对接 NEXA Care 跨境履约平台。</p></a>
+  <a class="tpl" href="partner.html" style="border-color:rgba(46,230,200,.35)"><div class="k">{label("nav_partner")}</div><h4 data-i18n="tpl_partner_t">申请机构注册 MCP Key →</h4><p data-i18n="tpl_partner_d">绑定机构配额、查看月度用量，优先对接 NEXA Care 跨境履约平台。</p></a>
 </div>
 <div class="tpl-grid rv" style="margin-top:14px">
-  <a class="tpl" href="specialties/index.html"><div class="k">Centers of Excellence · ★ Spotlight</div><h4 data-i18n="tpl_centers_t">八大卓越专科参考医院库 →</h4><p data-i18n="tpl_centers_d">7 大常设专科（含中医·整合与生活方式医学）+ 阶段重点：血液病，共 {total} 条核实记录。</p></a>
-  <a class="tpl" href="guides/index.html"><div class="k">Global · 16 Countries</div><h4 data-i18n="tpl_guides_t">全球 16 国赴华就医指南 →</h4><p data-i18n="tpl_guides_d">覆盖东盟、中亚、中东、欧亚等中国周边及友好国家官方入境与医院指南。</p></a>
-  <a class="tpl" href="status.html"><div class="k">Transparency · Live</div><h4 data-i18n="tpl_status_t">系统状态与审核看板 →</h4><p data-i18n="tpl_status_d">实时探测 MCP 延迟、7 天 KV 调用量与 NEXA Care 临床审核进度。</p></a>
+  <a class="tpl" href="specialties/index.html"><div class="k">{label("centers_crumb")}</div><h4 data-i18n="tpl_centers_t">八大卓越专科参考医院库 →</h4><p data-i18n="tpl_centers_d">7 大常设专科（含中医·整合与生活方式医学）+ 阶段重点：血液病，共 {total} 条核实记录。</p></a>
+  <a class="tpl" href="guides/index.html"><div class="k">{label("guides_crumb")}</div><h4 data-i18n="tpl_guides_t">全球 16 国赴华就医指南 →</h4><p data-i18n="tpl_guides_d">覆盖东盟、中亚、中东、欧亚等中国周边及友好国家官方入境与医院指南。</p></a>
+  <a class="tpl" href="status.html"><div class="k">{label("status_crumb")}</div><h4 data-i18n="tpl_status_t">系统状态与审核看板 →</h4><p data-i18n="tpl_status_d">实时探测 MCP 延迟、7 天 KV 调用量与 NEXA Care 临床审核进度。</p></a>
 </div>
 
 <details class="fold rv"><summary><span data-i18n="cli_fold_summary">开发者 CLI 接入步骤与示例会话</span></summary>
@@ -1375,11 +1005,11 @@ def index_page(skills, by_dir, cities, ids, asset_id):
 <div class="split">
 <div>
 <ol class="steps">
-<li><b>一行接入实时 MCP</b>免登录，或绑定注册 Key 解锁机构配额与用量统计。</li>
-<li><b>克隆全部 Skills</b>放进 Claude Code、Cursor 或任何支持 Agent Skills 的工具。</li>
-<li><b>拿到可复核的结果</b>每条信息均带官方来源与核实日期，CI 自动校验。</li>
+<li><b>{label("connect")}</b>{label("setup1")}</li>
+<li><b>{label("clone")}</b>{label("setup2")}</li>
+<li><b>{label("try")}</b>{label("setup3")}</li>
 </ol></div>
-<div class="term"><div class="bar"><i></i><i></i><i></i><span>nexa-skills — example</span></div><pre>{term}</pre></div>
+<div class="term"><div class="bar"><i></i><i></i><i></i><span>nexa-skills · {label("example")}</span></div><pre>{term}</pre></div>
 </div></div></details>
 </div></section>
 
@@ -1391,26 +1021,26 @@ def index_page(skills, by_dir, cities, ids, asset_id):
 <details class="fold rv"><summary><span data-i18n="data_fold_summary">展开八大卓越专科 {len(ids)} 家医院明细与城市分布图表</span></summary>
 <div class="fold-body">
 <div class="data"><div class="dirs">{''.join(dirs)}</div>
-<div class="panel"><h4>城市分布 · Top 10</h4><div class="sm">{len(ids)} 家医院分布在 {len(cities)} 座城市（按记录数）</div>
+<div class="panel"><h4>{label("city_chart")}</h4><div class="sm">{label("city_count")}</div>
 <div class="bars">{bars}</div>
-<div class="src">来源：<a href="https://www.fdygs.com/news2023-1.aspx">复旦版 2023 年度中国医院专科声誉排行榜</a> · <a href="http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html">国家中医药管理局 2025 首批 11 家双中心名单</a> · 核实截至 2026-12-04 · 仅作公开参考，不代表临床推荐。</div></div>
+<div class="src">{label("source")} · <a href="https://www.fdygs.com/news2023-1.aspx">{label("fudan")}</a> · <a href="http://www.natcm.gov.cn/fajiansi/zhengcewenjian/2025-09-01/36811.html">{label("natcm")}</a> · {label("verified")} 2026-12-04 · {label("footer_disc")}</div></div>
 </div></div></details>
 
 <details class="fold rv" id="roadmap"><summary><span data-i18n="road_fold_summary">查看医学边界原则与产品路线图</span></summary>
 <div class="fold-body">
 <div class="prin">
-<div><div class="k">01 / SOURCED</div><h4>来源可溯</h4><p>医院与政策信息只用官方公开资料，逐条标注来源与核实日期。</p></div>
-<div><div class="k">02 / BOUNDED</div><h4>守医学边界</h4><p>只做信息整理与流程支持，不诊断、不推荐治疗，以执业医生意见为准。</p></div>
-<div><div class="k">03 / TRANSPARENT</div><h4>审核透明</h4><p>如实公开医学审核进度与数据新鲜度，不把未审核内容包装成临床定论。</p></div>
-<div><div class="k">04 / OPEN</div><h4>开源署名</h4><p>代码 Apache-2.0，内容 CC BY 4.0，自由使用，署名 NEXA Longevity。</p></div>
+<div><div class="k">01</div><h4>{label("evidence")}</h4><p>{label("evidence_desc")}</p></div>
+<div><div class="k">02</div><h4>{label("bounds")}</h4><p>{label("footer_disc")}</p></div>
+<div><div class="k">03</div><h4>{label("transparency")}</h4><p>{label("transparency_desc")}</p></div>
+<div><div class="k">04</div><h4>{label("open")}</h4><p>{label("open_desc")}</p></div>
 </div>
 <div class="road three" style="margin-top:24px">
-<div class="ver"><span class="v">v0.1</span><span class="st" style="color:var(--muted)">Shipped</span><ul>
-<li>8 个 P0 Skills</li><li>6 个方向 60 条医院记录，全部注明来源</li><li>医学术语表、开发规范与自动校验</li></ul></div>
-<div class="ver now"><span class="v">{VERSION}</span><span class="st">● Live</span><ul>
-<li>{len(skills)} 个 Skills + 交互式旅程回放</li><li>八大卓越专科（含中医整合 + 阶段重点血液病）{total} 条核实记录</li><li>11 个 MCP 工具 + 在线 Playground + 轻量注册 Key 与 KV 统计</li><li>5 语种切换（含阿语 RTL）+ 16 国就医指南 + 零安装模板</li></ul></div>
-<div class="ver"><span class="v">下一步</span><span class="st" style="color:var(--muted)">Next</span><ul>
-<li>医疗类 Skills 医学审核与 NEXA Care 医生目录 MCP 对接</li><li>第 8 卓越专科席位按阶段轮换推广 + 脑血管专科、民营与外资医院</li><li>跨境支付 MCP 与号源预约工作流</li><li>2027 签证续期自动监测 + 更多周边及友好国家指南</li></ul></div>
+<div class="ver"><span class="v">v0.1</span><span class="st">{label("released")}</span>
+<ul><li>{label("past1")}</li><li>{label("past2")}</li></ul></div>
+<div class="ver now"><span class="v">{VERSION}</span><span class="st">● {label("live")}</span>
+<ul><li>{label("now1")}</li><li>{label("now2")}</li><li>{label("now3")}</li></ul></div>
+<div class="ver"><span class="v">{label("next")}</span>
+<ul><li>{label("next1")}</li><li>{label("next2")}</li><li>{label("next3")}</li></ul></div>
 </div></div></details>
 </div></section>
 
@@ -1442,7 +1072,7 @@ def index_page(skills, by_dir, cities, ids, asset_id):
         ],
     }
     return shell("NEXA Skills · 跨境医疗旅游 Skills 库 | AI Skills for medical travel to China",
-                 "Open-source AI Skills & live MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", body, 0, canonical=f"{SITE_URL}/", json_ld=home_ld, asset_id=asset_id)
+                 "Open-source AI Skills & live MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", body, 0, canonical=f"{SITE_URL}/", json_ld=home_ld)
 
 
 def status_page(skills, by_dir, ids):
@@ -1476,14 +1106,14 @@ def status_page(skills, by_dir, ids):
 <div class="status-grid">
   <div class="stat-card" id="mcp-probe" data-endpoint="{MCP_URL}">
     <div class="k" data-i18n="st_mcp_k">实时 MCP 端点</div>
-    <div class="big" id="probe-state">Probing…</div>
+    <div class="big" id="probe-state">{label("probing")}</div>
     <div class="sm" id="probe-detail">{MCP_URL}</div>
   </div>
   <div class="stat-card">
     <div class="k" data-i18n="st_rev_k">NEXA Care 医学审核进度</div>
     <div class="big">{med_ok} / {review_total}</div>
     <div class="progress-track"><div class="progress-fill" style="width:{pct}%"></div></div>
-    <div class="sm">Reviewed: {med_ok} · Scope-checked: {scope_ok} · Pending: {pend}</div>
+    <div class="sm">{label("medical_reviewed")} · {med_ok}<div>{label("scope_reviewed")} · {scope_ok}</div>{label("pending")} · {pend}</div>
   </div>
   <div class="stat-card">
     <div class="k" data-i18n="st_ci_k">自动校验与持续集成</div>
@@ -1498,10 +1128,10 @@ def status_page(skills, by_dir, ids):
 
 <h2 class="title" style="margin-top:64px;font-size:32px" data-i18n="st_build_title">AI-Native 工程实践 · How We Build</h2>
 <div class="prin" style="margin-top:20px">
-  <div><div class="k">01 / CO-AUTHORED</div><h4 data-i18n="st_p1_t">人机协作开发</h4><p data-i18n="st_p1_d">由 NEXA 工程师与 AI Coding Agents 按同一套 CONTRIBUTING.md 规范协同迭代，所有变更走 PR 与自动校验。</p></div>
-  <div><div class="k">02 / DETERMINISTIC</div><h4 data-i18n="st_p2_t">拒绝幻觉计算</h4><p data-i18n="st_p2_d">签证规则、费用比价与资质核验全部抽离为只读 MCP 工具，附官方来源与核实日期，由测试套件回归验证。</p></div>
-  <div><div class="k">03 / AGENT-FIRST</div><h4 data-i18n="st_p3_t">对人对 AI 同源</h4><p data-i18n="st_p3_d">静态站点同时输出 llms.txt、llms-full.txt、skills.json 与 .well-known/mcp.json，方便全球 AI Agent 发现调用。</p></div>
-  <div><div class="k">04 / CLINICAL REVIEW</div><h4 data-i18n="st_p4_t">NEXA Care 医学把关</h4><p data-i18n="st_p4_d">医学审核进度仅统计直接涉及临床医疗内容的 Skills，由执业医生团队审核签发并公开留痕。</p></div>
+  <div><div class="k">01</div><h4 data-i18n="st_p1_t">人机协作开发</h4><p data-i18n="st_p1_d">由 NEXA 工程师与 AI Coding Agents 按同一套 CONTRIBUTING.md 规范协同迭代，所有变更走 PR 与自动校验。</p></div>
+  <div><div class="k">02</div><h4 data-i18n="st_p2_t">拒绝幻觉计算</h4><p data-i18n="st_p2_d">签证规则、费用比价与资质核验全部抽离为只读 MCP 工具，附官方来源与核实日期，由测试套件回归验证。</p></div>
+  <div><div class="k">03</div><h4 data-i18n="st_p3_t">对人对 AI 同源</h4><p data-i18n="st_p3_d">静态站点同时输出 llms.txt、llms-full.txt、skills.json 与 .well-known/mcp.json，方便全球 AI Agent 发现调用。</p></div>
+  <div><div class="k">04</div><h4 data-i18n="st_p4_t">NEXA Care 医学把关</h4><p data-i18n="st_p4_d">医学审核进度仅统计直接涉及临床医疗内容的 Skills，由执业医生团队审核签发并公开留痕。</p></div>
 </div>
 </div></section>"""
     return shell("System Status & Engineering | NEXA Skills",
@@ -1696,9 +1326,9 @@ def guides_index_page(visa):
         reg_key = f'reg_{g["region"]}'
         cards.append(
             f'<a class="guide-card" href="{g["slug"]}.html">'
-            f'<div class="top"><span class="reg" data-i18n="{esc(reg_key)}">{esc(g["region"])}</span><span class="tag">{esc(g["lang_badge"])}</span></div>'
-            f'<h3>{esc(c)} · {esc(g["zh"])}</h3><div class="nat">{esc(g["native"])}</div>'
-            f'<p>{esc(g["local_summary"])}</p>'
+            f'<div class="top"><span class="reg" data-i18n="{esc(reg_key)}">{esc(g["region"])}</span></div>'
+            f'<h3>{label("country_" + g["slug"])}</h3>'
+            f'<p>{label("summary_" + g["slug"])}</p>'
             f'<div class="go" data-i18n="{tag_key}">{esc(tag_zh)}</div></a>'
         )
     body = f"""
@@ -1715,23 +1345,9 @@ def guides_index_page(visa):
                  "Sourced China medical travel entry policy and hospital guides for Singapore, Malaysia, Thailand, Indonesia, Vietnam, UAE, Saudi Arabia, Qatar, Russia, Kazakhstan, Uzbekistan, Belarus, Australia, France, Spain, and US citizens.", body, 1, canonical=f"{SITE_URL}/guides/index.html")
 
 
-def guide_local_lang(g):
-    badge = g.get("lang_badge", "")
-    if "العربية" in badge:
-        return "ar"
-    if "Русский" in badge:
-        return "ru"
-    if "Español" in badge:
-        return "es"
-    if "Français" in badge:
-        return "fr"
-    if "中文" in badge:
-        return "zh"
-    return None
-
-
 def guide_country_page(g, visa, by_dir):
     c = g["country"]
+    country = label("country_" + g["slug"])
     as_of = visa["as_of"]
     sources = visa["sources"]
     u_map = {x["country"]: x for x in visa["unilateral_visa_free"]}
@@ -1746,7 +1362,7 @@ def guide_country_page(g, visa, by_dir):
         faq_answer = f"As of {as_of}, {c} holds a mutual visa exemption agreement with China for ordinary passports (in force since {m['in_force_since']}). Always confirm with the Chinese embassy whether planned hospitalisation or longer treatment requires a dedicated visa."
         routes.append(
             f'<div class="route-box hi"><h3 data-i18n="route_mutual_title">普通护照互免签证 · Mutual Visa Exemption</h3>'
-            f'<p>In force since <b>{esc(m["in_force_since"])}</b>. {esc(m["max_days_note"])}</p>'
+            f'<p>{label("route_" + g["slug"])}</p>'
             f'<p style="margin-top:8px;color:#ffb86b" data-i18n="route_mutual_warn">⚠ 就医边界提示：即使是互免签证国家，计划住院、手术或较长疗程前，请务必向中国使领馆确认是否需办理医疗签证或居留许可。</p></div>'
         )
     if c in u_map:
@@ -1755,8 +1371,8 @@ def guide_country_page(g, visa, by_dir):
         purposes = ", ".join(u.get("purposes", []))
         faq_answer = f"As of {as_of}, {c} is eligible for China's unilateral {u['max_days']}-day visa-free policy (valid until {u['valid_until']}), but published purposes ({purposes}) do not explicitly list medical treatment; applying for a visa is advised for planned clinical care."
         routes.append(
-            f'<div class="route-box hi"><h3><span data-i18n="route_unilateral_title">单方面免签政策 · Unilateral Visa-Free</span> ({u["max_days"]}d)</h3>'
-            f'<p>Valid until <b>{esc(u["valid_until"])}</b>. Published eligible purposes: <code>{esc(purposes)}</code>.</p>'
+            f'<div class="route-box hi"><h3><span data-i18n="route_unilateral_title">单方面免签政策 · Unilateral Visa-Free</span> ({u["max_days"]} {label("days")})</h3>'
+            f'<p>{label("route_" + g["slug"])}</p>'
             f'<p style="margin-top:8px;color:#ffb86b" data-i18n="route_unilateral_warn">⚠ 就医与到期风险：公开的单方面免签事由未明确列举「就医治疗」，且跨政策截止日期的行程需提前确认延期公告或申办签证。</p></div>'
         )
     if not routes:
@@ -1777,36 +1393,25 @@ def guide_country_page(g, visa, by_dir):
         f'<p data-i18n="route_fallback_desc">适用于计划住院、手术、多周期肿瘤/血液病/康复治疗，或任何超出短期免签停留天数的行程。</p></div>'
     )
 
-    loc_code = guide_local_lang(g)
-    loc_html = ""
-    if loc_code and loc_code in LOCAL_GUIDANCE:
-        lg = LOCAL_GUIDANCE[loc_code]
-        lis = "".join(f"<li style='margin:6px 0'>{esc(item)}</li>" for item in lg["items"])
-        loc_html = (
-            f'<div class="route-box hi" dir="{lg["dir"]}" style="margin:28px 0">'
-            f'<h3>{esc(lg["title"])}</h3>'
-            f'<ul style="margin:10px 0 0;padding-inline-start:20px;color:#cfd6e6;font-size:14.5px;line-height:1.75">{lis}</ul></div>'
-        )
-
     src_items = []
     for sid in sorted(used_src_ids):
         s = sources.get(sid)
         if s:
-            src_items.append(f'<li><a href="{esc(s["url"])}">{esc(s["title"])}</a> <span class="mono" style="color:var(--dim)">({esc(sid)})</span></li>')
+            src_items.append(f'<li><a href="{esc(s["url"])}">{label("source_" + sid)}</a> <span class="mono" style="color:var(--dim)">({esc(sid)})</span></li>')
 
     hosp_rows = []
     for key, zh, en, _ in DIRECTIONS:
         recs = by_dir.get(key)
         if not recs:
             continue
-        top3 = " · ".join(f'{esc(r["name_zh"])} ({esc(r["city"])})' for r in recs[:3])
-        spot = ' <span class="badge">★ Spotlight</span>' if key == SPOTLIGHT_DIRECTION else ""
+        top3 = " · ".join(f'{hospital_name(r)} ({label("city_" + r["city"])})' for r in recs[:3])
+        spot = f' <span class="badge">{label("spotlight_badge")}</span>' if key == SPOTLIGHT_DIRECTION else ""
         hosp_rows.append(
             f'<tr><td><a href="../specialties/{key}.html" style="color:var(--teal);text-decoration:none">'
-            f'<b data-i18n="dir_{key}">{esc(zh)}</b></a>{spot}<br><span style="color:var(--dim);font-size:12px">{esc(en)}</span></td><td>{top3}</td></tr>'
+            f'<b data-i18n="dir_{key}">{esc(zh)}</b></a>{spot}</td><td>{top3}</td></tr>'
         )
 
-    mcp_prompt = f'Use NEXA MCP ({MCP_URL}) tool visa_entry_options for nationality "{c}" (purpose: medical) and help prepare a cross-border medical travel checklist for China.'
+
     guide_ld = {
         "@context": "https://schema.org",
         "@type": "FAQPage",
@@ -1826,20 +1431,20 @@ def guide_country_page(g, visa, by_dir):
     }
     body = f"""
 <section class="doc-hero"><div class="wrap">
-<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html" data-i18n="guides_crumb">全球国家指南</a> / {esc(c)}</div>
-<h1><span data-i18n="guide_h1_pre">赴华就医核实指南：</span><span class="grad">{esc(c)}</span></h1>
-<div class="en">{esc(g["native"])} · {esc(g["zh"])} · Verified {esc(as_of)}</div>
-<p class="desc">{esc(g["local_summary"])}</p>
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html" data-i18n="guides_crumb">全球国家指南</a> / {country}</div>
+<h1><span data-i18n="guide_h1_pre">赴华就医核实指南：</span><span class="grad">{country}</span></h1>
+<div class="en">{label("verified")} {esc(as_of)}</div>
+<p class="desc">{label("summary_" + g["slug"])}</p>
 <div class="copy-row" style="margin-top:20px">
   <a class="btn primary" href="../index.html#playground" data-i18n="guide_cta_pg">⚡ 在线试用 MCP →</a>
   <a class="btn ghost" href="../partner.html" data-i18n="guide_cta_partner">机构合作 / 注册 MCP Key</a>
-  <button type="button" class="copy-btn" data-copy="{esc(mcp_prompt)}" data-i18n="guide_cta_copy">复制 AI 核查提示词</button>
+  <button type="button" class="copy-btn" data-copy="" data-prompt="guide_prompt" data-context="{MCP_URL} · nationality={esc(c)} · purpose=medical" data-i18n="guide_cta_copy">复制 AI 核查提示词</button>
 </div>
 </div></section>
 <section class="block" style="padding:48px 0 80px"><div class="wrap">
-{loc_html}
+<div class="route-box hi"><p>{label("guide_tips")}</p></div>
 <h2 class="title" style="font-size:30px" data-i18n="guide_s1_title">1. 入境与签证路径 · Entry &amp; Visa Pathways</h2>
-<p class="sub" style="margin-bottom:24px"><span data-i18n="guide_s1_sub">直接生成自已核实的 mcp/data/visa.json。出发前请务必与中国驻当地使领馆复核最新政策。</span> (as_of {esc(as_of)})</p>
+<p class="sub" style="margin-bottom:24px"><span data-i18n="guide_s1_sub">直接生成自已核实的 mcp/data/visa.json。出发前请务必与中国驻当地使领馆复核最新政策。</span> ({esc(as_of)})</p>
 {"".join(routes)}
 
 <h2 class="title" style="font-size:30px;margin-top:56px" data-i18n="guide_s2_title">2. 八大卓越专科参考医院 · Centers of Excellence</h2>
@@ -1848,9 +1453,9 @@ def guide_country_page(g, visa, by_dir):
 
 <h2 class="title" style="font-size:30px;margin-top:56px" data-i18n="guide_s3_title">3. 本行程推荐调用的 Skills</h2>
 <div class="tpl-grid">
-  <a class="tpl" href="../skills/visa-entry-policy.html"><div class="k">Travel · MCP</div><h4 data-i18n="rec_visa_t">签证与入境政策核查 →</h4><p data-i18n="rec_visa_d">核查具体入境日期、停留天数与政策到期风险。</p></a>
-  <a class="tpl" href="../skills/china-payment-readiness.html"><div class="k">Travel · Payment</div><h4 data-i18n="rec_pay_t">来华支付准备 →</h4><p data-i18n="rec_pay_d">来华前境外银行卡绑定微信/支付宝与医院支付准备。</p></a>
-  <a class="tpl" href="../skills/second-opinion-prep.html"><div class="k">Assess · Clinical</div><h4 data-i18n="rec_so_t">第二诊疗意见准备 →</h4><p data-i18n="rec_so_d">整理英文/母语病历、影像与问题清单，避免漏项。</p></a>
+  <a class="tpl" href="../skills/visa-entry-policy.html"><div class="k">{label("stage_travel")}</div><h4 data-i18n="rec_visa_t">签证与入境政策核查 →</h4><p data-i18n="rec_visa_d">核查具体入境日期、停留天数与政策到期风险。</p></a>
+  <a class="tpl" href="../skills/china-payment-readiness.html"><div class="k">{label("stage_travel")}</div><h4 data-i18n="rec_pay_t">来华支付准备 →</h4><p data-i18n="rec_pay_d">来华前境外银行卡绑定微信/支付宝与医院支付准备。</p></a>
+  <a class="tpl" href="../skills/second-opinion-prep.html"><div class="k">{label("stage_assess")}</div><h4 data-i18n="rec_so_t">第二诊疗意见准备 →</h4><p data-i18n="rec_so_d">整理英文/母语病历、影像与问题清单，避免漏项。</p></a>
 </div>
 
 <h2 class="title" style="font-size:24px;margin-top:56px" data-i18n="guide_s4_title">官方核实来源 · Official Sources Checked</h2>
@@ -1869,12 +1474,12 @@ def specialties_index_page(by_dir):
         cities = sorted({r["city"] for r in recs})
         is_spot = key == SPOTLIGHT_DIRECTION
         style = ' style="border-color:rgba(46,230,200,.45);background:rgba(46,230,200,.04)"' if is_spot else ""
-        top_html = f'<span class="reg" data-i18n="spotlight_badge">★ {SPOTLIGHT_LABEL}</span>' if is_spot else f'<span class="reg">{len(recs)} Hospitals</span>'
+        top_html = f'<span class="reg" data-i18n="spotlight_badge">★ {SPOTLIGHT_LABEL}</span>' if is_spot else f'<span class="reg">{label("hospitals")} · {len(recs)}</span>'
         cards.append(
             f'<a class="guide-card" href="{key}.html"{style}>'
-            f'<div class="top">{top_html}<span class="tag">{esc(spec or "")}</span></div>'
-            f'<h3 data-i18n="dir_{key}">{esc(zh)}</h3><div class="nat">{esc(en)}</div>'
-            f'<p>{len(recs)} hospitals · {", ".join(cities[:4])}{"…" if len(cities) > 4 else ""}</p>'
+            f'<div class="top">{top_html}</div>'
+            f'<h3 data-i18n="dir_{key}">{esc(zh)}</h3>'
+            f'<p>{", ".join(label("city_" + name) for name in cities[:4])}{"…" if len(cities) > 4 else ""}</p>'
             f'<div class="go" data-i18n="centers_view_all">查看全部参考医院 →</div></a>'
         )
     body = f"""
@@ -1905,12 +1510,12 @@ def specialty_page(key, zh, en, spec, recs):
         ver = str(r.get("verified_on") or "")
         rows.append(
             f'<tr>{col1_html}'
-            f'<td><b>{esc(r["name_zh"])}</b><br><span style="color:var(--dim);font-size:12.5px">{esc(name_en)}</span></td>'
-            f'<td>{esc(r["city"])}</td><td class="mono">{esc(r.get("type",""))}</td>'
-            f'<td class="mono"><a href="{esc(src_url)}" style="color:var(--teal)">Source</a> · {esc(ver)}</td></tr>'
+            f'<td><b>{hospital_name(r)}</b></td>'
+            f'<td>{label("city_" + r["city"])}</td><td>{label(r["type"])}</td>'
+            f'<td class="mono"><div><a href="{esc(src_url)}" style="color:var(--teal)">{label("source")}</a> · <bdi>{esc(ver)}</bdi></div></td></tr>'
         )
         ld_items.append({"@type": "ListItem", "position": pos, "name": f'{r["name_zh"]} ({name_en})' if name_en else r["name_zh"]})
-    prompt = f'Use NEXA MCP ({MCP_URL}) tool cost_checklist(direction="{key}") and credential_lookup(direction="{key}") to prepare a sourced {en.lower()} care plan in China.'
+
     spec_ld = {
         "@context": "https://schema.org",
         "@type": "MedicalWebPage",
@@ -1929,23 +1534,23 @@ def specialty_page(key, zh, en, spec, recs):
     desc_zh = UI_I18N["zh"][desc_key]
     body = f"""
 <section class="doc-hero"><div class="wrap">
-<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html" data-i18n="centers_crumb">卓越专科</a> / {esc(key)}</div>
+<div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="index.html" data-i18n="centers_crumb">卓越专科</a> / {label("dir_" + key)}</div>
 <h1><span data-i18n="spec_h1_pre">中国参考医院目录：</span><span class="grad" data-i18n="dir_{key}">{esc(zh)}</span></h1>
-<div class="en">{esc(en)} · {esc(spec or "")} · {len(recs)} Verified Hospitals</div>
+<div class="en">{label("natcm" if key == "tcm" else "fudan")} · {label("hospitals")} · {len(recs)}</div>
 <p class="desc" data-i18n="{desc_key}">{esc(desc_zh)}</p>
 <div class="copy-row" style="margin-top:20px">
   <a class="btn primary" href="../index.html#playground" data-i18n="spec_cta_pg">⚡ 在线试用 MCP →</a>
   <a class="btn ghost" href="../partner.html" data-i18n="spec_cta_partner">机构对接 / 注册 MCP Key</a>
-  <button type="button" class="copy-btn" data-copy="{esc(prompt)}" data-i18n="spec_cta_copy">复制 AI 专科核查提示词</button>
+  <button type="button" class="copy-btn" data-copy="" data-prompt="spec_prompt" data-context="{MCP_URL} · direction={esc(key)}" data-i18n="spec_cta_copy">复制 AI 专科核查提示词</button>
 </div>
 </div></section>
 <section class="block" style="padding:48px 0 80px"><div class="wrap">
 {spot_banner}
-<table class="tbl"><thead><tr><th data-i18n="{first_col_key}">{first_col_zh}</th><th data-i18n="tbl_hospital">医院名称</th><th data-i18n="tbl_city">城市</th><th data-i18n="tbl_type">医院类型</th><th data-i18n="tbl_source">来源与核实日期</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
+<table class="tbl hospital-table"><thead><tr><th data-i18n="{first_col_key}">{first_col_zh}</th><th data-i18n="tbl_hospital">医院名称</th><th data-i18n="tbl_city">城市</th><th data-i18n="tbl_type">医院类型</th><th data-i18n="tbl_source">来源与核实日期</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <div class="tpl-grid" style="margin-top:36px">
-  <a class="tpl" href="../skills/hospital-lookup.html"><div class="k">Skill · Lookup</div><h4 data-i18n="spec_card1_t">医生与机构档案查询 →</h4><p data-i18n="spec_card1_d">按城市或专科查找医院，核对记录来源与时效。</p></a>
-  <a class="tpl" href="../skills/cost-estimate.html"><div class="k">Skill · MCP</div><h4 data-i18n="spec_card2_t">费用预估与报价漏项核查 →</h4><p data-i18n="spec_card2_d">用 MCP 检查该专科常见费用项与书面报价漏项。</p></a>
-  <a class="tpl" href="../guides/index.html"><div class="k">Global · 16 Countries</div><h4 data-i18n="spec_card3_t">16 国赴华入境指南 →</h4><p data-i18n="spec_card3_d">查看不同国籍的免签/签证政策与就医风险。</p></a>
+  <a class="tpl" href="../skills/hospital-lookup.html"><div class="k">{label("stage_learn")}</div><h4 data-i18n="spec_card1_t">医生与机构档案查询 →</h4><p data-i18n="spec_card1_d">按城市或专科查找医院，核对记录来源与时效。</p></a>
+  <a class="tpl" href="../skills/cost-estimate.html"><div class="k">{label("nav_skills")}</div><h4 data-i18n="spec_card2_t">费用预估与报价漏项核查 →</h4><p data-i18n="spec_card2_d">用 MCP 检查该专科常见费用项与书面报价漏项。</p></a>
+  <a class="tpl" href="../guides/index.html"><div class="k">{label("guides_crumb")}</div><h4 data-i18n="spec_card3_t">16 国赴华入境指南 →</h4><p data-i18n="spec_card3_d">查看不同国籍的免签/签证政策与就医风险。</p></a>
 </div>
 </div></section>"""
     return shell(f"China {en} Hospitals ({zh}) | NEXA Skills",
@@ -2000,13 +1605,13 @@ def partner_page(skill_count):
 </div>
 
 <h2 class="title" style="font-size:28px;margin-top:56px" data-i18n="partner_how_title">如何使用注册 MCP Key</h2>
-<div class="term" style="margin-top:16px" dir="ltr"><div class="bar"><i></i><i></i><i></i><span>Bearer Auth + Self-Check Quota</span></div><pre><span class="c-dim"># 1 · Call any MCP tool with your registered key (tracks org quota, zero patient PII)</span>
+<div class="term" style="margin-top:16px" dir="ltr"><div class="bar"><i></i><i></i><i></i><span>{label("auth")}</span></div><pre><span class="c-dim"># 1 · {label("auth1")}</span>
 <span class="c-t">$</span> curl -s -X POST {MCP_URL} \\
     -H "Authorization: Bearer &lt;YOUR_NEXA_MCP_KEY&gt;" \\
     -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" \\
     -d '{{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{{"name":"visa_entry_options","arguments":{{"nationality":"Singapore"}}}}}}'
 
-<span class="c-dim"># 2 · Check monthly usage and remaining quota anytime</span>
+<span class="c-dim"># 2 · {label("auth2")}</span>
 <span class="c-t">$</span> curl -s https://mcp.nxlongevity.com/metrics/me -H "Authorization: Bearer &lt;YOUR_NEXA_MCP_KEY&gt;"</pre></div>
 
 <div class="route-box" style="margin-top:28px">
@@ -2020,21 +1625,23 @@ def partner_page(skill_count):
 
 def main():
     skills = load_skills()
-    translations = {
-        lang: {key: label.replace("{skill_count}", str(len(skills)))
-               for key, label in labels.items()}
-        for lang, labels in UI_I18N.items()
-    }
+    global LABELS, ASSET_ID
+    by_dir, cities, ids = load_data()
+    visa = load_visa_data()
+    LABELS = translations(skills, by_dir, cities, ids, visa)
+    scripts = ROOT / "scripts"
+    app_js = (scripts / "site.js").read_text(encoding="utf-8").replace(
+        "/* INSERT_PLAYGROUND */", (scripts / "playground.js").read_text(encoding="utf-8"))
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "skills").mkdir(parents=True)
     (OUT / "guides").mkdir(parents=True)
     (OUT / "specialties").mkdir(parents=True)
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
-    i18n_js = "window.NEXA_I18N=" + json.dumps(translations, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    i18n_js = "window.NEXA_I18N=" + json.dumps(LABELS, ensure_ascii=False, separators=(",", ":")) + ";\n"
     (OUT / "i18n.js").write_text(i18n_js, encoding="utf-8")
-    # Homepage assets can change between catalog releases.
-    asset_id = hashlib.sha256((CSS + i18n_js).encode()).hexdigest()[:12]
+    (OUT / "app.js").write_text(app_js, encoding="utf-8")
+    ASSET_ID = hashlib.sha256((CSS + i18n_js + app_js).encode()).hexdigest()[:12]
     (OUT / "CNAME").write_text("skills.nxlongevity.com\n")
     (OUT / ".nojekyll").write_text("")
     brand_dir = ROOT / "assets" / "brand"
@@ -2044,8 +1651,6 @@ def main():
         shutil.copy2(brand_dir / "png" / "nexa-skills-mark-180.png", OUT / "apple-touch-icon.png")
     if (brand_dir / "png" / "nexa-skills-og-1200x630.png").exists():
         shutil.copy2(brand_dir / "png" / "nexa-skills-og-1200x630.png", OUT / "og.png")
-    by_dir, cities, ids = load_data()
-    visa = load_visa_data()
     for s in skills:
         (OUT / "skills" / f'{s["name"]}.html').write_text(skill_page(s), encoding="utf-8")
     (OUT / "guides" / "index.html").write_text(guides_index_page(visa), encoding="utf-8")
@@ -2058,7 +1663,7 @@ def main():
         if recs:
             (OUT / "specialties" / f"{key}.html").write_text(specialty_page(key, zh, en, spec, recs), encoding="utf-8")
             spec_count += 1
-    (OUT / "index.html").write_text(index_page(skills, by_dir, cities, ids, asset_id), encoding="utf-8")
+    (OUT / "index.html").write_text(index_page(skills, by_dir, cities, ids), encoding="utf-8")
     (OUT / "partner.html").write_text(partner_page(len(skills)), encoding="utf-8")
     (OUT / "status.html").write_text(status_page(skills, by_dir, ids), encoding="utf-8")
     write_machine_files(skills, by_dir, ids)
