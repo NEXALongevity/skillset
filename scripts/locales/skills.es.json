@@ -1,0 +1,1056 @@
+{
+  "aesthetics-compare-verify": [
+    "Comparación y verificación de procedimientos estéticos",
+    "Compara la recuperación, los viajes necesarios y los riesgos que conviene consultar antes de reservar un tratamiento estético en China.",
+    "Al valorar opciones o combinar un tratamiento con un viaje o un chequeo.",
+    "Procedimientos, días disponibles, número de viajes, alergias, operaciones previas y medicación. Centros y médicos candidatos si se conocen.",
+    [
+      "Clasifica cada procedimiento dentro de la cirugía, dermatología, odontología o medicina tradicional china estética.",
+      "Compara plazos de recuperación, visitas y riesgos. Pregunta al médico cuándo se podría volar.",
+      "Comprueba con credential-verification y verification_guide la licencia del centro, la especialidad autorizada, la cualificación del médico y el registro e indicaciones de productos y equipos ante la NMPA.",
+      "Descarta centros sin autorización y productos sin aprobar. Para cirugía utiliza post-op-recovery-itinerary y para visitas dentales repetidas, visa-itinerary. Revisa las comunicaciones con compliance-check."
+    ],
+    "Tabla comparativa, credenciales, descartes y próximos pasos.",
+    "No prometas resultados ni presentes fotos como prueba. No recomiendes profesionales sin verificar ni usos fuera de la indicación registrada.",
+    [
+      [
+        "Rinoplastia o relleno",
+        "Un solo viaje de 14 días, sin alergias ni cirugía nasal previa.",
+        "Consulta sobre anestesia, infección, edema y revisión tras la cirugía. El ácido hialurónico puede requerir otras sesiones y conlleva riesgo de oclusión vascular. Verifica la indicación nasal y si 14 días bastan para el seguimiento."
+      ],
+      [
+        "Estudio sin licencia acreditada",
+        "Fototerapia para manchas anunciada en redes sociales.",
+        "El registro sanitario local no muestra licencia ni autorización de medicina estética el 27/11/2026. Descarta el estudio y verifica una clínica de dermatología estética."
+      ]
+    ]
+  ],
+  "appointment-booking": [
+    "Cita con un especialista",
+    "Prepara y sigue la solicitud por canales oficiales del hospital hasta confirmar los datos del viaje.",
+    "Tras elegir un centro o un médico, recibir una indicación presencial en teleconsulta o cambiar una cita.",
+    "Hospital, servicio o médico, dos intervalos de fechas como mínimo, resumen clínico en chino e inglés, idioma, intérprete y tipo de documento sin número.",
+    [
+      "Identifica el departamento internacional, la consulta especial, la aplicación o el teléfono oficial. Señala lo pendiente de verificación.",
+      "Reúne el resumen, la lista de estudios e informes recientes y hasta tres preguntas.",
+      "Redacta la petición en chino e inglés. Indica si se necesita ayuda con el pago o la interpretación.",
+      "Registra el envío y la respuesta. Si pasan 48 horas sin respuesta, llama al número oficial.",
+      "Confirma sede, planta, fecha, ayuno, originales, identificación, tasas y cambios antes de pasar los datos a visa-itinerary y china-practical-guide."
+    ],
+    "Borrador, registro de seguimiento, confirmación y asuntos pendientes.",
+    "Evita intermediarios que revendan citas y exageraciones clínicas. Reserva los datos de contacto e identificación para el envío al hospital. Solo el hospital confirma la cita.",
+    [
+      [
+        "Cirugía mamaria en Shanghái",
+        "Paciente de Indonesia con resumen bilingüe. Fechas del 12 al 16 o del 19 al 23 de enero de 2027.",
+        "Solicita consulta e intérprete al departamento internacional. Pregunta por honorarios, documentos, ayuno, imágenes y cancelación. Llama en 48 horas si no responden."
+      ],
+      [
+        "Vuelo retrasado",
+        "Cita de cardiología en Pekín el 4 de marzo. El paciente arabófono llega el día 6.",
+        "Solicita el primer turno desde el día 6, mantiene la petición de intérprete y verifica si se conserva el pago. Actualiza el itinerario y la estancia."
+      ]
+    ]
+  ],
+  "case-review": [
+    "Registro y revisión de casos",
+    "Documenta el servicio sin identificar al paciente y convierte los problemas observados en mejoras de los procedimientos y datos.",
+    "Al cerrar un expediente, revisar la calidad mensual o investigar incidencias y quejas.",
+    "Hitos con fechas, resultado del servicio, posibles demoras, quejas y errores de datos.",
+    [
+      "Suprime nombre, documentos, contactos y número de historia. Utiliza franjas de edad y regiones.",
+      "Ordena consulta, selección, cita, entrada, ingreso, alta, regreso y primer seguimiento.",
+      "Mide el tiempo hasta la propuesta, la aceptación inicial del expediente y la disposición a recomendar si consta.",
+      "Recoge aciertos, problemas, causas, medidas y responsables.",
+      "Señala qué Skills y registros deben actualizarse y con qué fuentes. Confirma la desidentificación mediante compliance-check antes de archivar."
+    ],
+    "Resumen anonimizado, cronología, indicadores, revisión y actualizaciones.",
+    "Evalúa exclusivamente el servicio. No califiques decisiones médicas ni uses la revisión como publicidad.",
+    [
+      [
+        "Cierre de un caso de ortopedia",
+        "Persona de Oceanía de 50 a 59 años. Propuesta el día 2, cita el 9, operación el 33 y regreso el 55.",
+        "Se cumplió el objetivo de dos días. Un correo obsoleto causó cinco días sin respuesta. El equipo debe llamar a las 48 horas y actualizar el contacto con fuente y fecha."
+      ],
+      [
+        "Reclamación sobre una factura",
+        "El presupuesto omitía el coste del control tras el alta. Se aplicó el contrato.",
+        "Añade el control a cost_checklist en ortopedia. Actualiza cost-estimate y exige completar las exclusiones en quote-builder."
+      ]
+    ]
+  ],
+  "checkup-report-explainer": [
+    "Explicación de los resultados de un chequeo",
+    "Explica los hallazgos en lenguaje sencillo y prepara preguntas para el médico.",
+    "Cuando se recibe un informe, se necesita traducir sus indicaciones o se valora una revisión en China.",
+    "Informe y rangos de referencia, edad, sexo e idioma deseado. Antecedentes y medicación si constan.",
+    [
+      "Agrupa los resultados por sistemas. Conserva valores, unidades e intervalos originales.",
+      "Señala solo los elementos marcados o fuera del intervalo del informe. Explica qué miden y sus posibles asociaciones sin atribuir causas.",
+      "Destaca en la primera línea los valores críticos o avisos urgentes del médico. Distingue atención inmediata, consulta próxima y seguimiento periódico según el informe.",
+      "Prepara preguntas y remite a needs-assessment o doctor-matching si se requiere un especialista."
+    ],
+    "Alertas, anomalías con valores y referencias, resultados normales resumidos y preguntas.",
+    "No diagnostiques, modifiques umbrales ni recomiendes medicación o suplementos por un resultado aislado. Remite los nódulos y masas al especialista.",
+    [
+      [
+        "Colesterol y función hepática",
+        "Varón de 52 años. LDL 4,6 mmol/L (referencia <3,4), ALT 68 U/L (9–50) y esteatosis leve.",
+        "El informe no indica urgencia. Pregunta cuándo repetir los análisis, si algún medicamento influye en la ALT y qué hábitos revisar con el médico."
+      ],
+      [
+        "Nódulo tiroideo",
+        "Mujer de 38 años. Nódulo derecho de 0,9 × 0,7 cm, TI-RADS 4a.",
+        "El informe aconseja acudir pronto a cirugía tiroidea. Pregunta si procede una punción y cuándo repetir la ecografía. La categoría ecográfica no establece el diagnóstico."
+      ]
+    ]
+  ],
+  "china-healthcare-guide": [
+    "Guía del sistema sanitario chino",
+    "Explica cómo funcionan los hospitales chinos, las consultas internacionales y los pagos.",
+    "Ante la primera consulta de un paciente, una presentación para colaboradores o una pregunta sobre una especialidad.",
+    "Pregunta, destinatario e idioma de salida admitido por la versión original. Especialidad opcional.",
+    [
+      "Responde solo sobre el tema solicitado. Explica los niveles hospitalarios del 1 al 3 y categorías A, B y C, así como las diferencias entre centros públicos, privados e internacionales.",
+      "Describe las vías de atención internacional, cita, consulta, pruebas, revisión e ingreso. Verifica por adelantado depósitos y pago directo del seguro.",
+      "Adapta la respuesta al paciente o a la entidad que deriva. Cita fuentes oficiales y clasificaciones públicas para datos concretos.",
+      "Para traducciones chino-inglés aplica coincidencias exactas únicas de medical-terminology v1.3.0. Conserva nombres oficiales y marca términos dudosos o de otros idiomas como pendientes de verificación.",
+      "Propón una evaluación inicial o la consulta de perfiles."
+    ],
+    "Respuesta directa, apartados de hasta tres frases, próximo paso y aviso médico.",
+    "No declares un hospital superior ni prometas citas o resultados. Para importes remite a cost-estimate. Verifica normas de entrada y admisión.",
+    [
+      [
+        "Qué indica el grado 3A",
+        "¿Solo debo acudir a hospitales 3A?",
+        "Es el nivel institucional más alto. No clasifica cada servicio. Comprueba la experiencia pertinente para el caso y considera también centros especializados."
+      ],
+      [
+        "Coordinación desde Malasia",
+        "Una agencia pregunta cómo derivar pacientes internacionales.",
+        "Contacta con el departamento internacional o las consultas especiales. Prepara el resumen bilingüe, informes, imágenes y medicación. Verifica la aceptación, la cita, el depósito y el seguro antes de viajar. Explica al paciente las relaciones comerciales y las tarifas."
+      ]
+    ]
+  ],
+  "china-payment-readiness": [
+    "Preparar los pagos en China",
+    "Organiza un método principal y otro de reserva para cada gasto cotidiano y explica qué hacer si falla el pago.",
+    "Antes del viaje o ante problemas de registro, verificación, códigos del comercio o cobros pendientes.",
+    "Ciudades y fechas, red y país emisor de la tarjeta, monederos, disponibilidad de SMS y datos, gastos previstos, estado de la transacción y errores sin datos personales.",
+    [
+      "Revisa por separado compras, traslados, transporte público y depósitos. Comprueba el monedero actual antes de valorar Alipay o WeChat Pay con tarjeta extranjera, un monedero de viaje, tarjeta física o efectivo.",
+      "Consulta las fuentes oficiales, la aplicación, el emisor y el establecimiento. Anota condiciones, comisiones, límites, fecha y estado de verificación. Si faltan datos, ofrece una lista provisional.",
+      "Prepara una alternativa independiente del móvil y la tarjeta principal. Prueba una compra pequeña al llegar.",
+      "Ante cargos, preautorizaciones o pagos pendientes, aclara el resultado antes de repetir. Si consta que falló sin cargo, revisa conexión, SMS, tarjeta, código y límites.",
+      "Para gastos hospitalarios, transferencias o seguros acude a payment-insurance-claims."
+    ],
+    "Métodos por situación, comprobaciones previas, prueba al llegar, incidencias y fuentes fechadas.",
+    "El usuario gestiona sus claves, códigos, documentos y tarjetas exclusivamente por canales oficiales. Respeta los límites autorizados.",
+    [
+      [
+        "Sin número local",
+        "Dos visitantes en Shanghái con tarjetas británicas y SMS internacionales.",
+        "Comprueba la vinculación a Alipay y la preautorización del hotel. Lleva efectivo y verifica la venta presencial de billetes de metro."
+      ],
+      [
+        "Cobro pendiente",
+        "Visitante de Malasia en Cantón con Touch ’n Go y tarjeta física.",
+        "Conserva la referencia. Confirma con el restaurante y el monedero que no habrá doble cargo antes de usar la alternativa."
+      ]
+    ]
+  ],
+  "china-practical-guide": [
+    "Guía práctica para recibir atención en China",
+    "Prepara al paciente y a su acompañante para el registro, los pagos, la comunicación y las urgencias.",
+    "Una semana antes del viaje, la víspera de la primera visita o durante un ingreso.",
+    "Hospital y sede, tipo de visita e idioma. Indica si hay acompañante, intérprete o conexión móvil.",
+    [
+      "Confirma sede y planta. Lleva el pasaporte original y abre el expediente por un canal oficial.",
+      "Compara disponibilidad, idioma y coste de las consultas ordinarias, especiales e internacionales.",
+      "Verifica depósitos, métodos de pago y facturas con payment-insurance-claims. Prepara alternativas para gastos diarios con china-payment-readiness.",
+      "Organiza itinerancia o eSIM y descarga mapas y traductores sin conexión.",
+      "Distingue acompañamiento e interpretación médica. Prepara frases en el idioma del paciente, chino y pinyin sobre registro, pagos, dolor, alergias y ayuda.",
+      "Guarda la dirección del hospital, la información consular oficial y el número de emergencias médicas en China, 120."
+    ],
+    "Lista previa, pasos del día, pagos, conexión, frases útiles y contactos de emergencia.",
+    "Confirma las prácticas con el centro. Evita marcas y revendedores de citas. El acompañante no toma decisiones clínicas.",
+    [
+      [
+        "Primera consulta en Pekín",
+        "Paciente japonés con eSIM y sin acompañante.",
+        "Lleva pasaporte, cita, resumen bilingüe, imágenes y lista de medicamentos. Llega 30 minutos antes, confirma cómo recibir resultados, programa la revisión y conserva facturas."
+      ],
+      [
+        "Ingreso en Hangzhou",
+        "Cirugía laparoscópica con cónyuge e intérprete durante dos días.",
+        "Verifica depósito, conexión y normas de acompañamiento nocturno. El intérprete explica el consentimiento y el paciente firma. Solicita el desglose de gastos y guarda el teléfono de enfermería."
+      ]
+    ]
+  ],
+  "chronic-care-followup": [
+    "Seguimiento de enfermedades crónicas",
+    "Convierte las indicaciones médicas en un calendario y en informes periódicos para los equipos de China y del país de residencia.",
+    "Después del alta, ante una enfermedad crónica recién diagnosticada o para organizar controles conjuntos.",
+    "Enfermedad, tratamiento y controles prescritos con frecuencia y objetivos. Si existen, mediciones domiciliarias y contacto médico local.",
+    [
+      "Programa cada control e indica dónde se realizará.",
+      "Crea un registro doméstico con los objetivos fijados por el médico.",
+      "Extrae las alertas de las instrucciones o del informe de alta. Si faltan, solicita una lista al médico.",
+      "Resume cada mes o en cada control las tendencias, valores fuera de objetivo, adherencia y preguntas en chino e inglés.",
+      "Coordina la entrega al médico local con return-followup-handover."
+    ],
+    "Calendario, mediciones, alertas e informe de evolución.",
+    "No ajustes dosis ni fijes objetivos. Ante datos anómalos pide contactar con el médico. Ante señales de alarma prioriza la atención cercana o las emergencias locales.",
+    [
+      [
+        "Informe mensual de hipertensión",
+        "Amlodipino y dos tomas diarias de presión con objetivo médico <130/80 mmHg.",
+        "De 58 lecturas en 30 días, 31 cumplieron el objetivo y 9 alcanzaron o superaron 140/90, sobre todo por la mañana. Faltan dos lecturas y se omitieron dos dosis. Consulta el horario con el médico. Revisión al tercer mes."
+      ],
+      [
+        "Seguimiento tras cirugía de colon",
+        "Quimioterapia concluida y médico local disponible.",
+        "Según esta alta, durante dos años se indican CEA trimestral y TC abdominal y pélvica semestral, además de colonoscopia al año. Envía el informe traducido en la semana posterior a cada prueba y solicita las alarmas por escrito."
+      ]
+    ]
+  ],
+  "compliance-check": [
+    "Revisión de cumplimiento y riesgos",
+    "Detecta riesgos de privacidad, consentimiento, comunicación clínica y publicidad antes de difundir información.",
+    "Antes de enviar propuestas, publicar contenido, transferir historias clínicas o archivar ejemplos.",
+    "Texto o proceso, tipo de contenido, región si se conoce y estado del consentimiento escrito si hay datos personales.",
+    [
+      "Califica cada punto como conforme, en riesgo o no aplicable. Comprueba identificadores, necesidad mínima y autorización escrita para la transferencia internacional de datos sanitarios.",
+      "Revisa la normativa pertinente, incluida la PIPL china, el RGPD en la UE o el EEE y la HIPAA cuando intervengan centros de EE. UU. Comprueba el resto localmente.",
+      "Verifica la información sobre servicio, costes, riesgos, comisiones y decisiones compartidas entre médico y paciente.",
+      "Exige atribución médica de las conclusiones clínicas y el aviso estándar. Detecta garantías, testimonios como prueba, cifras sin fuente y tratamientos estéticos sin autorización o credenciales."
+    ],
+    "Resultado por punto, correcciones y normas que revisar. Los riesgos de privacidad o publicidad requieren como mínimo cambios. Detén la transferencia internacional sin consentimiento confirmado.",
+    "Oculta datos personales. No dictamines la legalidad ni cites artículos de memoria. Consulta a un abogado en asuntos importantes.",
+    [
+      [
+        "Publicidad en redes",
+        "Un anuncio para Emiratos identifica al paciente, promete curación sin efectos secundarios y ofrece un 50 % de descuento.",
+        "Retira la identidad, el testimonio y las garantías. Cita fuentes, explica las condiciones del descuento o elimínalo y añade el aviso médico. Consulta las normas locales."
+      ],
+      [
+        "Envío desde Alemania",
+        "Se plantea compartir por mensajería la historia completa, el pasaporte y una PET-TC sin consentimiento confirmado.",
+        "Detén el envío. Solicita autorización escrita con destinatario, fin, alcance y conservación. Envía solo resumen, anatomía patológica e imágenes necesarias por el canal oficial seguro del hospital. Revisa RGPD y PIPL."
+      ]
+    ]
+  ],
+  "contract-risk-check": [
+    "Revisión de riesgos contractuales",
+    "Identifica omisiones y cláusulas problemáticas en acuerdos de coordinación, derivación y colaboración hospitalaria.",
+    "Antes de firmar, al actualizar un acuerdo de servicios o ante una controversia.",
+    "Contrato íntegro, modalidad, papel de NEXA y jurisdicciones implicadas.",
+    [
+      "Comprueba que NEXA figura como entidad coordinadora y que no se le atribuye la responsabilidad clínica del centro.",
+      "Revisa alcance, responsabilidades, reclamaciones médicas, honorarios, devoluciones, cancelaciones y transparencia de comisiones.",
+      "Examina consentimiento, minimización y almacenamiento internacional de datos, publicidad, confidencialidad, terminación, resolución de conflictos y legislación aplicable.",
+      "Señala omisiones y condiciones perjudiciales para NEXA o injustas para el paciente. Formula preguntas para el abogado."
+    ],
+    "Resumen, cláusulas con riesgos y preguntas, omisiones y valoración preliminar para firmar, revisar o solicitar asesoramiento jurídico.",
+    "No emitas un dictamen ni determines la validez del acuerdo. Contrasta las normas con textos oficiales. Remite importes y responsabilidades a un abogado.",
+    [
+      [
+        "Derivación internacional",
+        "Contrato entre China y Emiratos que atribuye a NEXA todos los resultados médicos y prevé una comisión del 15 % sin cláusula de datos.",
+        "Consulta cómo asignar la responsabilidad al proveedor clínico y revelar la comisión. Añade protección de datos, ley aplicable y resolución de conflictos antes de firmar."
+      ],
+      [
+        "Acuerdo con el paciente",
+        "El contrato entre China y Australia excluye toda devolución una vez iniciado el servicio.",
+        "Define cuándo comienza el servicio y consulta si procede una devolución por etapas según los servicios realizados. Revisa la cláusula antes de firmar."
+      ]
+    ]
+  ],
+  "cost-estimate": [
+    "Estimación de gastos y comparación de presupuestos",
+    "Organiza los importes documentados y detecta diferencias de cobertura. MCP calcula y comprueba omisiones sin proporcionar precios.",
+    "Al revisar presupuestos hospitalarios o antes de preparar una oferta formal.",
+    "Especialidad, partidas, importes, cantidades, monedas, impuestos, vigencia y costes del viaje aportados. Margen habitual del 15 % y tipo de cambio fechado si se convierte.",
+    [
+      "Usa cost_checklist para revisar cobertura y gastos ausentes. Sin cifras confirmadas entrega solo la lista y las preguntas.",
+      "Distingue conceptos cotizados, incluidos en otro precio, excluidos, pendientes y ausentes. Solo registra cero si consta por escrito.",
+      "Usa cost_estimate con partidas desidentificadas. Separa costes conocidos y margen, conserva las divisas sin cambio fechado e identifica importes sin convertir.",
+      "Desde dos ofertas usa compare_quotes. Compara totales solo con igual alcance y moneda. Evita duplicados y verifica aplicación y devolución de anticipos.",
+      "Sin MCP, muestra y revisa las operaciones por moneda. Antes de emitir la oferta usa quote-builder y compliance-check."
+    ],
+    "Intervalo, desglose con fuentes, diferencias, omisiones, pagos y supuestos.",
+    "No inventes precios ni tipos de cambio. Evita juzgar tarifas. No envíes a MCP originales, datos clínicos o identificadores. Prevalece la liquidación escrita.",
+    [
+      [
+        "Dos presupuestos de reproducción asistida",
+        "A suma 37 000 CNY y B ofrece un paquete de 32 000 CNY. Estancia de 25 días.",
+        "Con alojamiento, interpretación y margen del 20 %, A asciende a 54 650–65 580 CNY sin fármacos. Falta aclarar medicación, conservación de embriones y cancelaciones antes de comparar."
+      ],
+      [
+        "Prótesis de rodilla",
+        "Cirugía e ingreso de 95 000–120 000 CNY y viaje de 28 540 CNY con cambio aportado el 26/11/2026.",
+        "Con margen del 15 % en el máximo, el intervalo es 123 540–170 821 CNY. Faltan revisión, rehabilitación y posibles extras. Solicita el presupuesto local por escrito."
+      ]
+    ]
+  ],
+  "credential-verification": [
+    "Verificación de credenciales médicas y sanitarias",
+    "Contrasta los registros de NEXA con las fuentes oficiales de licencia, habilitación profesional y registro de productos.",
+    "Antes de comunicar candidatos, evaluar un nuevo colaborador o revisar tratamientos estéticos.",
+    "Tipo de entidad, profesional, medicamento o dispositivo y nombre. Ciudad y acreditaciones declaradas si se conocen.",
+    [
+      "Consulta credential_lookup y recoge lista de referencia, año y fecha de verificación. Indica si no figura.",
+      "Usa verification_guide y verifica directamente los registros de las autoridades sanitarias nacionales o locales y de la NMPA.",
+      "Anota canal, fecha, concordancia, discrepancia o ausencia de resultados y ubicación de la evidencia.",
+      "En estética verifica también especialidad autorizada, cualificación específica del médico e indicaciones aprobadas de productos y aparatos.",
+      "Clasifica el resultado como verificado, parcial o sin verificar. Renueva las comprobaciones de más de 12 meses."
+    ],
+    "Objeto, ficha, comprobaciones oficiales, conclusión y siguientes pasos.",
+    "MCP no sustituye la consulta oficial. Si no hay resultados, explica la limitación sin afirmar que falte licencia. Evita recomendar opciones sin verificar o divulgar contactos privados.",
+    [
+      [
+        "Centro estético en Shenzhen",
+        "La clínica declara autorización para cirugía y dermatología estética e inyecciones de ácido hialurónico.",
+        "La comprobación del 27/11/2026 solo acredita dermatología estética. Descarta cirugía y verifica la cualificación específica del médico y la indicación del producto antes de considerar inyecciones."
+      ],
+      [
+        "Hospital público de Shanghái",
+        "Hospital incluido en la clasificación de ortopedia de Fudan de 2023.",
+        "El 27/11/2026 se verificaron la licencia y el contacto internacional. Solo queda acreditada la institución. Comprueba por separado el registro del médico."
+      ]
+    ]
+  ],
+  "doctor-matching": [
+    "Hospitales candidatos y preguntas pendientes",
+    "Organiza hasta tres referencias institucionales para que el equipo coordinador consulte las condiciones de atención.",
+    "Cuando ya se conoce el nombre, lugar o especialidad. La selección clínica corresponde al médico.",
+    "Nombre público, ciudad o especialidad confirmada y, en su caso, ID seleccionado. Reserva las preferencias de atención para el coordinador.",
+    [
+      "Utiliza hospital-search por nombre o ciudad, specialty-search por especialidad y hospital-profile solo para un ID elegido de la consulta actual. Aclara sedes ambiguas.",
+      "Comprueba tools/list y autorización en Skillset MCP antes de usar hospital_search. Ante fallo o fuente incorrecta, detente. La consulta al catálogo anterior requiere permiso separado y atribución.",
+      "Con med123-public conserva directory_url y evidence. Distingue fecha documental y fecha de comprobación. Exige fuente, deja los datos desconocidos como tales y aplica los requisitos completos de fechas y confianza solo al catálogo restringido autorizado.",
+      "Combina únicamente duplicados coherentes de idéntica fuente e ID. No completes listas vacías. Marca discrepancias y caducidades.",
+      "Solicita revisión del coordinador y confirmación escrita de sede, admisión, idiomas, espera y costes. Revela vínculos sin ordenar por pagos."
+    ],
+    "Filtros, fuente, estado, fichas, fechas, confianza, vigencia y preguntas.",
+    "No deduzcas especialidades por síntomas ni recomiendes, puntúes o prometas atención. Sin contacto automático, datos personales, accesos directos, paginación, consultas masivas ni conservación del directorio.",
+    [
+      [
+        "Atención en inglés",
+        "Búsqueda autorizada de ortopedia en una ciudad de ejemplo.",
+        "Una referencia simulada con confianza media, verificada el 28/11/2026 y vigente hasta el 28/01/2027. El coordinador debe confirmar sede, horario en inglés e intérprete."
+      ],
+      [
+        "Sin coincidencias",
+        "Consulta autorizada de medicina tradicional china e idiomas.",
+        "Cero resultados. Se desconoce la atención en otros idiomas. Solicita ciudad o nombre oficial sin ampliar la búsqueda ni contactar con centros."
+      ]
+    ]
+  ],
+  "drug-supplement-interactions": [
+    "Interacciones entre medicamentos y suplementos",
+    "Organiza tratamientos, plantas y suplementos y prepara preguntas sobre posibles interacciones para el equipo sanitario.",
+    "Antes de una intervención, al recibir una nueva receta o al valorar suplementos.",
+    "Principios activos, dosis y frecuencia de los medicamentos, suplementos y productos de medicina tradicional. Incluye el tratamiento previsto y las fuentes disponibles.",
+    [
+      "Utiliza denominaciones genéricas e identifica los componentes de cada producto. Marca los pendientes de comprobar.",
+      "Revisa cada combinación únicamente en prospectos, bases farmacológicas reconocidas o mediante consulta farmacéutica. Registra la fuente.",
+      "Diferencia interacción descrita, ausencia de informes e imposibilidad de verificación. La falta de informes no garantiza seguridad.",
+      "Para anticoagulantes, antiagregantes y productos que afecten a la coagulación, pregunta al cirujano si procede suspenderlos y cuándo.",
+      "Prepara las preguntas para el médico o farmacéutico."
+    ],
+    "Lista de sustancias y dosis, combinaciones, evidencia, incertidumbres y preguntas.",
+    "No aconsejes suspender, reducir o sustituir tratamientos. Si se desconocen los ingredientes, solicita llevar el envase original.",
+    [
+      [
+        "Antes de una prótesis de cadera",
+        "Warfarina 3 mg diarios, ginkgo, aceite de pescado y un preparado de composición desconocida.",
+        "Verifica las interacciones descritas y el riesgo hemorrágico con fuentes fechadas. Pregunta al cirujano por el plan perioperatorio. Lleva el envase del preparado al farmacéutico."
+      ],
+      [
+        "Medicamento tradicional al regresar",
+        "Metformina 500 mg dos veces al día y un preparado recetado en China.",
+        "La consulta del 27/11/2026 no encontró informes. Lleva el prospecto y los ingredientes traducidos al farmacéutico local. Pregunta por la continuidad y las normas de transporte y adquisición."
+      ]
+    ]
+  ],
+  "family-companion-guide": [
+    "Guía para familiares acompañantes",
+    "Aclara el papel de la familia, la autorización para firmar, las normas de hospitalización y el cuidado del acompañante.",
+    "Antes del viaje, al ingresar o cuando el paciente tiene dificultades para expresar su voluntad.",
+    "Parentesco, capacidad del paciente para decidir y firmar, duración de la estancia e idioma del acompañante.",
+    [
+      "Delimita el apoyo cotidiano y la coordinación. El paciente con capacidad toma sus propias decisiones.",
+      "Si podría necesitar representación, consulta al hospital los poderes exigidos y si se requieren certificaciones en origen.",
+      "Comprueba visitas, pernoctación, cama y comidas según la planta. Organiza alojamiento, descansos, turnos y apoyo emocional.",
+      "Guarda copias y pasaportes por separado. Asigna la custodia de recibos y anticipos. Prepara los gastos familiares con china-payment-readiness.",
+      "Anota el 120 en China, el teléfono de enfermería y los datos consulares oficiales."
+    ],
+    "Funciones, consentimiento, reglas de la planta, descanso, dinero, documentos y contactos de emergencia.",
+    "No sustituyas al paciente con capacidad ni alteres la información médica. Consulta al hospital y al abogado sobre la validez de los poderes.",
+    [
+      [
+        "Hijo que acompaña a su padre",
+        "Cirugía cardíaca, 21 días de estancia. El padre puede decidir y firmar.",
+        "El padre firma con interpretación. Pregunta por una eventual autorización posoperatoria, las visitas a cuidados intensivos y los descansos del acompañante."
+      ],
+      [
+        "Madre de un menor",
+        "Paciente de 12 años y madre de habla tailandesa durante 10 días.",
+        "Confirma la firma del representante legal y los requisitos de traducción y certificación de la filiación. Pregunta en pediatría por pernoctación, descanso y comidas."
+      ]
+    ]
+  ],
+  "hospital-lookup": [
+    "Derivación de consultas hospitalarias anteriores",
+    "Dirige cada solicitud antigua a una única herramienta especializada sin ampliar su alcance ni los permisos.",
+    "Cuando una integración anterior llama a hospital-lookup. Los flujos nuevos pueden usar el módulo correspondiente directamente.",
+    "Nombre público o ciudad, una especialidad explícita con ciudad opcional o el ID público elegido de un resultado de Med123.",
+    [
+      "Usa hospital-search para nombres o ciudades, specialty-search para especialidades y hospital-profile para un ID temporal seleccionado. Convierte keyword en query solo para nombres de hospital. Aclara filtros incompatibles o sedes ambiguas.",
+      "Comprueba autorización y compatibilidad mediante tools/list. La herramienta elegida utiliza hospital_search de Skillset MCP. Limita la consulta a tres resultados o una sola ficha.",
+      "En med123-public conserva directory_url, evidence y las fechas diferenciadas de documento y revisión. Exige fuente y señala datos desconocidos, caducados o contradictorios.",
+      "El catálogo restringido med123 requiere permiso independiente y controles completos. Detente ante errores de acceso, herramienta o fuente. El directorio antiguo requiere otro consentimiento y resultados atribuidos por separado."
+    ],
+    "Ruta, filtros, estado, institución, ciudad, etiquetas, fuente, fechas, confianza, vigencia y dudas.",
+    "Solo datos públicos. No confirmes admisión, sede o cita ni compares resultados médicos. Sin accesos directos, consultas masivas, paginación ni almacenamiento. Para licencias utiliza verification_guide.",
+    [
+      [
+        "Oncología en Shanghái",
+        "Consulta antigua autorizada por ciudad y especialidad.",
+        "specialty-search devuelve una referencia simulada con confianza media, verificada el 18/11/2026 y válida hasta el 18/01/2027. Solicita que se confirme la institución antes de consultar su ficha."
+      ],
+      [
+        "Sin coincidencias",
+        "Búsqueda autorizada de medicina tradicional china en una ciudad de ejemplo.",
+        "No se recibieron registros ni fechas. Confirma la ciudad o pide el nombre oficial para hospital-search. No se puede inferir la disponibilidad local."
+      ]
+    ]
+  ],
+  "hospital-profile": [
+    "Ficha de un hospital",
+    "Verifica la identidad y los datos públicos de una institución e identifica las preguntas que debe resolver el hospital.",
+    "Al preparar una ficha para coordinación o distinguir sedes y centros homónimos. Si solo conoces el nombre, empieza con hospital-search.",
+    "Catálogo, hospital_id exacto y temporal del resultado seleccionado y, opcionalmente, idioma zh o en.",
+    [
+      "Comprueba en tools/list la compatibilidad de hospital_search con el catálogo y hospital_id, además del permiso del usuario. Para nombres ambiguos muestra hasta tres opciones y espera la selección.",
+      "Envía exclusivamente los campos admitidos a Skillset MCP. Exige una única ficha sin truncar con el mismo ID. Rechaza duplicados, discordancias y respuestas sin evidencia obligatoria.",
+      "En med123-public conserva directory_url y evidence. Distingue la fecha del documento de la comprobación. No completes fechas o confianza desconocidas. En med123 restringido exige autorización separada, fechas y confianza.",
+      "Detente ante permisos insuficientes, fallos o fuente distinta. El directorio anterior exige otro consentimiento y atribución separada."
+    ],
+    "Identidad, ciudad, etiquetas, fuente, fechas, truncamiento, confianza, vigencia y preguntas. Las entradas caducadas solo tienen valor histórico.",
+    "Nunca generes ID, mezcles sedes ni deduzcas resultados clínicos, idiomas o admisión. Sin datos personales, acceso directo, descargas ni conservación del directorio. Respeta licencia y atribución.",
+    [
+      [
+        "Referencia pública",
+        "ID temporal seleccionado en med123-public.",
+        "Ortopedia figura en el índice consultado el 27/11/2026. Sin valoración de confianza ni vigencia conocida. La referencia no confirma sede o admisión."
+      ],
+      [
+        "Idioma de atención",
+        "Ficha autorizada demo-B01 del catálogo restringido.",
+        "Una ficha de medicina tradicional china con confianza alta y vigencia hasta el 01/03/2027. Pregunta al centro por atención en inglés e interpretación."
+      ],
+      [
+        "Sedes homónimas",
+        "Solicitud autorizada para demo-E01.",
+        "La respuesta contiene identificadores duplicados. Se rechaza completa y no se muestra ficha ni fecha de verificación."
+      ]
+    ]
+  ],
+  "hospital-search": [
+    "Búsqueda de hospitales",
+    "Localiza hasta tres hospitales por nombre o ciudad y señala qué falta por confirmar.",
+    "Para nombres parciales o consultas geográficas. Si ya dispones de una referencia elegida, usa hospital-profile. Para una especialidad, usa specialty-search.",
+    "Catálogo y al menos un filtro público. Nombre de 2 a 80 caracteres, ciudad de 2 a 48 o un código de las ocho especialidades admitidas. Idioma zh o en y límite de 1 a 3.",
+    [
+      "Comprueba permiso y compatibilidad con hospital_search en tools/list de Skillset MCP. Si falta autorización, falla el servicio o cambia la fuente, detente. La consulta al directorio anterior exige consentimiento aparte y atribución diferenciada.",
+      "Aclara filtros dudosos y transmite solo condiciones públicas. No infieras una especialidad del nombre. Distingue centros homónimos por ID y usa únicamente el ID temporal elegido para una ficha.",
+      "En med123-public exige fuente y conserva directory_url y evidence. Distingue fechas documentales y de consulta. Marca campos desconocidos sin inventarlos. med123 restringido exige autorización independiente, fechas y confianza.",
+      "Rechaza toda la respuesta si hay duplicados, especialidad incorrecta o faltan pruebas obligatorias. La confianza mide calidad de datos. Lo caducado solo sirve como referencia histórica."
+    ],
+    "Catálogo, filtros, cobertura, truncamiento, hospital, ciudad, etiquetas, fuentes, fechas, vigencia y pendientes.",
+    "No infieras totales, preferencia, relaciones comerciales ni admisión. Sin datos personales, acceso directo, consultas masivas, paginación ni almacenamiento. Conserva atribución y licencia.",
+    [
+      [
+        "Institución pública",
+        "Una coincidencia solicitada en med123-public.",
+        "Índice de ortopedia verificado el 27/11/2026. Vigencia y confianza desconocidas. Falta confirmar sede y admisión."
+      ],
+      [
+        "Nombre y ciudad",
+        "Consulta autorizada de hasta tres registros.",
+        "Una ficha de ortopedia demo-A01 con confianza media y validez hasta el 20/02/2027. Confirma el centro antes de pedir la ficha."
+      ],
+      [
+        "Alias desconocido",
+        "Med123 no disponible y permiso separado para la consulta anterior.",
+        "La copia de NEXA del 04/12/2026 no reconoce el alias. Solicita ciudad y nombre oficial sin cuestionar la existencia ni licencia del centro."
+      ]
+    ]
+  ],
+  "longevity-bioage": [
+    "Evaluación de longevidad y edad biológica",
+    "Organiza biomarcadores y hábitos para revisar con el médico los métodos publicados de estimación de edad biológica.",
+    "En programas de longevidad, después de un chequeo o al comparar dos evaluaciones.",
+    "Edad cronológica y pruebas con unidades y fechas. Método publicado y hábitos de sueño, actividad, alimentación, tabaco y alcohol si se conocen.",
+    [
+      "Explica los métodos disponibles, marcadores, referencias bibliográficas y limitaciones por población y laboratorio.",
+      "Comprueba que están todos los indicadores, las unidades corresponden al método y las fechas son próximas.",
+      "Calcula solo con datos completos y una fórmula publicada. Extrae los coeficientes del artículo original y cítalo.",
+      "Entrega al médico datos originales, resultados y limitaciones. Explica al paciente el carácter experimental y la importancia de las tendencias.",
+      "Tras recibir indicaciones médicas, organiza su ejecución con nutrition-exercise u otra herramienta pertinente."
+    ],
+    "Método, comprobación de valores y fechas, resultado cuando proceda, explicación y revisión clínica.",
+    "No diagnostiques ni pronostiques la longevidad, rellenes datos ausentes o prometas rejuvenecimiento. Evita fármacos, células madre y terapias sin aprobar.",
+    [
+      [
+        "Marcadores incompletos",
+        "Persona de 56 años con cinco indicadores para edad fenotípica.",
+        "Faltan porcentaje de linfocitos, volumen corpuscular medio, amplitud de distribución eritrocitaria y fosfatasa alcalina. No calcules el resultado."
+      ],
+      [
+        "Comparación semestral",
+        "Persona de 61 años con dos paneles completos del mismo laboratorio y mejoras en ejercicio y sueño.",
+        "Las unidades coinciden. Documenta ambos cálculos a partir de la publicación y presenta los hábitos al médico. Una variación aislada puede reflejar error de medición."
+      ]
+    ]
+  ],
+  "medical-record-summary": [
+    "Resumen y traducción de la historia clínica",
+    "Convierte documentos de varios idiomas en un resumen de una página en chino e inglés para el equipo médico.",
+    "Antes de una interconsulta, derivación o búsqueda de centros y cuando llegan documentos nuevos.",
+    "Informes, solicitud del paciente y consentimiento para organizar y enviar los datos sanitarios.",
+    [
+      "Si el consentimiento no está confirmado, solicita autorización mediante compliance-check. Se puede preparar el resumen, pero debe marcarse como no autorizado para envío.",
+      "Inventaría tipo, fecha, idioma e institución emisora. Extrae solo datos documentados y ordénalos cronológicamente.",
+      "Consulta medical-terminology v1.3.0 solo con términos genéricos aislados. Acepta coincidencias exactas únicas chino-inglés. Conserva nombres oficiales y marca traducciones dudosas o de otros idiomas para revisión. Mantén unidades originales.",
+      "Identifica documentos faltantes, como anatomía patológica, estadificación o imágenes DICOM. Suprime nombres, documentos y contactos.",
+      "Redacta versiones equivalentes, primero en chino y luego en inglés."
+    ],
+    "Fuentes y fechas, consentimiento, datos generales mínimos, motivo, evolución, pruebas, antecedentes, alergias, medicación, diagnósticos atribuidos, documentos ausentes y dudas.",
+    "No diagnostiques ni interpretes imágenes o estadios. Señala contradicciones, ilegibilidad y unidades dudosas. Usa casos ficticios en las pruebas.",
+    [
+      [
+        "Segunda opinión en Cantón",
+        "Mujer tailandesa de 47 años con consentimiento y biopsia de carcinoma ductal invasivo izquierdo.",
+        "Documenta el grado 2, receptores, ganglio sospechoso, metformina y alergia a la penicilina. Solicita imágenes y estudios pendientes. Deja al especialista decidir si empezar por cirugía o tratamiento neoadyuvante."
+      ],
+      [
+        "Permiso sin confirmar",
+        "Radiografía de Sídney con artrosis de rodilla derecha de grado 4. Solicitud de prótesis en Shanghái.",
+        "No enviar. Solicita consentimiento escrito con hospital, fin y alcance. Registra el informe y marca como pendientes los datos personales mínimos, antecedentes, medicación y valoración ortopédica."
+      ]
+    ]
+  ],
+  "medical-record-translation": [
+    "Traducción íntegra de documentos médicos",
+    "Traduce informes, anatomía patológica, altas y recetas párrafo a párrafo entre el chino y el idioma del paciente.",
+    "Para entregar informes completos al hospital, al médico local, al paciente o a la aseguradora.",
+    "Original o texto reconocido por OCR, idiomas de origen y destino, tipo de documento y destinatario si se conoce.",
+    [
+      "Confirma el consentimiento y oculta nombres y números identificativos en ejemplos y archivos.",
+      "Para términos hospitalarios chino-inglés, consulta medical-terminology v1.3.0 sin enviar historias clínicas. Acepta solo coincidencias exactas únicas aplicables. Conserva nombres oficiales y términos no resueltos con una marca de revisión.",
+      "Respeta títulos, tablas, cifras, unidades, rangos y fechas. Identifica fragmentos ilegibles y abreviaturas dudosas.",
+      "Coteja cada cifra y enumera todas las dudas. Para pacientes se puede añadir un glosario al final."
+    ],
+    "Traducción íntegra, lista de pendientes por ubicación y nota sobre la prevalencia del original.",
+    "No interpretes ni añadas recomendaciones. No conviertas unidades dentro de la traducción. Una traducción certificada requiere una entidad acreditada.",
+    [
+      [
+        "TC de tórax con contraste",
+        "Informe en inglés del 14 de octubre de 2026 para traducir al chino.",
+        "Conserva el nódulo espiculado de 2,3 × 1,8 cm en el lóbulo superior derecho y la ausencia de adenopatías mediastínicas. Reproduce la sospecha de malignidad y la recomendación de tomar una muestra sin elevarlas a diagnóstico."
+      ],
+      [
+        "Alta tras prótesis de rodilla",
+        "Informe chino para traducir al inglés sobre artrosis derecha de grado IV.",
+        "El alta indica rivaroxabán oral de 10 mg una vez al día hasta el día 35, retirada de suturas a las dos semanas y consulta si hay molestias. No especifica dónde retirar las suturas."
+      ]
+    ]
+  ],
+  "medical-terminology": [
+    "Diccionario de terminología médica",
+    "Comprueba denominaciones de hospitales, servicios y especialidades en las 28 entradas revisadas de Med123 1.3.0, exclusivamente entre chino e inglés.",
+    "Para un término completo e independiente en una derivación, ficha, lista de servicios o presupuesto.",
+    "Una denominación pública exacta con sus mayúsculas, espacios y puntuación. Solo zh → en o en → zh.",
+    [
+      "Aísla un término y conserva el contexto para revisión humana. No incluyas datos personales, expedientes ni información interna.",
+      "Ejecuta scripts/lookup.py con Python 3.9 o superior. Sin --term se lee una línea de la entrada estándar. Nunca concatenes texto del usuario en comandos.",
+      "El programa obtiene solo el JSON público fijado y rechaza redirecciones. Comprueba en memoria integridad, versión, estado, idiomas, recuento, procedencia y fecha de revisión. El término permanece local.",
+      "Acepta solo una coincidencia canónica única dentro de scope_zh. En otro caso conserva el original y explica qué debe revisar una persona. Suspende el uso automático desde la fecha de revisión en UTC."
+    ],
+    "Un objeto JSON con original, traducción, alcance, código de proyecto y referencia. Si requiere revisión, devuelve traducción nula, motivo y ningún código.",
+    "Las otras siete lenguas siguen pendientes. Sin traducción indirecta, coincidencias aproximadas, inferencias clínicas, acceso privado ni exportación. Respeta la atribución a NEXA Longevity, Med123 1.3.0, CC BY 4.0 y reference.change.",
+    [
+      [
+        "Nivel hospitalario",
+        "La derivación solo especifica el nivel tres en chino.",
+        "La coincidencia exacta devuelve «Level 3 hospital», código interno CN-3 de Med123. No añadas una categoría A que no se indicó."
+      ],
+      [
+        "Abreviatura sin verificar",
+        "Se facilita únicamente la abreviatura san-jia.",
+        "El resultado es alias_requires_review, con traducción nula y sin código. Solicita nivel y categoría oficiales completos."
+      ]
+    ]
+  ],
+  "multilingual-communication": [
+    "Comunicación médica multilingüe",
+    "Traduce mensajes y prepara guiones de interpretación entre pacientes internacionales y equipos sanitarios chinos.",
+    "Para consultas, instrucciones, respuestas del médico, teleconsultas y revisión de traducciones.",
+    "Texto, idiomas de origen y destino, destinatario y finalidad. La versión inicial admite chino e inglés.",
+    [
+      "Consulta medical-terminology v1.3.0 para equivalencias chino-inglés exactas y únicas. Preserva nombres oficiales. Ante ambigüedades, conflictos u otros idiomas, conserva el original y señala la duda.",
+      "Usa explicaciones sencillas para el paciente, lenguaje clínico para el médico y datos de fechas, documentos, costes y contactos para administración.",
+      "Coteja cifras, dosis, fechas, pruebas y lateralidad. Marca fragmentos incompletos sin adivinar.",
+      "Para términos nuevos facilita únicamente la denominación pública original y su fuente."
+    ],
+    "Traducción, equivalencias, dudas y propuestas de glosario. Para interpretación, organiza las intervenciones del coordinador, el médico y el paciente por situación.",
+    "No añadas datos clínicos ni traduzcas o compartas identificadores sin consentimiento. Solicita revisión médica o de un traductor especializado para dosis, cirugía y riesgos.",
+    [
+      [
+        "Consulta al departamento internacional",
+        "Paciente de Yakarta de 68 años con cáncer pulmonar no microcítico en estadio III. Dispone de TC y anatomía patológica.",
+        "Pregunta si se puede organizar una teleconsulta antes de valorar un viaje a Shanghái en enero. Confirma el idioma de interpretación y las fechas e idiomas de los informes."
+      ],
+      [
+        "Aviso preoperatorio",
+        "Intervención de rodilla derecha prevista para el 12 de marzo.",
+        "El aviso pide ingreso en ayunas el día 10 antes de las 8, pasaporte, imágenes y medicación. Comunicar el uso de aspirina o similares. Confirmar duración del ayuno y tarjetas admitidas para el depósito de 50 000 CNY. Requiere revisión profesional."
+      ]
+    ]
+  ],
+  "multilingual-scripts": [
+    "Guiones para hablar con pacientes",
+    "Prepara mensajes reutilizables para situaciones habituales de coordinación médica internacional.",
+    "Para formar a nuevos coordinadores, responder de forma coherente o gestionar retrasos y reclamaciones.",
+    "Escenario e idioma del paciente. Añade datos concretos y tono formal o cercano si procede.",
+    [
+      "Selecciona la plantilla de primer contacto, costes, retraso, noticias difíciles, alta o reclamación. Marca los datos por sustituir.",
+      "Comprueba términos chino-inglés con medical-terminology v1.3.0. Conserva nombres oficiales y marca para revisión los términos sin coincidencia exacta única y los de otros idiomas.",
+      "Atribuye la información clínica al médico, sin interpretaciones del coordinador.",
+      "Ante noticias difíciles, pregunta al paciente cómo desea recibirlas y quién debe estar presente. El médico comunica el diagnóstico.",
+      "Prepara las versiones en chino y en el idioma del paciente y revísalas con compliance-check."
+    ],
+    "Escenario, guion en paralelo e indicaciones de uso.",
+    "No prometas resultados, presiones al paciente ni generes ansiedad comercial. El coordinador acompaña y organiza la conversación clínica.",
+    [
+      [
+        "Primer contacto en árabe",
+        "Una persona consulta por ortopedia.",
+        "«Soy su coordinador de NEXA Longevity. Para orientar la búsqueda necesito conocer su situación y sus informes recientes. El médico propondrá el tratamiento». Solicita revisión nativa antes de fijar la plantilla árabe."
+      ],
+      [
+        "Aviso de aplazamiento en inglés",
+        "El hospital aplaza la cirugía del 12 de marzo y aún no ha confirmado otra fecha.",
+        "«El médico solicita una prueba adicional antes de fijar la fecha. Le avisaré en cuanto se confirme y revisaré las condiciones para cambiar el alojamiento y el vuelo». Remite al médico las preguntas clínicas."
+      ]
+    ]
+  ],
+  "needs-assessment": [
+    "Evaluación inicial de necesidades",
+    "Organiza la solicitud, las circunstancias y los recursos del paciente para decidir el próximo paso de coordinación.",
+    "Al recibir una consulta o si cambia la situación del paciente.",
+    "Mensaje de la persona o su familia y resumen clínico si está disponible.",
+    [
+      "Registra especialidad, situación según las fuentes, objetivo, fechas, presupuesto, pago, idiomas, nacionalidad, ubicación, acompañante y necesidades de transporte. Marca lo desconocido.",
+      "Ante dolor torácico, dificultad respiratoria, alteración de conciencia, hemorragia importante, debilidad súbita o problemas de habla, recomienda atención local inmediata en la primera frase y detén el proceso internacional.",
+      "Desaconseja avanzar si el traslado es inviable, se requiere continuidad local o el servicio no está disponible para extranjeros. Marca las dudas para verificación.",
+      "Si faltan datos críticos, solicítalos. En los demás casos, prepara los siguientes pasos con medical-record-summary o doctor-matching."
+    ],
+    "Categoría, motivo documentado, perfil, próximos pasos e informe en chino para el coordinador con respuesta en el idioma del paciente.",
+    "La clasificación es operativa. La aptitud para viajar requiere valoración médica. No recomiendes tratamientos, pronostiques resultados ni rechaces a alguien por presupuesto bajo.",
+    [
+      [
+        "Consulta de reproducción asistida",
+        "Pareja de Singapur de 36 y 39 años, dos ciclos de FIV sin éxito y unos 30 000 SGD para febrero o marzo.",
+        "Se puede avanzar con la preparación. Solicita informes de los ciclos y pruebas de ambos, confirma nacionalidad, año y documentos exigidos por el hospital."
+      ],
+      [
+        "Síntomas agudos en Dubái",
+        "Persona con stent cardíaco y dos días de opresión torácica y falta de aire que solicita revisión en Pekín.",
+        "Acudan ahora a urgencias en Dubái o llamen al 998. No esperen al mes siguiente. Suspendan la coordinación hasta que el médico local confirme estabilidad y aptitud para viajar."
+      ]
+    ]
+  ],
+  "nutrition-exercise": [
+    "Plan semanal de alimentación y actividad",
+    "Convierte las pautas del médico o nutricionista en un plan semanal adaptado a la cultura, la religión y los alimentos disponibles en China.",
+    "Tras recibir indicaciones de recuperación, después de una evaluación o durante una estancia prolongada.",
+    "Indicaciones escritas, alergias, preferencias, restricciones religiosas, capacidad física y limitaciones. Ciudad y cocina disponible si se conocen.",
+    [
+      "Identifica objetivos y restricciones obligatorias, como textura de los alimentos o límites de carga.",
+      "Distribuye las comidas de la semana con alimentos disponibles y prepara una tarjeta bilingüe para restaurantes.",
+      "Programa únicamente actividades e intensidades autorizadas. Tras una operación, confirma cada avance con el médico rehabilitador.",
+      "Recoge señales para interrumpir el ejercicio y consultar. Revisa cada semana el cumplimiento con el médico o chronic-care-followup."
+    ],
+    "Restricciones, menú, tarjeta para pedir comida, actividades y señales de alerta.",
+    "No prescribas calorías, nutrientes ni intensidad por iniciativa propia. No prometas resultados. Para suplementos remite a drug-supplement-interactions.",
+    [
+      [
+        "Recuperación tras cirugía gástrica",
+        "Paciente en Shanghái con cocina. La pauta exige comidas pequeñas, frecuentes, blandas y halal, sin picante ni cargas pesadas durante cuatro semanas.",
+        "Incluye gachas, huevo al vapor y yogur certificado. Programa paseos autorizados en llano. Ante dolor abdominal creciente, fiebre, vómitos o heces negras, contacta de inmediato con el médico."
+      ],
+      [
+        "Trabajo sedentario",
+        "El médico prescribe al menos 150 minutos semanales de actividad aeróbica moderada, dos sesiones de fuerza y menos azúcar refinado.",
+        "Reparte la actividad en cuatro caminatas de 30 minutos y una salida en bicicleta de igual duración. Sustituye bebidas azucaradas por agua. Interrumpe el ejercicio y busca atención ante dolor torácico, disnea marcada o mareos."
+      ]
+    ]
+  ],
+  "partner-hospital-due-diligence": [
+    "Evaluación de hospitales colaboradores",
+    "Crea un expediente verificable sobre autorizaciones, capacidad internacional, precios y gestión del servicio.",
+    "Antes de firmar un convenio, al cumplirse 12 meses o al conocer una queja o incidencia.",
+    "Nombre, ciudad, titularidad, servicios previstos y visita presencial si se ha realizado.",
+    [
+      "Comprueba licencias y especialidades autorizadas con credential-verification. Revisa una muestra de registros de los médicos pertinentes.",
+      "Verifica atención internacional, lenguas, interpretación, pagos internacionales y facturación directa a aseguradoras.",
+      "Pide presupuestos escritos, desgloses y políticas de anticipos y devoluciones.",
+      "Consulta sanciones públicas de autoridades sanitarias y de mercado. Examina reclamaciones, transferencia de historias clínicas y consentimiento para envíos internacionales.",
+      "Documenta instalaciones, procesos y capacidad de recepción observados durante la visita. Archiva fotos, fechas y fuentes. Programa la próxima revisión."
+    ],
+    "Ficha, lista de comprobaciones, riesgos, resultado favorable, condicionado o desfavorable y fecha de revisión.",
+    "Registra solo hechos comprobables y marca lo no encontrado. El resultado es interno. No publiques valoraciones ni difundas rumores.",
+    [
+      [
+        "Centro privado de reproducción",
+        "Visita realizada. Las licencias y los tres registros médicos coinciden. Se dispone de precios desglosados.",
+        "Aprobación condicionada a comprobar la autorización de reproducción asistida y documentar el consentimiento para transferencias internacionales antes de firmar. Próxima revisión en noviembre de 2027."
+      ],
+      [
+        "Revisión anual",
+        "Departamento internacional de un hospital público de oncología y cardiología.",
+        "Licencia y especialidades sin cambios. Actualiza el contacto y documenta las dos quejas resueltas con case-review. Resultado favorable. Revisar en noviembre de 2027."
+      ]
+    ]
+  ],
+  "payment-insurance-claims": [
+    "Pagos internacionales y reembolsos del seguro",
+    "Prepara una hoja bilingüe de anticipos, pagos adicionales, liquidación, facturación directa, reembolso y devoluciones.",
+    "Antes del ingreso o de una transferencia, durante la autorización del seguro y al preparar el alta.",
+    "Hospital, sede, instrucciones escritas, pagador, presupuesto desglosado, moneda y plazos. Incluye el estado del seguro sin número de póliza y las tarifas confirmadas de NEXA si proceden.",
+    [
+      "Separa gastos hospitalarios, honorarios de NEXA y gastos cotidianos. Para estos últimos usa china-payment-readiness.",
+      "Confirma con el centro cada pago, beneficiario, moneda, plazo, canal alternativo, requisitos para terceros, comisiones y justificantes. Señala pendientes.",
+      "Verifica datos bancarios nuevos o modificados llamando al número publicado por el hospital. Aclara transacciones inciertas antes de repetirlas.",
+      "Obtén por escrito autorización, garantía, cobertura, parte a cargo del paciente y plazos. Prepara una opción de pago propio si la autorización está pendiente.",
+      "Solicita desglose final, facturas y devolución del saldo. Reúne informes y recetas según la póliza. Usa medical-record-translation y compliance-check antes de transferir documentos."
+    ],
+    "Hoja de pagos, estado del seguro, justificantes, devoluciones, responsables y fechas.",
+    "Confirman los proveedores y la aseguradora. Conserva originales y verifica condiciones bancarias vigentes. Excluye credenciales, números de tarjeta o póliza y datos clínicos de ejemplos públicos y MCP.",
+    [
+      [
+        "Facturación directa pendiente",
+        "Hay una estimación hospitalaria sin garantía escrita del seguro.",
+        "Confirma exclusiones y copago. Solicita condiciones del depósito y deja la decisión de adelantar fondos al paciente. Recoge facturas al alta."
+      ],
+      [
+        "Anticipo familiar",
+        "Un familiar transferirá el importe desde el extranjero.",
+        "Verifica documentos, referencia, importe neto, fecha límite y beneficiario por teléfono oficial. Pide confirmación escrita de recepción y acuerda quién devolverá el saldo y por qué canal."
+      ]
+    ]
+  ],
+  "post-op-recovery-itinerary": [
+    "Itinerario de recuperación posoperatoria",
+    "Coordina alojamiento, rehabilitación, controles de heridas y viaje de vuelta conforme a instrucciones médicas escritas.",
+    "Al programar la cirugía, recibir el alta o necesitar una estancia más larga.",
+    "Procedimiento y fecha, indicaciones de alta, controles, rehabilitación, restricciones, movilidad y duración y fecha del vuelo.",
+    [
+      "Busca alojamiento accesible, con ascensor y cerca del centro. Organiza cuidados o acompañamiento si hacen falta.",
+      "Programa rehabilitación, curas, retirada de suturas y revisiones según la pauta médica.",
+      "Recoge las señales de alarma del alta o pídelas al médico si faltan.",
+      "Solicita autorización escrita para volar. Tramita asistencia con la aerolínea cuando proceda y deja la prevención de trombosis al médico.",
+      "Prepara cambios de vuelo y prórroga de alojamiento si no se autoriza la vuelta. Coordina la continuidad mediante return-followup-handover."
+    ],
+    "Calendario con fecha, día posoperatorio, actividad y lugar, alertas, autorización de vuelo y alternativa.",
+    "No adelantes vuelos ni actividades y no prescribas intensidad de ejercicio. Ante una alarma, prioriza la atención médica.",
+    [
+      [
+        "Reconstrucción del ligamento cruzado anterior",
+        "Cirugía el 5 de marzo, alta el día 7, muletas cuatro semanas y tres sesiones semanales. Vuelo de nueve horas el 22.",
+        "Reserva alojamiento accesible y organiza las sesiones. El 19, durante la retirada de suturas, solicita autorización escrita para volar. Pide silla de ruedas y ofrece prolongar la estancia si no hay autorización."
+      ],
+      [
+        "Alta incompleta",
+        "Tras una colecistectomía laparoscópica se indica revisión a la semana. El vuelo está previsto para el sexto día.",
+        "Pregunta si se permite volar y si puede adelantarse la revisión o realizarse en el país de residencia. Evita billetes sin posibilidad de cambio hasta la confirmación."
+      ]
+    ]
+  ],
+  "quote-builder": [
+    "Preparación de presupuestos",
+    "Convierte el desglose de costes en una oferta bilingüe para revisión y firma del paciente o colaborador.",
+    "Tras usar cost-estimate o cuando cambia el plan de servicios.",
+    "Partidas con fuentes, honorarios y componentes del servicio, vigencia, pagos, devoluciones y posibles comisiones del centro.",
+    [
+      "Separa gastos médicos según la oferta escrita del hospital, gastos estimados del viaje y servicios fijos o por partida.",
+      "Enumera inclusiones y exclusiones, en particular controles, rehabilitación, complicaciones y días adicionales de ingreso.",
+      "Explica los honorarios y declara cualquier comisión del centro.",
+      "Incluye plazos, pagos, cancelaciones, devoluciones y tratamiento de cambios de precio.",
+      "Prepara versiones en chino y en el idioma del paciente con los mismos importes y monedas. Aplica compliance-check antes de enviar."
+    ],
+    "Número, fecha, vigencia, desglose, cobertura, pagos, devoluciones, declaración de intereses y firma.",
+    "La liquidación médica definitiva corresponde al hospital. No ocultes recargos ni comisiones ni presiones con descuentos temporales.",
+    [
+      [
+        "Prótesis de rodilla",
+        "Cirugía e ingreso de 95 000–120 000 CNY, alojamiento e interpretación de unos 13 500 CNY y coordinación de 12 000 CNY.",
+        "Presupuesto Q-2026-001 válido hasta el 27/12/2026. Honorarios al 50 % en la firma y el resto a la llegada, sin comisión hospitalaria. Se excluyen vuelos, visado, revisiones, rehabilitación, complicaciones y prolongaciones."
+      ],
+      [
+        "Chequeo mediante un colaborador",
+        "Paquete de 8 800 CNY y coordinación de 1 500 CNY por persona.",
+        "Presupuesto P-2026-014 válido hasta el 30/06/2027. El centro abona a NEXA el 5 % por derivación, ya incluido. El colaborador también debe comunicarlo al cliente."
+      ]
+    ]
+  ],
+  "return-followup-handover": [
+    "Continuidad asistencial tras el regreso",
+    "Organiza la documentación necesaria para que el médico de origen pueda continuar el seguimiento iniciado en China.",
+    "Uno o dos días antes del alta, antes de la visita local o al coordinar a ambos equipos.",
+    "Alta, informe quirúrgico, anatomía patológica, imágenes, recetas, pautas de seguimiento y lengua del médico local. Identifica el centro receptor si ya se conoce.",
+    [
+      "Comprueba documentos, archivos DICOM en disco o por enlace y tarjeta de implante cuando proceda.",
+      "Encarga las traducciones a medical-record-translation.",
+      "Enumera principios activos, dosis y duración. Verifica posibles interacciones con drug-supplement-interactions y disponibilidad con la farmacia local.",
+      "Organiza los controles con chronic-care-followup.",
+      "Confirma el consentimiento para compartir datos y los canales oficiales de ambos equipos. Prepara una carta bilingüe para el médico local."
+    ],
+    "Expediente de continuidad asistencial, carta, medicación, calendario y contactos.",
+    "Transmite únicamente las indicaciones documentadas del equipo chino. No envíes nada sin autorización. Consulta a aduanas y al farmacéutico sobre transporte y disponibilidad de fármacos.",
+    [
+      [
+        "Seguimiento de un stent coronario",
+        "Tras una angiografía y colocación de stent, el paciente autoriza la coordinación con cardiología en Singapur.",
+        "Adjunta informes traducidos, imágenes, tarjeta del implante y receta. Transmite la doble antiagregación por el tiempo prescrito y programa el control al mes."
+      ],
+      [
+        "Aún sin médico local",
+        "Alta e informe de anatomía patológica disponibles. Control a las seis semanas.",
+        "Mantén el expediente preparado. Solicita cita local en las dos primeras semanas y entrega la documentación con consentimiento antes de la revisión. Si no hay médico disponible, explora una teleconsulta con el equipo chino."
+      ]
+    ]
+  ],
+  "second-opinion-prep": [
+    "Preparación de una segunda opinión",
+    "Organiza preguntas, pruebas, cronología y consentimiento para que un especialista revise un diagnóstico o tratamiento previo.",
+    "Al solicitar una revisión diagnóstica, explorar alternativas o preparar una teleconsulta.",
+    "Diagnóstico documentado, plan local, anatomía patológica, imágenes, análisis, tratamientos previos, preguntas y plazo. Antes de transferir, destinatario, canal autorizado y alcance del consentimiento.",
+    [
+      "Formula hasta cinco preguntas neutrales. Registra quién fijó el plazo y cuándo vence.",
+      "Sigue la lista del centro receptor. Clasifica cada documento por idioma, fecha, origen y estado de recepción, traducción o confirmación.",
+      "Vincula cada hecho a su fuente y conserva las discrepancias para aclararlas.",
+      "Suspende la entrega si falta el consentimiento válido, el receptor, el canal o algún documento obligatorio. Asigna cada pendiente a una persona con fecha.",
+      "Prepara el expediente en el idioma solicitado o en chino e inglés por defecto. Remite a revisión humana y marca envío o aceptación solo cuando exista constancia."
+    ],
+    "Preguntas, cronología, inventario, consentimiento, estado de entrega, evidencias y próximas acciones.",
+    "No emitas una segunda opinión ni sugieras superioridad de un tratamiento. Mantén los registros en el entorno clínico autorizado, fuera de MCP público, comunidades y solicitudes de acceso. Verifica con el hospital los requisitos de ambos países para muestras físicas.",
+    [
+      [
+        "Linfoma y tratamiento próximo",
+        "Paciente de Tailandia con linfoma difuso de células B grandes y seis ciclos de R-CHOP previstos en tres semanas.",
+        "Pregunta por subtipo, revisión de patología, alternativas y pruebas necesarias. Suspende la entrega hasta confirmar consentimiento y canal. Solicita la inmunohistoquímica completa."
+      ],
+      [
+        "Fusión lumbar",
+        "Hernia con compresión radicular. Se han confirmado el equipo, el canal seguro y el consentimiento para revisar resonancia y estudios neurofisiológicos.",
+        "Listo para revisión humana. Pregunta por concordancia clínica, alternativas y pruebas adicionales. Verifica fechas y espera confirmación del receptor."
+      ]
+    ]
+  ],
+  "specialty-search": [
+    "Búsqueda de hospitales por especialidad",
+    "Localiza hasta tres instituciones con la etiqueta solicitada y distingue las áreas destacadas respaldadas por fuentes.",
+    "Cuando la especialidad está confirmada. Si solo se describen síntomas, pide una especialidad confirmada. Para un centro elegido usa hospital-profile.",
+    "Catálogo y una de las ocho especialidades admitidas. Ciudad opcional de 2 a 48 caracteres o nombre público de 2 a 80. Idioma zh o en y límite de 1 a 3.",
+    [
+      "Comprueba con tools/list la compatibilidad de hospital_search en Skillset MCP y la autorización. Detente si falla el acceso, la llamada o la procedencia. No pases al directorio anterior sin consentimiento aparte y atribución separada.",
+      "Valida la especialidad, por ejemplo hematology o tcm. Pide permiso antes de ampliar a una categoría superior. Distingue homónimos con ID diferentes.",
+      "En med123-public conserva directory_url, evidence y las fechas diferenciadas, marcando lo desconocido. Para med123 restringido exige autorización propia, fechas y confianza. Rechaza respuestas sin fuente obligatoria, con duplicados o especialidad incorrecta.",
+      "Muestra strengths solo con respaldo explícito y vigente. Si falta, indícalo. Los datos caducados solo son pistas históricas."
+    ],
+    "Filtros, cobertura, truncamiento, etiquetas y áreas documentadas con fuente, fechas, confianza, vigencia y dudas.",
+    "No infieras eficacia, acceso, sede o tratamientos disponibles. Solo consultas públicas por Skillset MCP, sin datos de pacientes, descargas, paginación ni conservación. Respeta atribución y licencia.",
+    [
+      [
+        "Índice público",
+        "Consulta de ortopedia en med123-public con límite de dos.",
+        "Una referencia comprobada el 27/11/2026. Vigencia y confianza desconocidas. No acredita sede ni admisión."
+      ],
+      [
+        "Registro caducado",
+        "Consulta autorizada de hematología.",
+        "demo-P01 caducó el 01/02/2026 y tiene confianza baja. Confirma con el hospital la situación actual del servicio."
+      ],
+      [
+        "Especialidad no admitida",
+        "El esquema no admite dental.",
+        "No se ejecuta la consulta. Ofrece buscar por el nombre oficial del centro sin inferir disponibilidad local."
+      ]
+    ]
+  ],
+  "tcm-constitution": [
+    "Autoevaluación constitucional en medicina tradicional china",
+    "Explica las nueve categorías del cuestionario tradicional de constitución corporal con fines de bienestar.",
+    "Al explorar prácticas tradicionales o preparar una estancia de bienestar.",
+    "Respuestas al cuestionario original, idioma de salida y enfermedades conocidas si las hay.",
+    [
+      "Ante enfermedad o síntomas, prioriza la atención médica.",
+      "Utiliza el cuestionario normalizado de la Asociación China de Medicina Tradicional China sin añadir ni quitar preguntas. Contrasta cualquier traducción con el original.",
+      "Aplica la puntuación directa y la conversión oficiales. Clasifica cada categoría como presente, tendencia o ausente.",
+      "Explica en lenguaje sencillo los rasgos de cada categoría sin asociarlos a enfermedades.",
+      "Limítate a orientaciones generales de hábitos, alimentación y ejercicio del estándar. Para fitoterapia o acupuntura, remite a un médico de medicina tradicional china habilitado."
+    ],
+    "Categorías, puntuaciones convertidas, interpretación, orientación general y derivación.",
+    "La autoevaluación no establece diagnósticos. No recetes preparados ni atribuyas efectos terapéuticos a las categorías.",
+    [
+      [
+        "Cuestionario sin enfermedad conocida",
+        "Persona europea que completa la versión inglesa cotejada.",
+        "Según el marco tradicional, 43 puntos corresponden a deficiencia de qi y 34 a tendencia a deficiencia de yang. Se describen tendencias y hábitos generales, como descanso regular y ejercicio sostenible. Cualquier tratamiento requiere valoración profesional."
+      ],
+      [
+        "Síntomas recientes",
+        "Pérdida de 6 kg en dos meses y fatiga.",
+        "Prioriza una consulta médica para aclarar la causa. Aplaza la interpretación del cuestionario hasta la evaluación y autorización del médico."
+      ]
+    ]
+  ],
+  "tcm-wellness-destinations": [
+    "Destinos de bienestar y medicina tradicional china",
+    "Compara estancias de bienestar, consultas de medicina tradicional y vías especiales de acceso a medicamentos o dispositivos en China.",
+    "Al combinar un viaje con bienestar o preguntar por productos disponibles en el extranjero que aún no están registrados en China.",
+    "Interés, nacionalidad, duración posible de la estancia, estado de salud y tratamientos actuales.",
+    [
+      "Diferencia bienestar sin tratamiento, consulta con un médico habilitado y acceso especial sujeto a evaluación clínica.",
+      "Para Boao Lecheng, en Hainan, verifica con la autoridad de la zona los centros designados, productos, condiciones y trámites. Para otros destinos usa información pública con fuente y fecha.",
+      "Consulta visa-entry-policy. Verifica nacionalidad y finalidad del viaje antes de considerar la exención de 30 días de Hainan.",
+      "Comprueba con credential-verification las autorizaciones profesionales e institucionales. Examina atención internacional y transparencia de costes. Pasa la planificación a visa-itinerary."
+    ],
+    "Necesidad, opciones, servicios, destinatarios, políticas, fuentes fechadas, requisitos de entrada y próximos pasos.",
+    "No prometas curación ni acceso a productos. El médico decide la idoneidad clínica. Marca las políticas pendientes de verificación oficial.",
+    [
+      [
+        "Acceso especial en Boao Lecheng",
+        "Una persona de Kuwait consulta por un medicamento durante una estancia de tres semanas.",
+        "Prepara los informes con second-opinion-prep para evaluación en un centro designado. Verifica producto, aprobación, plazos y elegibilidad de entrada por motivos médicos sin garantizar acceso."
+      ],
+      [
+        "Estancia de bienestar",
+        "Visitante de Malasia sin enfermedad en tratamiento, con diez días disponibles.",
+        "Distingue la consulta tradicional acreditada de las actividades vacacionales. Comprueba la exención bilateral para pasaporte ordinario. Usa tcm-constitution y visa-itinerary para organizar la estancia."
+      ]
+    ]
+  ],
+  "teleconsult-coordination": [
+    "Coordinación de teleconsultas",
+    "Organiza la consulta a distancia con el especialista en China, desde la autorización y los documentos hasta el acta final.",
+    "Antes de decidir el viaje, después de second-opinion-prep o para seguimiento tras el regreso.",
+    "Hospital, médico, expediente de consulta, zona horaria y necesidad e idioma de interpretación.",
+    [
+      "Confirma el canal oficial del hospital y si el servicio permite solo consultas o también recetas y solicitudes de pruebas.",
+      "Verifica los consentimientos de consulta y transferencia mediante compliance-check.",
+      "Envía el expediente con al menos tres días laborables de antelación. Confirma recepción y acceso a las imágenes.",
+      "Ofrece dos o tres horarios con la hora de Pekín y la del paciente. Prepara preguntas y coordina interpretación médica.",
+      "El intérprete traduce frase por frase y el coordinador toma notas. Solicita al hospital que confirme el acta, los pasos siguientes y la documentación adicional."
+    ],
+    "Fecha, horarios, canal, participantes, lista de preparación, acta y próximos pasos.",
+    "Utiliza solo canales autorizados. No añadas interpretaciones. Prevalece el informe escrito del hospital. Si hace falta una visita presencial, sigue la indicación médica.",
+    [
+      [
+        "Teleconsulta desde Dubái",
+        "Consulta de cirugía torácica en Shanghái con TC en DICOM e interpretación árabe-chino.",
+        "Propón el 15 de diciembre a las 14 h de Pekín y 10 h de Dubái o el 16 a las 15 h y 11 h respectivamente. Comprueba consentimiento, imágenes y conexión. Prepara el acta en 24 horas."
+      ],
+      [
+        "Seguimiento desde Sídney",
+        "Revisión con el cirujano original y TC local, sin intérprete.",
+        "Durante el horario de verano, las 9 h de Pekín corresponden a las 12 h de Sídney. Coordina la entrega del informe traducido al médico local con return-followup-handover."
+      ]
+    ]
+  ],
+  "treatment-comparison": [
+    "Comparación de alternativas terapéuticas",
+    "Presenta en paralelo las propuestas de los médicos, los tiempos, los viajes y los costes documentados, sin clasificarlas.",
+    "Cuando existen varias propuestas, se comparan planes de distintos países o llega una segunda opinión.",
+    "Procedencia, contenido y duración de cada propuesta, prioridades del paciente y presupuestos escritos si existen.",
+    [
+      "Registra el médico o centro y la fecha de cada propuesta. Identifica aparte las ideas que no provienen de un médico.",
+      "Alinea tratamiento, duración, días de ingreso, desplazamientos, controles e importes que consten por escrito.",
+      "Explica cómo encaja cada opción con las prioridades de tiempo, coste, idioma y proximidad familiar.",
+      "Prepara preguntas sobre indicaciones, riesgos y evidencia. Deja las comparaciones clínicas para los médicos."
+    ],
+    "Tabla comparativa, relación con las preferencias y preguntas por alternativa.",
+    "No recomiendes ni puntúes opciones. No atribuyas mayor eficacia a ninguna. La decisión corresponde al paciente y al médico.",
+    [
+      [
+        "Dos opciones ante un cáncer de próstata",
+        "El urólogo local propone cirugía y el especialista chino, radioterapia con presupuesto de 120 000–150 000 CNY. Importa el tiempo fuera de casa.",
+        "Compara el ingreso local con la estancia en China. Pregunta por indicaciones, riesgos, sesiones, posibilidad de completar parte del tratamiento en origen y controles posteriores. Falta el precio local."
+      ],
+      [
+        "Tratamiento visto en internet",
+        "El oncólogo propone quimioterapia convencional y el paciente ha leído sobre otra terapia.",
+        "Registra la opción de internet como pregunta para el médico, fuera de la comparación. Consulta su aplicabilidad, autorización y posible acceso por ensayo clínico."
+      ]
+    ]
+  ],
+  "visa-entry-policy": [
+    "Consulta de visados y requisitos de entrada",
+    "Identifica posibles vías de entrada en China según pasaporte, motivo, fechas y duración total, con fuentes oficiales fechadas.",
+    "Al estimar el viaje, antes de comprar vuelos o cuando la estancia cruza un vencimiento o intervienen varios documentos de viaje.",
+    "País emisor de cada pasaporte, tipo, días totales, fecha y finalidad. Billete a un tercer destino y provincia si procede.",
+    [
+      "Usa visa_entry_options o consulta directamente fuentes oficiales si MCP no está disponible.",
+      "Para cada vía registra condiciones, días permitidos, vigencia, enlace oficial y fecha de verificación.",
+      "Incluye tratamiento, recuperación y margen. Si la duración no basta, plantea un visado en vez de depender de otra entrada.",
+      "No des por incluido el tratamiento en exenciones unilaterales, bilaterales o de tránsito. Verifica el motivo con el consulado y considera un visado si hay dudas.",
+      "Señala entradas o salidas posteriores al vencimiento. Para nacionalidades o documentos especiales no cubiertos, remite a fuentes oficiales. Continúa con visa-itinerary."
+    ],
+    "Opción prudente, alternativas, riesgos, consultas consulares y fecha de comprobación.",
+    "No garantices exenciones ni completes lagunas de memoria. No tramites visados ni gestiones números de pasaporte.",
+    [
+      [
+        "Cirugía en Shanghái",
+        "Pasaporte francés ordinario, entrada el 10/12/2026 y estancia prevista de 28 días.",
+        "En el supuesto, la salida supera la fecha de vigencia indicada y el motivo médico no figura expresamente. Revisa la política actual con el consulado y pregunta qué visado y documentos requiere la cirugía."
+      ],
+      [
+        "Chequeo en Cantón",
+        "Pasaporte ordinario de Singapur y cinco días desde el 02/03/2027.",
+        "La exención bilateral podría ser aplicable. Verifica en el consulado si cubre el chequeo y si hay margen para ampliar la estancia si se requieren más pruebas."
+      ]
+    ]
+  ],
+  "visa-itinerary": [
+    "Planificación del visado y el viaje",
+    "Coordina los documentos de entrada del paciente y sus acompañantes con consultas, pruebas, recuperación y regreso.",
+    "Al confirmar el centro y las fechas, modificar la estancia o programar varias visitas.",
+    "Nacionalidades y tipos de pasaporte, ciudad de salida, hospital y destino, calendario médico y movilidad. Número de acompañantes y preferencias de alojamiento si se conocen.",
+    [
+      "Verifica las opciones de entrada con el consulado chino y la autoridad migratoria. Si la exención puede resultar insuficiente, contempla un visado.",
+      "Comprueba vigencia del pasaporte, requisitos del visado, invitación o cita, resumen clínico, seguro, transporte y alojamiento.",
+      "Reserva el día de llegada para descansar. Deja tiempo para informes y añade al menos uno o dos días de margen al periodo de recuperación indicado.",
+      "Organiza alojamiento cercano, accesibilidad, traslados, asistencia aérea, pagos y conexión móvil.",
+      "Incluye el 120 en China, contactos consulares y del hospital. Prepara la versión china para coordinación y la inglesa para el paciente."
+    ],
+    "Opciones de entrada, documentos, itinerario diario, transporte, emergencias y pendientes.",
+    "No garantices entrada ni gestiones documentos personales. Evita marcas concretas. Nunca programes vuelos contrarios a las indicaciones médicas y señala plazos de recuperación sin confirmar.",
+    [
+      [
+        "Prótesis de rodilla en Shanghái",
+        "Paciente y cónyuge de Australia con viaje previsto del 7 al 31 de marzo.",
+        "Verifica cobertura para 25 días y margen adicional. Consulta el 9, ingreso el 10, cirugía el 12, alta prevista el 19 y control el 26. Confirma alojamiento accesible, andador y autorización para volar."
+      ],
+      [
+        "Implante dental en Cantón",
+        "Dos viajes desde Kuala Lumpur separados entre tres y seis meses.",
+        "Verifica las reglas de entrada para cada fecha. Reserva cinco días para evaluación, implante y control, y cuatro o cinco para la corona. Confirma la integración del implante y los plazos de fabricación con el médico."
+      ]
+    ]
+  ]
+}

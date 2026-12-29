@@ -1,0 +1,92 @@
+key|zh|en|es|ru|ar
+language|语言|Language|Idioma|Язык|اللغة
+stage_learn|了解|Learn|Información|Информация|التعرّف
+stage_assess|评估|Assess|Evaluación|Оценка|التقييم
+stage_match|匹配|Match|Búsqueda|Подбор|المطابقة
+stage_travel|就医|Travel|Viaje|Поездка|السفر
+stage_recover|康复|Recover|Recuperación|Восстановление|التعافي
+stage_cross-cutting|全程|Throughout care|Todo el proceso|На всех этапах|طوال الرحلة
+all|全部|All|Todas|Все|الكل
+skill_id|标识|Skill ID|Identificador|Код навыка|معرّف المهارة
+stage|阶段|Stage|Etapa|Этап|المرحلة
+version|版本|Version|Versión|Версия|الإصدار
+source_lang|源文件语言|Source languages|Idiomas de origen|Языки исходника|لغات المصدر
+license|许可|Licence|Licencia|Лицензия|الترخيص
+review|审核|Review|Revisión|Проверка|المراجعة
+pending|待 NEXA Care 医学审核|Pending NEXA Care medical review|Revisión médica de NEXA Care pendiente|Ожидает медицинской проверки NEXA Care|بانتظار المراجعة الطبية من NEXA Care
+scope_reviewed|范围已核对，待医学审核|Scope checked, medical review pending|Alcance verificado, revisión médica pendiente|Охват проверен, медицинская проверка ожидается|تم التحقق من النطاق والمراجعة الطبية معلقة
+medical_reviewed|医学审核已完成|Medically reviewed|Revisión médica completada|Медицинская проверка пройдена|اكتملت المراجعة الطبية
+when|使用场景|When to use|Cuándo usarlo|Когда применять|متى تُستخدم
+inputs|输入|Inputs|Datos de entrada|Входные данные|المدخلات
+steps|操作步骤|Steps|Pasos|Порядок действий|الخطوات
+output|输出|Output|Resultado|Результат|المخرجات
+bounds|使用边界|Limits and safeguards|Límites y precauciones|Ограничения и меры предосторожности|الحدود والضوابط
+disclaimer|医学声明|Medical disclaimer|Aviso médico|Медицинская оговорка|تنبيه طبي
+sources|原文与参考资料|Sources and references|Fuentes y referencias|Источники и материалы|المصادر والمراجع
+edition|此处为网页简明版。完整规范与原始示例见项目源文件。|This web edition summarises the workflow. The source files contain the full specification and original examples.|Esta versión web resume el proceso. La especificación completa y los ejemplos originales están en los archivos fuente.|Здесь дано краткое описание процесса. Полная спецификация и исходные примеры доступны в репозитории.|تلخّص هذه النسخة خطوات العمل. تتوفر المواصفات الكاملة والأمثلة الأصلية في ملفات المصدر.
+original|查看原始规范与示例|Full specification and examples|Especificación completa y ejemplos|Спецификация и примеры|المواصفات والأمثلة الأصلية
+prompt|请使用 NEXA 的 {skill} 工作流（{url}），遵循原始步骤、输出格式和医学边界，附上标准医学声明。请用中文回答。|Use the NEXA Skill {skill} ({url}). Follow its steps, output format and medical boundaries. Include the standard medical disclaimer. Respond in English.|Utiliza la herramienta de NEXA {skill} ({url}). Sigue los pasos, el formato y los límites médicos. Incluye el aviso médico y responde en español.|Используйте навык NEXA {skill} ({url}). Соблюдайте порядок действий, формат ответа и медицинские ограничения. Добавьте медицинскую оговорку. Ответьте по-русски.|استخدم مهارة NEXA ‏{skill} ‏({url}). اتبع خطواتها وصيغة المخرجات والضوابط الطبية وأدرج التنبيه الطبي. أجب بالعربية.
+guide_prompt|请通过 NEXA MCP 的 visa_entry_options 核查目的为就医的入境选项，列出官方来源、核实日期和需要向使领馆确认的问题。用中文回答。|Use NEXA MCP visa_entry_options to check medical travel routes. Cite official sources, dates and questions for the consulate. Answer in English.|Usa visa_entry_options de NEXA MCP para comprobar las vías de entrada por motivos médicos. Incluye fuentes oficiales, fechas y preguntas al consulado. Responde en español.|Проверьте варианты въезда для лечения через visa_entry_options в NEXA MCP. Укажите официальные источники, даты и вопросы консульству. Ответьте по-русски.|تحقق من خيارات الدخول للعلاج باستخدام visa_entry_options في NEXA MCP. اذكر المصادر الرسمية والتواريخ والأسئلة للقنصلية. أجب بالعربية.
+spec_prompt|使用 NEXA MCP 的 cost_checklist 和 credential_lookup，整理费用与资质核验问题并列明来源。用中文回答。|Use NEXA MCP cost_checklist and credential_lookup to prepare cost and credential questions with sources. Answer in English.|Utiliza cost_checklist y credential_lookup de NEXA MCP para preparar preguntas sobre costes y credenciales con fuentes. Responde en español.|С помощью cost_checklist и credential_lookup в NEXA MCP подготовьте вопросы по расходам и проверке квалификации со ссылками. Ответьте по-русски.|استخدم cost_checklist وcredential_lookup في NEXA MCP لإعداد أسئلة عن التكاليف والمؤهلات مع المصادر. أجب بالعربية.
+copy|复制|Copy|Copiar|Копировать|نسخ
+copied|已复制|Copied|Copiado|Скопировано|تم النسخ
+example|虚构示例|Fictional example|Ejemplo ficticio|Вымышленный пример|مثال افتراضي
+trace_input|输入与工具参数|Input and tool arguments|Entrada y parámetros|Ввод и параметры|المدخلات والمعاملات
+trace_output|有来源的输出|Sourced output|Resultado con fuentes|Результат с источниками|النتيجة الموثقة
+tr_play|▶ 自动回放|▶ Play|▶ Reproducir|▶ Запустить|▶ تشغيل
+tr_pause|暂停|Pause|Pausa|Пауза|إيقاف مؤقت
+tr_next|下一步|Next step|Paso siguiente|Следующий шаг|الخطوة التالية
+tr_reset|重新开始|Reset|Reiniciar|Сначала|إعادة ضبط
+tr_prompt|用户问题|User request|Solicitud|Запрос|طلب المستخدم
+tr_safety|安全边界|Safeguards|Precauciones|Ограничения|الضوابط
+tr_step|步骤|Step|Paso|Шаг|الخطوة
+view|查看|View|Ver|Открыть|عرض
+visual|可视化|Visual|Vista gráfica|Обзор|عرض مرئي
+parsed|结果 JSON|Result JSON|Resultado JSON|Результат JSON|نتيجة JSON
+request|RPC 请求|RPC request|Solicitud RPC|Запрос RPC|طلب RPC
+raw|原始响应|Raw response|Respuesta original|Исходный ответ|الاستجابة الأصلية
+verified|核实日期|Verified on|Verificado el|Дата проверки|تاريخ التحقق
+source|来源|Source|Fuente|Источник|المصدر
+public|公立|Public|Público|Государственная|حكومي
+private|民营|Private|Privado|Частная|خاص
+hospitals|医院数量|Hospitals|Hospitales|Больницы|المستشفيات
+show_all|显示全部|Show all|Mostrar todo|Показать все|عرض الكل
+city_chart|城市分布（前十）|Top 10 cities|Diez ciudades principales|Первые 10 городов|أبرز 10 مدن
+city_count|{hospitals} 家医院，{cities} 座城市，按记录数统计|{hospitals} hospitals in {cities} cities, by record count|{hospitals} hospitales en {cities} ciudades, por número de registros|{hospitals} больниц в {cities} городах, по числу записей|{hospitals} مستشفى في {cities} مدينة حسب عدد السجلات
+fudan|复旦版 2023 年度中国医院专科声誉排行榜|Fudan 2023 specialty reputation ranking|Clasificación de especialidades de Fudan de 2023|Рейтинг специальностей Фудань за 2023 год|تصنيف فودان لسمعة التخصصات لعام 2023
+natcm|国家中医药局 2025 首批双中心名单|NATCM 2025 dual-centre list|Lista de centros duales de la NATCM de 2025|Список двойных центров NATCM за 2025 год|قائمة المراكز المزدوجة لعام 2025 من NATCM
+open|开源与署名|Open licensing|Licencias abiertas|Открытые лицензии|التراخيص المفتوحة
+open_desc|代码采用 Apache-2.0，内容采用 CC BY 4.0。请署名 NEXA Longevity。|Code uses Apache-2.0 and content uses CC BY 4.0. Credit NEXA Longevity.|Código bajo Apache-2.0 y contenido bajo CC BY 4.0. Cita a NEXA Longevity.|Код распространяется по Apache-2.0, материалы по CC BY 4.0. Укажите NEXA Longevity.|ترخيص الشفرة Apache-2.0 والمحتوى CC BY 4.0. يُرجى ذكر NEXA Longevity.
+evidence|来源可溯|Traceable sources|Fuentes verificables|Проверяемые источники|مصادر قابلة للتتبع
+evidence_desc|列出医院及政策信息的来源与核实日期。|Hospital and policy entries include sources and check dates.|Las fichas de hospitales y políticas indican fuentes y fechas de verificación.|Для больниц и правил указаны источники и даты проверки.|تُذكر مصادر معلومات المستشفيات والسياسات وتواريخ التحقق.
+transparency|审核透明|Transparent review|Revisión transparente|Прозрачная проверка|شفافية المراجعة
+transparency_desc|公开医学审核进展和数据核实日期，区分已核实信息与待审核内容。|Review status and verification dates distinguish checked material from pending content.|El estado y las fechas de revisión distinguen el contenido verificado del pendiente.|Статус и даты проверки помогают отличить проверенные данные от ожидающих проверки.|تبيّن حالة المراجعة وتواريخ التحقق ما تمت مراجعته وما يزال قيد الانتظار.
+released|已发布|Released|Publicado|Выпущено|صدر
+live|已上线|Live|Disponible|Доступно|متاح
+next|下一步|Next|Próximamente|В планах|قريبًا
+past1|8 个首批 Skills，覆盖 6 个方向的 60 条有来源的医院记录|8 initial Skills and 60 sourced hospital records in 6 specialties|8 herramientas iniciales y 60 registros de hospitales en 6 especialidades con fuentes|8 первых навыков и 60 записей о больницах по 6 специальностям с источниками|8 مهارات أولية و60 سجلًا موثقًا في 6 تخصصات
+past2|医学术语表、开发规范与自动校验|Medical glossary, development standards and automated checks|Glosario médico, normas de desarrollo y controles automáticos|Медицинский словарь, стандарты разработки и автоматические проверки|معجم طبي ومعايير تطوير وفحوص آلية
+now1|{skill_count} 个 Skills、交互式旅程回放及 {records} 条专科记录|{skill_count} Skills, interactive journey replay and {records} specialty records|{skill_count} herramientas, simulación interactiva y {records} registros por especialidad|{skill_count} навыков, интерактивный разбор и {records} запись по специальностям|{skill_count} مهارة وعرض تفاعلي و{records} سجلًا للتخصصات
+now2|11 个 MCP 工具、在线试用、注册密钥及用量统计|11 MCP tools, playground, access keys and usage statistics|11 herramientas MCP, entorno de prueba, claves y estadísticas de uso|11 инструментов MCP, песочница, ключи доступа и статистика|11 أداة MCP وبيئة تجربة ومفاتيح وصول وإحصاءات
+now3|5 种语言、16 国指南及免安装模板|5 languages, 16 country guides and ready-to-use templates|5 idiomas, 16 guías nacionales y plantillas sin instalación|5 языков, 16 страновых справочников и готовые шаблоны|5 لغات وأدلة لـ16 دولة وقوالب جاهزة
+next1|继续医学审核并接入 NEXA Care 医生目录|Further clinical review and NEXA Care physician directory integration|Más revisiones clínicas e integración con el directorio médico de NEXA Care|Медицинская проверка и интеграция справочника врачей NEXA Care|مزيد من المراجعة الطبية وربط دليل أطباء NEXA Care
+next2|轮换重点专科，扩展脑血管、民营与外资医院信息|Rotate the featured specialty and expand cerebrovascular and private hospital coverage|Rotar la especialidad destacada y ampliar la cobertura cerebrovascular y de centros privados|Смена приоритетной специальности и расширение данных о сосудистых центрах и частных больницах|تحديث التخصص المميز وتوسيع تغطية المراكز الوعائية والمستشفيات الخاصة
+next3|跨境支付、预约流程、签证政策监测及更多国家指南|Cross-border payments, booking workflows, visa monitoring and more country guides|Pagos transfronterizos, reservas, seguimiento de visados y más guías|Международные платежи, запись на приём, отслеживание визовых правил и новые справочники|مدفوعات دولية وحجوزات ومتابعة التأشيرات وأدلة إضافية
+probing|检测中…|Checking…|Comprobando…|Проверка…|جارٍ التحقق…
+online|在线|Online|En línea|В сети|متصل
+offline|无法连接|Unreachable|Sin conexión|Нет соединения|تعذّر الاتصال
+tools|工具|Tools|Herramientas|Инструменты|الأدوات
+calls|近 7 天调用|Calls in 7 days|Consultas en 7 días|Вызовы за 7 дней|طلبات آخر 7 أيام
+days|天|days|días|дней|أيام
+auth|验证身份与查看配额|Authentication and quota|Autenticación y cuota|Авторизация и квота|المصادقة والحصة
+auth1|使用注册密钥调用工具|Call a tool with your registered key|Usa tu clave registrada para llamar a una herramienta|Вызовите инструмент с зарегистрированным ключом|استدعِ أداة باستخدام مفتاحك المسجل
+auth2|查看当月用量与剩余配额|Check monthly usage and remaining quota|Consulta el uso mensual y la cuota restante|Проверьте расход за месяц и остаток квоты|راجع الاستخدام الشهري والحصة المتبقية
+connect|接入免登录 MCP|Connect to MCP without signing in|Conecta a MCP sin iniciar sesión|Подключите MCP без входа|اتصل بخدمة MCP دون تسجيل
+clone|将 Skills 克隆到本地|Clone the Skills locally|Clona las herramientas en tu equipo|Скопируйте навыки локально|انسخ المهارات محليًا
+try|向 AI 提问|Ask your AI agent|Pregunta a tu agente|Задайте вопрос агенту|اسأل وكيلك
+try_example|我想去上海就医，如何核实医院的执业资质？|How can I check a Shanghai hospital’s credentials before visiting?|¿Cómo verifico las credenciales de un hospital de Shanghái antes de viajar?|Как проверить лицензию больницы Шанхая до поездки?|كيف أتحقق من ترخيص مستشفى في شنغهاي قبل الزيارة؟
+try_result|查阅官方核验渠道，记录来源、核实日期和待确认事项。|Check official registers. Record sources, check dates and open questions.|Consulta los registros oficiales. Anota fuentes, fechas de verificación y dudas.|Сверьте официальные реестры. Укажите источники, даты проверки и открытые вопросы.|راجع السجلات الرسمية ودوّن المصادر وتواريخ التحقق والمسائل المعلّقة.
+setup1|可匿名使用，注册密钥可查看机构配额和用量。|Start anonymously or use a registered key for organisation quotas and usage.|Usa el servicio de forma anónima o una clave para consultar la cuota de tu organización.|Начните без входа или используйте ключ для проверки квоты организации.|ابدأ دون تسجيل أو استخدم مفتاحًا لمراجعة حصة المؤسسة.
+setup2|可用于支持 Agent Skills 的工具。|Use any client that supports Agent Skills.|Utiliza un cliente compatible con Agent Skills.|Используйте приложение с поддержкой Agent Skills.|استخدم تطبيقًا يدعم Agent Skills.
+setup3|核对返回的官方来源与日期。|Review the returned official sources and dates.|Comprueba las fuentes oficiales y las fechas.|Проверьте официальные источники и даты.|راجع المصادر الرسمية والتواريخ.
+discussions|讨论区|Discussions|Foro|Обсуждения|المناقشات

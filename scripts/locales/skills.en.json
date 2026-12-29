@@ -1,0 +1,1037 @@
+{
+  "aesthetics-compare-verify": [
+    "Aesthetic Procedure Comparison & Verification",
+    "Compare medical-aesthetic options (surgical, injectables, energy devices, dental, TCM aesthetics) on recovery, trips needed and risks to discuss, and verify the clinic, doctor and product credentials before booking.",
+    "Before choosing a provider or combining an aesthetic procedure with travel or a checkup.",
+    "Procedures, possible providers, available trips, allergies and relevant medical history.",
+    [
+      "Identify the specialty and practitioner qualifications required for each procedure.",
+      "Compare recovery, repeat visits, questions about risks and when a physician must clear air travel.",
+      "Use credential-verification and verification_guide to check the facility licence, authorised scope, lead clinician and NMPA product or device registration and indications.",
+      "Exclude unlicensed studios and unapproved products. Route surgery to post-op-recovery-itinerary and multi-trip dentistry to visa-itinerary. Check public copy with compliance-check."
+    ],
+    "A comparison by procedure, evidence for each credential, exclusions and next checks.",
+    "No promises, before-and-after photos as proof, unverified referrals or uses outside registered indications. The treating clinician confirms recovery and fitness to fly.",
+    [
+      [
+        "One trip for nasal treatment",
+        "A visitor has 14 days and is comparing surgery with a hyaluronic acid injection.",
+        "Ask about swelling, anaesthesia, infection and revision after surgery, and vascular risks and approval for the injection site. Verify both specialties and ask whether follow-up fits the trip."
+      ],
+      [
+        "An unverified studio",
+        "A social media studio offers light-based pigmentation treatment.",
+        "The fictional search on 27 November 2026 found no medical licence or scope. Exclude the studio and check an authorised dermatology provider."
+      ]
+    ]
+  ],
+  "appointment-booking": [
+    "Specialist Appointment Booking",
+    "Prepare and track a specialist appointment request at a Chinese hospital through its international department or official booking channel, with documents, time options and confirmation checks.",
+    "After shortlisting, an in-person referral or a schedule change.",
+    "Hospital and specialty, two or more date options, bilingual summary, language needs and identity document type only.",
+    [
+      "Locate the hospital's published booking channel. Mark any missing contact as unverified.",
+      "Prepare the summary, recent test and imaging list, up to three questions, dates and interpretation needs.",
+      "Draft a bilingual request covering international services and payment help. Log submission, replies and booking reference. Call the official number after 48 hours without a reply.",
+      "Confirm campus, floor, time, fasting instructions, originals, registration, fees and change rules. Pass confirmed details to visa-itinerary and china-practical-guide."
+    ],
+    "Request draft, tracking log, confirmed arrangements and open questions.",
+    "No ticket brokers, exaggerated symptoms or promised appointments. Share identifiers only directly with the hospital when needed.",
+    [
+      [
+        "Shanghai breast surgery appointment",
+        "An Indonesian visitor requests 12–16 or 19–23 January 2027 with interpretation.",
+        "Send the bilingual summary and imaging list to the international department. Ask about availability, fees and required documents. Follow up after 48 hours."
+      ],
+      [
+        "Delayed flight",
+        "A Beijing cardiology visit on 4 March is no longer possible. An Arabic interpreter is booked.",
+        "Request the first slot on or after 6 March, reconfirm the interpreter, fees and registration, and update the itinerary."
+      ]
+    ]
+  ],
+  "case-review": [
+    "Case Record & Review",
+    "Record each patient case in one de-identified template and run a short review afterwards: what went well, delays, complaints, data errors and knowledge-base updates.",
+    "At closure, during a monthly review or after a complaint or error.",
+    "Service milestones, outcome, delays, feedback, issues and incorrect directory records.",
+    [
+      "Remove names, contact details, IDs and record numbers. Use age bands and broad regions.",
+      "Map enquiry, matching, booking, arrival, admission, discharge, return and first follow-up.",
+      "Measure time to options, first-pass document acceptance and willingness to recommend if available.",
+      "Document strengths, root causes, actions and owners. Flag Skills and sourced data to update. Run compliance-check before archiving."
+    ],
+    "De-identified summary, timeline, metrics, corrective actions and data updates.",
+    "Review service quality only. Do not judge medical decisions, retain identifying information or reuse cases for publicity.",
+    [
+      [
+        "Stale contact details",
+        "An orthopaedic case reached matching in two days, but the hospital email went unanswered for five days.",
+        "The contact had changed. The coordination team should enforce the 48-hour callback and update the directory with a dated official source."
+      ],
+      [
+        "Missing fee",
+        "A patient challenged a quote that omitted a follow-up charge.",
+        "Record the contractual resolution. Add post-discharge follow-up to the cost checklist and require explicit exclusions in quote-builder."
+      ]
+    ]
+  ],
+  "checkup-report-explainer": [
+    "Check-up Report Explainer",
+    "Explain a health check-up report in plain language: what each abnormal flag means in general terms, which items to raise with a doctor and how urgent follow-up is likely to be.",
+    "When a patient needs a report or the examining clinician's recommendations explained.",
+    "Report, units, laboratory ranges, flags, age, sex and preferred language.",
+    [
+      "Group results by body system. Preserve values, units and reference ranges and use only flags or limits in the report.",
+      "Explain what each flagged test measures and possible associations without choosing a cause.",
+      "Put critical findings or urgent instructions first. Use the clinician's urgency levels for prompt attention, specialist review or routine follow-up.",
+      "Prepare questions. Refer imaging findings such as nodules or masses to the relevant specialist and route coordination to needs-assessment or doctor-matching."
+    ],
+    "Priority message, findings with references, suggested follow-up from the report and questions.",
+    "Do not diagnose, adjust thresholds or recommend medicines or supplements based on a test.",
+    [
+      [
+        "Two raised markers",
+        "A man aged 52 has LDL 4.6 mmol/L (reference below 3.4), ALT 68 U/L (9–50) and mild fatty liver on ultrasound.",
+        "The report flags no emergency. Discuss cardiovascular risk, possible explanations for ALT and repeat testing with the clinician."
+      ],
+      [
+        "Thyroid imaging",
+        "A woman aged 38 has a right-sided 0.9 × 0.7 cm TI-RADS 4a nodule. The report recommends thyroid surgery consultation.",
+        "Arrange the advised specialist review. Ask whether sampling is needed and when to repeat ultrasound if it is deferred. The category alone is not a diagnosis."
+      ]
+    ]
+  ],
+  "china-healthcare-guide": [
+    "China Healthcare Guide",
+    "Explain China's healthcare system to international patients and partners in plain language - hospital grades, public vs private vs foreign-invested hospitals, international departments, how visits and payment work.",
+    "When explaining hospital choice, foreign patient access or referral arrangements.",
+    "Audience, question, specialty and language.",
+    [
+      "Address the relevant issue only. Explain hospital tiers and grades, public and private facilities, international or special clinics and their different fees and language support.",
+      "Outline booking, outpatient assessment, tests, review and possible admission. Confirm deposits and direct billing with the hospital.",
+      "Use public sources for specialties and confirm current details with the institution. Check Chinese and English labels against medical-terminology v1.3.0. Keep official names and mark uncertain, unsupported or ambiguous terms for verification.",
+      "Tailor next steps to the patient or partner and route to needs assessment or a directory search."
+    ],
+    "A plain-language answer, sources, uncertainties and next steps.",
+    "Never infer accreditation, identify a best hospital, guarantee access or give invented prices. Verify policies and quotes separately.",
+    [
+      [
+        "Understanding Grade 3A",
+        "A patient asks whether only Grade 3A hospitals are suitable.",
+        "Explain the highest tier and grade and why complex cases often go there. The grade alone does not settle suitability or international access."
+      ],
+      [
+        "Referral partner",
+        "A Malaysian agency asks how to contact a hospital.",
+        "Check the international department, send a bilingual summary and records with consent, and verify dates, insurance and deposits. Disclose the referral relationship and fees."
+      ]
+    ]
+  ],
+  "china-payment-readiness": [
+    "Payment Readiness for Visitors to China",
+    "Plan how visitors to mainland China can pay for hotels, transport, meals and shopping with overseas cards, wallets or cash.",
+    "Before travel or when wallet setup, verification or a payment fails.",
+    "Payment tools, issuer country, mobile access, destinations and spending scenarios. Never collect credentials.",
+    [
+      "Assess shops, transport, transfers and hotel deposits separately. Check existing wallets first, then eligible card linking, travel wallets, physical cards or RMB cash.",
+      "Check issuer, app and merchant terms for fees, limits and acceptance. Distinguish documented, awaiting confirmation and user-tested methods. Record sources and dates.",
+      "Prepare connectivity and verification texts, an independent backup and a small test on arrival.",
+      "For pending, charged or preauthorised transactions verify the outcome before retrying. After a confirmed uncharged failure check network, card, verification, merchant code and limits.",
+      "Use payment-insurance-claims for hospital deposits, treatment, transfers and insurance."
+    ],
+    "A plan for each scenario, evidence, setup tasks, fallback and troubleshooting.",
+    "Retail success does not establish hospital acceptance. The user handles ID images, card details, passwords and codes on official channels only.",
+    [
+      [
+        "UK cards in Shanghai",
+        "Two travellers have UK cards and SMS access and need hotel, metro and meal payments.",
+        "Try linking an eligible card to Alipay. Verify transit acceptance and hotel preauthorisation separately. Carry RMB cash."
+      ],
+      [
+        "Pending restaurant payment",
+        "A Malaysian visitor in Guangzhou prefers Touch 'n Go eWallet and sees a pending payment.",
+        "Check eligibility and merchant acceptance. Confirm status before paying again and keep a card and cash available."
+      ]
+    ]
+  ],
+  "china-practical-guide": [
+    "Practical Guide to Care in China",
+    "Step-by-step practical guide for patients and companions in a Chinese hospital: registration, international departments, paying, escorts, phone and data, mobile pay with foreign cards and common phrases.",
+    "A week before travel, the day before a visit or when practical problems arise in hospital.",
+    "Hospital and visit type, language, escort and mobile access.",
+    [
+      "Confirm the campus, floor, original passport and official registration procedure.",
+      "Compare international and regular clinics for booking, cost and language support. Verify payment methods, deposits and receipts with payment-insurance-claims.",
+      "Arrange connectivity, offline maps and translation. Use china-payment-readiness for daily expenses and backups.",
+      "Distinguish escorts from medical interpreters. Prepare a phrase card in the patient's language, Chinese and pinyin for registration, pain, allergies and emergencies.",
+      "Save the hospital address, consular contact and ambulance number 120 in China."
+    ],
+    "Pre-visit checklist, arrival sequence, payments, communication and emergency contacts.",
+    "Confirm local procedures with the hospital. Avoid brokers and brand endorsements. Escorts cannot make clinical decisions.",
+    [
+      [
+        "First outpatient visit",
+        "A Japanese visitor has an eSIM but no escort in Beijing.",
+        "Bring the passport, confirmation and bilingual summary. Check the international desk location and arrange interpretation."
+      ],
+      [
+        "Inpatient companion",
+        "A spouse accompanies a surgical patient in Hangzhou. Interpretation is booked for two days.",
+        "Verify the deposit, ward rules, overnight arrangements, connectivity and language support after day two."
+      ]
+    ]
+  ],
+  "chronic-care-followup": [
+    "Chronic Care Follow-up",
+    "Set up and run a structured follow-up plan for chronic conditions (hypertension, diabetes, post-cancer surveillance) between a Chinese hospital and the patient's home doctor: schedule, home readings, red flags and reports.",
+    "After discharge or between visits when clinicians share follow-up across countries.",
+    "Condition, physician orders, readings and local care team.",
+    [
+      "Map ordered tests to dates and locations.",
+      "Create a log with only clinician-specified targets. Copy urgent warning signs from discharge instructions or request them if absent.",
+      "At each review summarise trends, excursions, adherence and questions in both languages.",
+      "Use return-followup-handover to ensure the local clinician receives the records."
+    ],
+    "Calendar, monitoring log, warning signs and a bilingual clinician brief.",
+    "Do not set targets or change doses. Refer abnormal readings to the clinician. For warning signs, prioritise local urgent care or emergency services.",
+    [
+      [
+        "Blood pressure log",
+        "The physician ordered twice-daily measurements with a target below 130/80 mmHg and a three-month review.",
+        "Report 58 readings in 30 days, including nine at or above 140/90. Distinguish this count from the clinician's target and request review."
+      ],
+      [
+        "Colon cancer surveillance",
+        "A patient has completed adjuvant chemotherapy and has a local clinician.",
+        "Calendar this patient's orders for CEA every three months and abdominal and pelvic CT every six months for two years, plus colonoscopy at one year."
+      ]
+    ]
+  ],
+  "compliance-check": [
+    "Compliance & Risk Check",
+    "Self-check medical-travel content and workflows for privacy, consent, medical-boundary and advertising risks before sending or publishing.",
+    "Before publishing, sending a quote, sharing health data across borders or archiving an example.",
+    "Draft, audience, jurisdiction, data flow and consent status.",
+    [
+      "Check necessity and remove identifiers. Confirm explicit written consent before cross-border sharing and flag relevant frameworks for review, including PIPL, GDPR or HIPAA where applicable.",
+      "Check disclosure of services, fees, risks, affiliations, commissions and who makes clinical decisions.",
+      "Flag unattributed diagnosis, prognosis or treatment advice and missing medical disclaimers.",
+      "Check for guarantees, superlatives, testimonials, unsupported rankings and unverified aesthetic providers or products. Suggest specific revisions."
+    ],
+    "Mark each check passed, at risk or inapplicable. Provide redacted findings, changes and unresolved approvals.",
+    "Do not reproduce personal information or issue legal conclusions. Check official texts before citing provisions.",
+    [
+      [
+        "Marketing claims",
+        "A cancer referral advertisement names a patient and claims a guaranteed outcome.",
+        "Remove identifiers and outcome claims, substantiate factual statements and disclose the partnership."
+      ],
+      [
+        "Sending a file abroad",
+        "A German case includes a passport scan and medical images. Sharing consent is unknown.",
+        "Pause the transfer, confirm the legal basis and written consent, minimise records and verify the recipient and channel."
+      ]
+    ]
+  ],
+  "contract-risk-check": [
+    "Contract Risk Check",
+    "Review medical-travel contracts (patient service agreements, partner and referral agreements, hospital cooperation) against a checklist of risk points such as liability, refunds, data transfer and commission disclosure, and flag clauses for a lawyer.",
+    "Before signature, amendment or a dispute review.",
+    "Contract type, relevant text, jurisdictions and the coordinator's role.",
+    [
+      "Separate coordination from clinical responsibility.",
+      "Review scope, medical disputes, fees, refunds, cancellation, commissions, cross-border consent, data minimisation, storage, promotion, confidentiality, termination, governing law and dispute resolution.",
+      "Identify omissions, one-sided terms and patient risks. Prepare questions for counsel."
+    ],
+    "Clause summary, risk, proposed clarification and questions for a lawyer.",
+    "Do not determine enforceability. Refer financial and liability terms to counsel and use current official texts.",
+    [
+      [
+        "Referral agreement",
+        "A China–UAE agreement makes the coordinator responsible for all medical outcomes.",
+        "Flag the allocation of clinical liability and ask counsel to distinguish provider duties from coordination."
+      ],
+      [
+        "Blanket refund exclusion",
+        "A China–Australia agreement excludes refunds after services start.",
+        "Ask counsel to separate completed work from unused services and clarify cancellation and exceptions."
+      ]
+    ]
+  ],
+  "cost-estimate": [
+    "Cost Estimate & Quote Comparison",
+    "Build a transparent cost range for a medical trip from hospital quotes and user-supplied travel prices, and compare quotes item by item. Never invents prices.",
+    "After written quotes, before formal pricing or when a patient asks about likely expenses.",
+    "Specialty, dated written amounts and scope, currency, travel costs and any supplied exchange rate or buffer.",
+    [
+      "Use cost_checklist to verify quantities, validity, tax and missing items. With no reliable amounts, return questions only.",
+      "Distinguish quoted, bundled, excluded, awaiting price and unlisted items. Record zero only when explicit.",
+      "Use cost_estimate with de-identified line items or ranges. Separate known costs, contingency and unpriced items. Keep currencies separate without a dated rate.",
+      "Use compare_quotes for two or more quotes with comparable scope and currency. Avoid double counting deposits and inclusions. Verify credits and refunds.",
+      "Without MCP show calculations by currency. Run quote-builder and compliance-check before issuing."
+    ],
+    "Itemised ranges, comparison, missing costs, payment milestones, assumptions and questions.",
+    "No invented prices, exchange rates or judgements of fairness. Do not send original quotes, health records or identifiers to remote tools.",
+    [
+      [
+        "IVF packages",
+        "One centre itemises CNY 18,000, 6,000, 8,000 and 5,000. Another quotes CNY 32,000 for a package.",
+        "Clarify medicines, embryo storage, tests, discounts and cancellation before comparing the CNY 37,000 subtotal with the package."
+      ],
+      [
+        "Knee replacement",
+        "The fictional hospital quote is CNY 95,000–120,000 including the implant. Other costs total CNY 28,540 after conversion.",
+        "Show the low subtotal and the 15% high-side contingency separately. Ask about rehabilitation, aids, follow-up and deposit terms."
+      ]
+    ]
+  ],
+  "credential-verification": [
+    "Doctor & Facility Credential Check",
+    "Check a Chinese doctor's or medical facility's credentials against the NEXA knowledge base and walk through official verification channels (licence, practising registration, aesthetic scope, approved drugs and devices).",
+    "Before sharing a shortlist or onboarding a provider, especially for aesthetic procedures.",
+    "Subject type, name, city, claimed qualifications, products or services.",
+    [
+      "Run credential_lookup and record list, year and check date or mark the subject unlisted.",
+      "Use verification_guide to locate official national, local health authority and NMPA channels. Check each record directly.",
+      "Record the channel, date, match, discrepancy or missing result and evidence location.",
+      "For aesthetics verify approved scope, lead practitioner status, product registration and intended use. Classify as verified, partial or unverified."
+    ],
+    "A dated evidence log with outstanding checks and next steps.",
+    "An absent record is inconclusive. Do not recommend unverified parties or publish private contacts. Recheck records older than 12 months.",
+    [
+      [
+        "Clinic and injection",
+        "A Shenzhen clinic claims surgical and dermatology scope and an approved filler.",
+        "The fictional checks are partial. Exclude surgery and verify the lead clinician and injection indication before considering the service."
+      ],
+      [
+        "Shanghai hospital",
+        "A public orthopaedic hospital appears on a 2023 specialty list.",
+        "The licence and official international office were checked on 27 November 2026. Individual practitioners still require separate checks."
+      ]
+    ]
+  ],
+  "doctor-matching": [
+    "Hospital Options and Open Questions",
+    "Prepare a short, unranked set of hospital options and questions for a human coordinator using public directory filters.",
+    "A user specifies a hospital, location or specialty and needs questions for a human coordinator.",
+    "User-authorised public filters and the chosen catalogue. Never submit symptoms or records.",
+    [
+      "Route names and cities to hospital-search, explicit specialties to specialty-search and selected IDs to hospital-profile. Clarify ambiguous names or campuses.",
+      "Require tools/list support and consent. Stop on access failure or source mismatch. A separate legacy lookup needs fresh consent and a source label.",
+      "Keep up to three unranked results. Merge only consistent duplicates with the same source and ID. Report no matches without filling gaps.",
+      "Keep evidence and dates. Flag expired, missing or conflicting facts. Obtain coordinator review and disclose affiliations."
+    ],
+    "Options with sources, confidence, freshness and questions about campus, eligibility, language, fees and wait times.",
+    "A clinician determines specialty or treatment. No endorsements, paid ordering, promises, automatic outreach, direct database access, paging or directory retention.",
+    [
+      [
+        "Language support",
+        "An orthopaedic enquiry asks about English intake in Example City.",
+        "Preserve the fictional Cedar record's medium confidence and dates. Ask the coordinator to verify the campus, intake hours and interpreter. No contact was made."
+      ],
+      [
+        "No matches",
+        "An authorised TCM search returned no results within three records.",
+        "Language support remains unknown. Ask for a corrected city or formal name without expanding the search."
+      ]
+    ]
+  ],
+  "drug-supplement-interactions": [
+    "Drug & Supplement Interaction Check",
+    "Build a complete medication and supplement list (including Chinese patent medicines and herbal products) and flag possible interactions for a pharmacist or doctor to confirm, citing the source checked.",
+    "Before a procedure, after adding a medicine or when reviewing supplements.",
+    "All medicines, herbal products, supplements, ingredients, doses, planned treatment and available sources.",
+    [
+      "Standardise generic names and list ingredients. Mark unknown formulations.",
+      "Check pairs only against product information, authoritative databases or pharmacist input. Record sources for each finding.",
+      "Separate reported interactions, no report found and unable to check. A missing report does not establish safety.",
+      "Flag perioperative questions about anticoagulants, antiplatelets and herbs for the surgeon. Prepare questions for the pharmacist."
+    ],
+    "Reconciled list, evidence by pair, uncertainties and clinician questions.",
+    "Never advise stopping, replacing or adjusting doses. Bring original packaging for unclear ingredients.",
+    [
+      [
+        "Before hip replacement",
+        "The list includes warfarin, ginkgo, fish oil and a formulation with unknown ingredients.",
+        "Document doses, request the package and ask the surgeon and pharmacist to review the combination and timing."
+      ],
+      [
+        "After travel",
+        "A patient using metformin brings a new Chinese medicine with an ingredient list.",
+        "Check the product leaflet with the home pharmacist. Record unanswered questions rather than declaring the combination safe."
+      ]
+    ]
+  ],
+  "family-companion-guide": [
+    "Family Companion Guide",
+    "Guide family members accompanying a patient to China: roles and limits, consent and decision-making, ward rules, self-care, money and documents, and what to do in an emergency.",
+    "Before travel, at admission or when the patient may have trouble expressing wishes.",
+    "Relationship, decision-making capacity, length of stay and language needs.",
+    [
+      "Define support, communication and practical roles. A patient with capacity makes their own decisions.",
+      "Ask the hospital about delegated consent, guardianship and any certification needed in advance.",
+      "Check visits, overnight stays, meals and companion beds. Plan accommodation, breaks, backup caregivers and support.",
+      "Keep passports separate from copies. Assign receipt custody and plan personal expenses. Save 120, the ward desk and consular contacts."
+    ],
+    "A role and consent checklist, ward plan, practical arrangements and emergency contacts.",
+    "Do not conceal or alter clinical information. Verify the legal effect of authorisations with the hospital and counsel.",
+    [
+      [
+        "Adult son accompanying his father",
+        "A father can sign for himself during a 21-day cardiac surgery trip.",
+        "Provide interpretation for his own consent and ask about advance authorisation if he temporarily cannot communicate."
+      ],
+      [
+        "Parent of a minor",
+        "A Thai-speaking mother accompanies a 12-year-old for ten days.",
+        "Verify guardian documentation, translation or certification and the paediatric ward's overnight arrangements."
+      ]
+    ]
+  ],
+  "hospital-lookup": [
+    "Hospital Lookup Router",
+    "Route a legacy hospital lookup to hospital-search, specialty-search or hospital-profile.",
+    "A legacy workflow calls hospital-lookup. New workflows can use the specialised Skills directly.",
+    "A public name, city, explicit specialty or selected public ID and the requested catalogue.",
+    [
+      "Route names or cities to hospital-search, a user-specified specialty to specialty-search and one selected ID to hospital-profile. Resolve namesakes first.",
+      "Check tools/list and user permission before using Skillset MCP. Query one scope and return at most three entries or one profile.",
+      "Stop on tool, access or source mismatch. Never silently substitute a legacy source. Ask separately and label it if approved.",
+      "Preserve sources, dates, confidence and freshness. Mark absent fields unknown and conflicts or expired information for review."
+    ],
+    "Chosen route, results, evidence, limits and next question. A public source is required even if its dates are unknown.",
+    "Public criteria only. No direct API or Provider access, patient data, bulk queries, pagination, directory storage, physician matching or outcome comparison.",
+    [
+      [
+        "City and specialty",
+        "A legacy request specifies Shanghai and oncology.",
+        "Route to specialty-search. Treat the result as a lead and confirm the intended institution before requesting a profile."
+      ],
+      [
+        "Empty result",
+        "A TCM query for Example City finds no records.",
+        "Report no matches and no available record dates. Verify the city or ask for a name without inferring service availability."
+      ]
+    ]
+  ],
+  "hospital-profile": [
+    "Hospital Profile",
+    "Summarise one named hospital from Skillset MCP search results. Resolve namesakes and campuses first, then separate sourced public facts from unresolved questions.",
+    "A coordinator needs a single institution record or must resolve similar names or campuses.",
+    "Selected hospital_id from this search, catalogue and optional supported locale. Start with hospital-search if needed.",
+    [
+      "Verify user permission and advertised catalogue and hospital_id support in tools/list.",
+      "Present up to three distinct candidates if ambiguous. Wait for selection and send only the exact ID, catalogue and optional locale.",
+      "Require one untruncated matching record. Reject duplicates, mismatches, missing required evidence or tool failures. Never merge campuses or substitute a legacy catalogue without separate consent.",
+      "Preserve dates, evidence and freshness. Public dates and confidence may be unknown. Restricted records require their specified checks. Expired data provides historical context only."
+    ],
+    "One attributed profile with source links, as-of date, confidence, missing information, terms and questions.",
+    "Use Skillset MCP only. No patient data or directory retention. Confirm language, international access and availability separately. Tags do not prove outcomes.",
+    [
+      [
+        "Temporary ID",
+        "A public profile uses the selected temporary ID for Example Hospital.",
+        "The orthopaedics reference was checked on 27 November 2026. Validity and confidence are unknown. Campus and acceptance remain unconfirmed."
+      ],
+      [
+        "Missing service information",
+        "Does Example Bay Hospital, demo-B01, offer English intake?",
+        "The record does not say. Confirm English intake and interpretation directly with the hospital."
+      ],
+      [
+        "Duplicate IDs",
+        "A selected campus query returns duplicate identifiers upstream.",
+        "Reject the response. No verified profile, sources or dates can be displayed."
+      ]
+    ]
+  ],
+  "hospital-search": [
+    "Hospital Search",
+    "Find a few hospitals by a public name or city using Skillset MCP. Show source, dates and gaps.",
+    "The user knows a partial name or wants a location search. Use specialty-search when specialty is primary.",
+    "Public name (2–80 characters), city (2–48) or one supported specialty. Require at least one filter, a catalogue and a limit of one to three.",
+    [
+      "Check tools/list, catalogue support and user authorisation before hospital_search. Clarify unclear or unsupported filters.",
+      "Send only public criteria. Stop on denied access or a different source. A separate legacy lookup needs explicit consent and attribution.",
+      "Check names, cities and tags. Keep distinct IDs separate. Ask for an official name or city on no match. Pass a selected ID to hospital-profile.",
+      "Reject the entire response on duplicate IDs, specialty mismatch or missing required evidence. Public dates and confidence may be unknown. Preserve source links and separate publication and check dates."
+    ],
+    "Up to three results with filters, coverage, as_of, truncation, evidence, validity, data confidence, freshness and next checks.",
+    "No ranking, inference of total coverage or partnerships, patient data, direct Provider access, paging, retention or bulk use. Expired entries are historical only.",
+    [
+      [
+        "Public reference",
+        "An authorised med123-public query requests one Example Hospital record.",
+        "Show the institution source and the 27 November 2026 orthopaedics check. Leave validity, confidence and acceptance unresolved."
+      ],
+      [
+        "Name and city",
+        "An authorised restricted search requests Example A Hospital in Example City.",
+        "Show only verified matches with their evidence and dates. Retain restrictions on reuse and ask the user to select a record."
+      ],
+      [
+        "Unmatched nickname",
+        "The requested catalogue is unavailable. A separately authorised legacy search does not recognise Little Blue Example.",
+        "Label the legacy snapshot dated 4 December 2026 and request the official name and city. No licensing conclusion follows."
+      ]
+    ]
+  ],
+  "longevity-bioage": [
+    "Longevity & Biological Age Assessment",
+    "Organise a longevity assessment: collect biomarkers and lifestyle data, explain published biological-age methods and their limits, and prepare a structured report for the reviewing physician.",
+    "When discussing longevity measures or comparing repeated assessments.",
+    "Age, biomarker values, dates, units, lifestyle context and proposed method.",
+    [
+      "Explain the published method, required measures, reference population and laboratory limitations.",
+      "Check completeness, units and comparable timing. Never impute missing measures.",
+      "Calculate only with complete inputs and the original published formula and coefficients. Cite the paper.",
+      "Report raw data, results and limitations to the clinician. Explain research use and trends to the client. Implement only clinician-approved changes."
+    ],
+    "Methods, completeness check, reproducible calculation if possible, interpretation limits and next questions.",
+    "Do not diagnose, predict lifespan, use opaque algorithms, promise age reversal or promote unapproved therapies.",
+    [
+      [
+        "Incomplete panel",
+        "A 56-year-old lacks lymphocyte percentage, MCV, RDW and alkaline phosphatase.",
+        "List missing measures for the selected method and withhold the estimate."
+      ],
+      [
+        "Six-month comparison",
+        "A 61-year-old has two complete panels from one laboratory after changes in exercise and sleep.",
+        "Check comparability and report the trend without attributing cause or claiming rejuvenation."
+      ]
+    ]
+  ],
+  "medical-record-summary": [
+    "Medical Record Summary & Translation",
+    "Turn a patient's multilingual medical records into a standard bilingual (Chinese-first) case summary that Chinese doctors can review quickly.",
+    "Before consultation, referral or matching, and when new records arrive.",
+    "Consent status, purpose and medical records with dates, institutions and languages.",
+    [
+      "Confirm permission before processing. Inventory records and extract only documented information.",
+      "Check standalone Chinese or English service terms with medical-terminology v1.3.0. Keep official names, original units and ambiguous terms for review. Never send records to the dictionary.",
+      "Order events by date and list missing material such as pathology, documented staging or original DICOM images.",
+      "Remove direct identifiers. Keep only necessary demographics and provide consistent Chinese-first and English versions."
+    ],
+    "Profile, question, dated findings and treatment history, medicines, allergies, missing records and uncertainties.",
+    "No diagnosis, inferred staging or image interpretation. Never guess unclear handwriting, conflicts or units.",
+    [
+      [
+        "Second opinion in Guangzhou",
+        "A Thai patient consents to a summary asking whether surgery or neoadjuvant therapy should come first.",
+        "Summarise the documented breast cancer history in chronological order and flag missing material. Leave sequencing to the specialist."
+      ],
+      [
+        "Unclear permission",
+        "A knee report from Sydney is supplied for a Shanghai enquiry without clear consent.",
+        "Pause and clarify permission before processing or sharing."
+      ]
+    ]
+  ],
+  "medical-record-translation": [
+    "Medical Record Translation",
+    "Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient's language while keeping numbers, units and dates exact and flagging uncertain terms.",
+    "For complete reports, discharge documents, prescriptions or claims.",
+    "Source and target languages, document type, text and consent.",
+    [
+      "Confirm permission and redact identifiers in files used for examples and archives.",
+      "Verify standalone Chinese and English service terms with medical-terminology v1.3.0. Preserve proper names and flag other terms for review. Do not submit records to the dictionary.",
+      "Translate section by section with the original headings, tables, numbers, dates, units and ranges.",
+      "Mark illegible text and uncertain abbreviations. Reconcile every number against the source and list outstanding checks."
+    ],
+    "Complete translation, quality checklist and optional plain-language glossary separated from the record.",
+    "No interpretation, added clinical advice or silent conversions. Certified translations require a qualified provider.",
+    [
+      [
+        "CT report",
+        "An English contrast CT describes a 2.3 × 1.8 cm right upper lobe nodule.",
+        "Preserve location, measurements and the radiologist's exact degree of certainty in Chinese. Add no inference."
+      ],
+      [
+        "Discharge summary",
+        "A postoperative record specifies a medicine, route, schedule and follow-up after right knee replacement.",
+        "Retain the recorded 10 mg dose, day-35 endpoint and two-week suture appointment in English. Verify abbreviations against the original."
+      ]
+    ]
+  ],
+  "medical-terminology": [
+    "Medical Terminology Dictionary",
+    "Look up one exact Chinese or English label for a hospital category or service in China using the approved Med123 dictionary, preserving the original and flagging anything uncertain for review.",
+    "For a complete generic hospital or service label in a referral, service list or quotation.",
+    "One standalone term, source and target languages, and the original context retained locally.",
+    [
+      "Extract the generic label. Preserve institutional proper names.",
+      "Run the supplied Python 3.9+ lookup script locally. Without --term it reads one line of standard input.",
+      "The script retrieves only the fixed public release and checks its digest, status, version, languages, count, source and review period in memory. The search term stays local.",
+      "Use a unique exact canonical match only within its usage scope. Otherwise preserve the original and state what requires review, including on script failure."
+    ],
+    "Original, translation or review status, scope, project code, source, licence, attribution and upstream change note. Mark subsequent edits separately.",
+    "Only the approved Chinese–English release is supported. No pivot languages, fuzzy matches, inference from aliases, inferred grade, accreditation or clinical codes. No private access or bulk export.",
+    [
+      [
+        "A hospital level",
+        "A referral specifies only the level-three category in Chinese.",
+        "The exact match is Level 3 hospital, Med123 code CN-3. Do not add a grade."
+      ],
+      [
+        "An abbreviation",
+        "Only an abbreviated hospital grade is supplied.",
+        "Return review with alias_requires_review, a null translation and no project code. Request the full original term."
+      ]
+    ]
+  ],
+  "multilingual-communication": [
+    "Multilingual Communication",
+    "Translate and adapt medical-travel communication between Chinese and the patient's language.",
+    "For enquiries, hospital replies, preoperative instructions and interpretation scripts.",
+    "Original text, languages, audience, purpose and permission for identifiable content.",
+    [
+      "Check Chinese–English hospital terms against medical-terminology v1.3.0. Require an exact in-scope match and preserve official names.",
+      "Use plain explanations for patients, concise clinical terminology for physicians and logistical details for administrators.",
+      "Reconcile doses, dates, tests, values and laterality against the original.",
+      "Flag gaps and conflicts. Submit only public terminology and sources for glossary review."
+    ],
+    "Faithful translation, points to verify and a clinician or professional interpreter review flag for doses, procedures or risk disclosures.",
+    "Do not infer a diagnosis, change instructions or share identifiable material without consent.",
+    [
+      [
+        "Message for a hospital",
+        "An English enquiry concerns a 68-year-old father with stage III non-small cell lung cancer.",
+        "Preserve the documented stage and request in Chinese and mark missing information for the international office."
+      ],
+      [
+        "Preoperative notice",
+        "A right knee procedure is scheduled for 12 March with fasting admission before 08:00 on 10 March.",
+        "Retain both dates, side, fasting requirement, passport, images and medicine list. Have medication wording professionally checked."
+      ]
+    ]
+  ],
+  "multilingual-scripts": [
+    "Multilingual Communication Scripts",
+    "Draft reusable scripts for common touchpoints (first contact, explaining fees, delays, bad news handover, discharge) in Chinese, English and the patient's language, compliant with medical-boundary and advertising rules.",
+    "For consistent first contact, fee explanations, delays, complaints and difficult conversations.",
+    "Scenario, language, confirmed details and fields still to be filled.",
+    [
+      "Select a template and mark placeholders.",
+      "Use exact in-scope Chinese–English terms from medical-terminology v1.3.0. Retain unverified wording for review.",
+      "Attribute medical statements to the doctor. Ask who should be present for sensitive news and how the patient prefers to hear it.",
+      "Prepare parallel Chinese and patient-language versions and run compliance-check."
+    ],
+    "Scenario, paired script, placeholders and review reminders.",
+    "The physician communicates diagnosis and prognosis. No pressure, anxiety tactics, personal clinical judgements or guarantees.",
+    [
+      [
+        "First contact",
+        "An Arabic-speaking visitor asks about orthopaedics.",
+        "Introduce the coordinator by name, clarify the request and ask permission to proceed."
+      ],
+      [
+        "Surgery postponed",
+        "The hospital needs another test before setting a new date for surgery previously planned for 12 March.",
+        "Attribute the explanation to the physician, acknowledge disruption and promise only a scheduling update."
+      ]
+    ]
+  ],
+  "needs-assessment": [
+    "Initial Needs Assessment",
+    "Structure a new medical-travel enquiry into a needs profile and flag whether cross-border care in China looks suitable, unsuitable or urgent.",
+    "At first contact or whenever circumstances change.",
+    "Enquiry, documented condition and goals, timing, language, location, budget, payer, companion and mobility needs.",
+    [
+      "Record statements as supplied and mark missing details unknown.",
+      "Prioritise immediate local emergency care for acute warning signs including chest pain, breathing difficulty, altered consciousness, severe bleeding or sudden weakness or speech changes. Stop travel planning.",
+      "Otherwise flag instability, dependence on continuous local care or unavailable services. Verify uncertainty. Request missing key records before proceeding.",
+      "Prepare next steps and a patient-facing reply in the requested language."
+    ],
+    "Workflow flag, reason, needs profile, missing documents, next Skill and reply.",
+    "Emergency directions must come first. A physician assesses fitness and care. Do not diagnose, predict outcomes or reject people solely for limited budgets.",
+    [
+      [
+        "Fertility enquiry",
+        "A couple aged 36 and 39 in Singapore report two unsuccessful IVF cycles.",
+        "Continue information gathering, request prior records and clarify goals before identifying possible centres."
+      ],
+      [
+        "Acute symptoms",
+        "A father in Dubai with a prior stent reports chest tightness and difficulty breathing.",
+        "Seek local emergency care immediately. Suspend the proposed Beijing appointment workflow."
+      ]
+    ]
+  ],
+  "nutrition-exercise": [
+    "Nutrition & Exercise Planning",
+    "Turn a doctor's or dietitian's recommendations into a practical, culturally appropriate weekly meal and activity plan for recovery or prevention, with safety limits stated.",
+    "After a clinician or dietitian specifies restrictions, recovery goals or lifestyle changes.",
+    "Professional advice, food preferences, cultural needs, location and approved activity level.",
+    [
+      "Extract hard restrictions and goals.",
+      "Plan seven days of locally available meals and prepare a dining card respecting dietary needs.",
+      "Use only approved activities and intensities. Require rehabilitation clearance before progression.",
+      "List instructions for stopping activity and contacting the clinician. Record adherence weekly for review."
+    ],
+    "Weekly menu, activity calendar, dining guidance, safety reminders and review log.",
+    "Do not prescribe calories, nutrients or intensity independently. Refer supplements for interaction review. No weight or disease outcome promises.",
+    [
+      [
+        "Halal meals after surgery",
+        "A visitor in Shanghai has orders for small soft meals, no spicy food, indoor walks and no heavy lifting for four weeks.",
+        "Build a halal cooking and dining plan within those limits. Confirm progression with rehabilitation staff."
+      ],
+      [
+        "Lifestyle programme",
+        "A clinician recommends 150 minutes or more of moderate aerobic activity, two strength sessions weekly and less refined sugar.",
+        "Distribute the prescribed activities across the week and log adherence for follow-up."
+      ]
+    ]
+  ],
+  "partner-hospital-due-diligence": [
+    "Partner Hospital Due Diligence",
+    "Run a structured due-diligence checklist before onboarding a partner hospital or clinic: licences and scope, international services, pricing transparency, complaint handling, data practices and site visit notes, with sources and dates.",
+    "Before contracting, at a 12-month review or after a complaint or adverse report.",
+    "Facility, ownership, proposed services, public records and site visit evidence.",
+    [
+      "Check the facility licence and approved scope and sample key practitioners' registrations.",
+      "Review international intake, languages, interpreters, payment and direct billing.",
+      "Request written itemisation, deposit and refund policies. Review official sanctions and complaint handling.",
+      "Document transfer methods, consent and cross-border data arrangements. Record site conditions and capacity.",
+      "Assign actions and a review date."
+    ],
+    "Internal evidence checklist with sources, dates, findings and next review.",
+    "Mark unavailable evidence as missing. Avoid unverified allegations and public ratings.",
+    [
+      [
+        "Private fertility centre",
+        "A team has visited a private assisted reproduction facility.",
+        "Check the licence and specific service authorisation separately and log site observations and unresolved evidence."
+      ],
+      [
+        "Annual review",
+        "A public hospital changed its international contact and recorded two complaints.",
+        "Update the contact, document complaint handling and schedule the next review."
+      ]
+    ]
+  ],
+  "payment-insurance-claims": [
+    "Cross-border Payment & Insurance Claims",
+    "Prepare a written payment plan for medical care in China, including hospital deposits, family payers and refunds, and assemble the checklist for insurer direct billing or reimbursement.",
+    "Before deposits, international transfers or family payments, and during settlement, direct billing or reimbursement.",
+    "Written provider instructions, payer arrangement, insurance terms and pending decisions.",
+    [
+      "Separate hospital bills, coordination fees and travel expenses. Follow written hospital instructions.",
+      "Check the payee, currency, deadlines, deposit, top-ups, third-party documents, settlement, receipts and refunds.",
+      "Verify new or changed bank details through a published hospital number. Resolve pending payments before retrying.",
+      "Obtain written preauthorisation, guarantee, direct billing scope, patient share and claim deadline. Plan self-payment if approval fails.",
+      "Collect invoices, itemised statements, payment proof, discharge documents, test reports and prescriptions. Arrange translation and compliance review before transfer."
+    ],
+    "Payment schedule, fallback triggers, claim checklist and settlement and refund record.",
+    "Only the provider and insurer confirm coverage and payment. Use current bank terms, keep originals and never put credentials, policy numbers or records in public tools.",
+    [
+      [
+        "Direct billing pending",
+        "A hospital estimate is available but no insurer guarantee has arrived.",
+        "Request written scope and exclusions. Confirm the self-pay fallback, timing and refund process."
+      ],
+      [
+        "Family deposit",
+        "A relative will transfer funds abroad. The amount and currency are known.",
+        "Independently verify the payee and ask for third-party documents, credit deadline, proof and refund instructions."
+      ]
+    ]
+  ],
+  "post-op-recovery-itinerary": [
+    "Post-operative Recovery Itinerary",
+    "Plan the recovery phase after surgery in China: where to stay, rehab sessions, wound checks, red flags, fitness-to-fly confirmation and the handover home, strictly following the surgeon's instructions.",
+    "After surgery is scheduled, at discharge or when recovery changes.",
+    "Procedure, discharge orders, mobility needs and intended return journey.",
+    [
+      "Arrange accessible accommodation near the hospital and support if needed.",
+      "Schedule only prescribed rehabilitation, dressings, suture removal and reviews. Request missing warning signs.",
+      "Obtain written clearance before flying. Request airline assistance and ask the doctor about clot prevention.",
+      "Prepare a flight change and extended stay plan, then arrange return-followup-handover."
+    ],
+    "Recovery calendar, warning signs, flight clearance, assistance and contingency plan.",
+    "Seek care first for warning signs. Never advance activity or flights beyond medical approval or prescribe rehabilitation intensity.",
+    [
+      [
+        "ACL reconstruction",
+        "Surgery is on 5 March with discharge on 7 March, crutches for four weeks and a nine-hour flight planned for 22 March.",
+        "Schedule the ordered week-two suture removal and three weekly rehabilitation visits. Confirm clearance and wheelchair support."
+      ],
+      [
+        "Incomplete orders",
+        "Gallbladder surgery instructions mention only a one-week review. The flight is on day six.",
+        "Ask the surgeon about fitness to fly and timing of review. Prepare to extend the stay."
+      ]
+    ]
+  ],
+  "quote-builder": [
+    "Quote Builder",
+    "Produce a clear, bilingual service quote for a patient or partner from verified cost items: medical, travel and service fees separated, inclusions and exclusions, validity and refund terms.",
+    "After cost-estimate or when a service plan changes.",
+    "Sourced costs, service scope, validity, payment terms and commission arrangements.",
+    [
+      "Separate hospital charges subject to final settlement, estimated travel expenses and service fees.",
+      "List all inclusions and exclusions, especially follow-up, rehabilitation, complications and extended stays.",
+      "Disclose coordination fees and referral commissions. State payment milestones, changes, cancellation and refunds.",
+      "Reconcile amounts and currencies across Chinese and patient-language versions. Run compliance-check."
+    ],
+    "An itemised bilingual quotation with validity, exclusions, terms and disclosures.",
+    "Medical charges require a written hospital quote. Do not hide fees or commissions or pressure the recipient.",
+    [
+      [
+        "Knee replacement",
+        "The hospital quotes CNY 95,000–120,000. Travel and interpreting are estimated at CNY 13,500 and coordination at CNY 12,000.",
+        "Separate the three components and list the three escorted visits, 30-day validity and unsettled items."
+      ],
+      [
+        "Partner checkup quote",
+        "The package is CNY 8,800 plus CNY 1,500 per client for services.",
+        "Disclose the centre's 5% referral fee and the 30 June 2027 validity date."
+      ]
+    ]
+  ],
+  "return-followup-handover": [
+    "Return-home Follow-up Handover",
+    "Hand a patient over from the Chinese care team to their home doctor: translated discharge documents, medication list, follow-up schedule, imaging and contacts, so nothing is lost after the flight home.",
+    "One or two days before discharge, before the first visit at home or when both teams need to communicate.",
+    "Discharge records, home clinician, follow-up orders, consent and language.",
+    [
+      "Collect the discharge summary, procedure and pathology reports, DICOM images, prescriptions and implant card where applicable.",
+      "Translate records and reconcile generic names, doses, courses and interaction questions.",
+      "Build the prescribed follow-up calendar. Confirm official contacts and consent for communication.",
+      "Draft a bilingual letter to the home clinician."
+    ],
+    "Document pack, medication list, calendar, contact arrangements and handover letter.",
+    "Relay documented orders only. Do not transmit without permission. Check medicine import rules and availability with customs and a local pharmacist.",
+    [
+      [
+        "Coronary stent",
+        "A patient returning to Singapore has procedure notes, prescriptions and a one-month review order.",
+        "Include the documents, the prescribed dual antiplatelet course and cardiology review date without changing treatment."
+      ],
+      [
+        "No receiving clinician",
+        "A patient needs review in six weeks and has no local doctor yet.",
+        "Prepare the pack, arrange a local appointment within two weeks and confirm consent and recipient before sending."
+      ]
+    ]
+  ],
+  "second-opinion-prep": [
+    "Second Opinion Preparation",
+    "Prepare a complete, well-framed package for a second opinion from a Chinese specialist: questions, records checklist, timeline and consent.",
+    "Before seeking review of an existing diagnosis or plan, including a remote consultation.",
+    "Current diagnosis and plan as documented, questions, deadlines, records, consent, receiving service and approved channel.",
+    [
+      "Frame up to five neutral questions with their source and deadline.",
+      "Use the recipient's requirements. Track each document by language, date, source and status. Distinguish suggested checks from confirmed requirements.",
+      "Build a sourced timeline and retain conflicting accounts for clarification.",
+      "Hold handover unless consent, recipient, channel and required documents are confirmed. Assign missing tasks. When ready, pass to a human coordinator.",
+      "Prepare the requested language or default bilingual pack. Record dispatch and acceptance only after each occurs."
+    ],
+    "Questions, document register, timeline, open items, owners and handover status.",
+    "Do not give a second opinion or imply a superior option. Verify specimen shipment rules with both parties. Never send records to public MCP, forums or access applications.",
+    [
+      [
+        "Lymphoma review",
+        "A Thai patient has a pathology report, PET-CT and blood counts but incomplete immunohistochemistry.",
+        "Ask the receiving team what else is required to review the diagnosis and proposed six cycles of R-CHOP. Track missing evidence and deadline."
+      ],
+      [
+        "Before spine surgery",
+        "A patient has MRI and neurophysiology records and asks whether fusion is necessary.",
+        "Frame a neutral question about indications and alternatives. Check consent, recipient and transfer channel before handover."
+      ]
+    ]
+  ],
+  "specialty-search": [
+    "Specialty Search",
+    "Find hospitals listed under an explicitly requested specialty using Skillset MCP. Confirm supported categories and flag uncertain coverage without inferring treatment availability.",
+    "The user has confirmed a specialty and may want a city filter. Do not infer it from symptoms.",
+    "One supported specialty, optional city, authorised catalogue, supported locale and limit up to three.",
+    [
+      "Check the advertised tools/list and consent. For an unsupported subspecialty, ask before broadening. Use hospital_search via Skillset MCP only.",
+      "Stop on access failure or source mismatch. Legacy searches need separate consent and attribution.",
+      "Check city, specialty and distinct IDs. Reject the response for duplicates, mismatches or absent required evidence. A public source is mandatory even when dates and confidence are unknown.",
+      "Preserve as_of, truncation, evidence, validity, confidence and freshness. List strengths only when explicitly documented in current evidence. Mark empty fields unavailable."
+    ],
+    "At most three unranked institutions, limitations, sources and next checks. Use hospital-profile for a selected result.",
+    "No clinical inference, promises, patient data, direct directory access, paging or retention. A tag does not establish availability, expertise or outcome.",
+    [
+      [
+        "Public orthopaedics reference",
+        "A public search requests up to two orthopaedics entries.",
+        "Retain the check date of 27 November 2026 and the source for Example Hospital. Validity, confidence and patient access are unconfirmed."
+      ],
+      [
+        "Expired haematology entry",
+        "An authorised search returns an expired record for Example City.",
+        "Label it historical only and ask for current written confirmation of the department and scope."
+      ],
+      [
+        "Unsupported dentistry filter",
+        "Dentistry is absent from the supported categories.",
+        "Run no search. Ask for the formal hospital name and explain that local availability remains unknown."
+      ]
+    ]
+  ],
+  "tcm-constitution": [
+    "TCM Body Constitution Self-Assessment",
+    "Guide a wellness-oriented TCM body-constitution self-assessment based on the China Association of Chinese Medicine standard (nine constitution types), explain results in plain language and refer to a licensed TCM physician.",
+    "For a wellness enquiry about traditional Chinese medicine (TCM) or before a wellness trip.",
+    "Completed standard questionnaire, language and known conditions or symptoms.",
+    [
+      "Prioritise medical assessment for symptoms or illness.",
+      "Use the original standard questionnaire covering nine constitutions and cross-check translated items against it.",
+      "Apply the published raw and converted score rules without changes. Report each category as present, tendency or absent.",
+      "Explain results as wellness concepts in the user's language. Restrict suggestions to general routine, food and activity guidance from the standard. Refer treatment questions to a licensed practitioner."
+    ],
+    "Scores, classifications, limitations and any need for referral.",
+    "No diagnosis, prescriptions, specific remedies, modified questions or disease and outcome claims.",
+    [
+      [
+        "Completed questionnaire",
+        "An English-speaking visitor reports no known disease and supplies the standard form.",
+        "Show all converted scores and classifications using the original rules. Explain that a constitution is not a disease."
+      ],
+      [
+        "Symptoms take priority",
+        "A visitor reports fatigue and a 6 kg weight loss in two months.",
+        "Recommend medical assessment first. Defer interpretation until the clinician agrees."
+      ]
+    ]
+  ],
+  "tcm-wellness-destinations": [
+    "TCM & Wellness Destinations",
+    "Introduce China's TCM and wellness destinations, including the Hainan Boao Lecheng International Medical Tourism Pilot Zone, with what each offers, entry and policy notes to verify, and selection criteria.",
+    "When combining wellness with travel or asking about special access in Boao Lecheng.",
+    "Interest, nationality, stay length, health context and destination preferences.",
+    [
+      "Distinguish nonclinical wellness, licensed TCM consultations and medical use of specially authorised products.",
+      "Use public sources for destinations. Verify eligible institutions, products and conditions with the pilot zone authority.",
+      "Check nationality and purpose with visa-entry-policy, including any Hainan-specific route.",
+      "Verify licences, practitioner credentials, international services and transparent costs. Hand off to visa-itinerary."
+    ],
+    "Destination options, service type, dated official sources, unverified conditions and next steps.",
+    "No cure claims or guaranteed product access. Medical suitability belongs to the clinician. Mark unverified policy details pending.",
+    [
+      [
+        "Special access enquiry",
+        "A Kuwaiti visitor asks about a medicine during a three-week trip.",
+        "Classify this as a clinical enquiry. Verify the designated facility and official policy and obtain a physician assessment."
+      ],
+      [
+        "Ten days of wellness",
+        "A Malaysian visitor wants a retreat and a TCM consultation.",
+        "Separate holiday activities from the licensed consultation and verify entry conditions, provider scope and costs."
+      ]
+    ]
+  ],
+  "teleconsult-coordination": [
+    "Teleconsultation Coordination",
+    "Coordinate a remote consultation with a Chinese specialist: platform and consent, records sent in advance, time zones, interpreter, question list and written summary afterwards.",
+    "Before deciding on travel, after second-opinion preparation or for a review after returning home.",
+    "Hospital and specialist, consultation pack, time zones, language and interpreter needs.",
+    [
+      "Use the hospital's official channel and confirm whether the visit covers advice, prescriptions or orders.",
+      "Confirm signed consultation and transfer consent. Send the pack at least three working days ahead and verify receipt and image access.",
+      "Offer two or three times in both zones. Use consecutive interpretation and record the doctor's own statements.",
+      "Summarise next steps and missing documents. Check with the hospital and defer to its written opinion."
+    ],
+    "Booking options, consent and material checks, consultation notes and actions.",
+    "Add no clinical interpretation. Follow the physician's direction if in-person assessment is required.",
+    [
+      [
+        "Dubai to Shanghai",
+        "A thoracic consultation needs CT DICOM files and Arabic–Chinese interpretation.",
+        "Offer 14:00 Beijing and 10:00 Dubai on 15 December as one option. Confirm file access and interpreter availability."
+      ],
+      [
+        "Sydney follow-up",
+        "The original surgeon will review a local CT. Sydney is on UTC+11.",
+        "Confirm 09:00 Beijing and 12:00 Sydney, record findings as stated and obtain the written opinion."
+      ]
+    ]
+  ],
+  "treatment-comparison": [
+    "Treatment Option Comparison",
+    "Lay out treatment options a patient's doctors have proposed in China and elsewhere side by side: what each involves, duration, trips needed, cost range from written quotes and questions to ask, without ranking them.",
+    "Once clinicians have proposed several plans or a second opinion has arrived.",
+    "Proposed options, clinicians and dates, written prices and patient priorities.",
+    [
+      "Identify each medical source and date. Separate ideas heard elsewhere from clinician-proposed options.",
+      "Align scope, duration, admission days, trips, follow-up and written costs.",
+      "Organise the comparison around patient priorities without scoring.",
+      "List questions about indications, evidence and risks. Refer all clinical comparisons back to physicians."
+    ],
+    "An unranked side-by-side comparison with gaps and questions for each doctor.",
+    "Do not recommend a plan, judge effectiveness or add prices without written evidence.",
+    [
+      [
+        "Time away from home",
+        "Clinicians proposed prostate surgery in October and radiotherapy in November. Only the latter has a CNY 120,000–150,000 quote.",
+        "Compare planned duration and travel needs. Leave the missing quote blank and direct clinical questions to both doctors."
+      ],
+      [
+        "An online treatment",
+        "A physician proposes chemotherapy. A patient also found a new approach online.",
+        "Record only the clinical proposal as an option. Ask the doctor about evidence for the online claim."
+      ]
+    ]
+  ],
+  "visa-entry-policy": [
+    "Visa & Entry Policy Lookup",
+    "Look up which China entry routes may apply to a patient's nationality and stay length (visa-free, mutual exemption, 240-hour transit, Hainan 30-day, visa), with sources and as-of dates.",
+    "When estimating trip length, before booking or near a policy expiry, including complex document situations.",
+    "Nationality, document type, entry date, full stay, purpose and destination. No passport numbers.",
+    [
+      "Call visa_entry_options or consult official sources if MCP is unavailable. Record the source and as_of date for each possible route.",
+      "Check the entire stay including treatment, recovery and buffer. If limits are insufficient, explore a visa rather than relying on re-entry.",
+      "For medical visits, hospitalisation or surgery, verify purpose with the Chinese consulate. If uncertain, apply for a visa.",
+      "Flag dates outside the policy period. Refer unsupported nationalities and special documents to official channels. Pass verified options to visa-itinerary."
+    ],
+    "Conditions, permitted duration, validity, official links, check date, risks and outstanding confirmations.",
+    "Never guarantee admission or fill official forms. Do not extend the dataset from memory. Recheck current rules before departure.",
+    [
+      [
+        "Surgery in Shanghai",
+        "A French passport holder plans 28 days starting 10 December 2026.",
+        "Check the full period across the year boundary and the surgical purpose with the consulate. Verify the current policy rather than relying on a historic expiry."
+      ],
+      [
+        "Short checkup",
+        "A Singapore visitor plans five days in Guangzhou starting 2 March 2027.",
+        "Check the ordinary-passport agreement and confirm that the purpose is covered before relying on it."
+      ]
+    ]
+  ],
+  "visa-itinerary": [
+    "Visa & Itinerary Planning",
+    "Build a visa checklist and day-by-day medical travel itinerary for a patient coming to China, with entry options to verify, documents, accommodation near the hospital, local transport and buffer days for recovery.",
+    "After acceptance, when treatment dates change or when a procedure requires several visits.",
+    "Passports by type and nationality for each traveller, origin, hospital, schedule, mobility and budget.",
+    [
+      "Check current consular and immigration sources for the full stay, including recovery. Consider a visa if the possible exemption is too short.",
+      "Check passport validity, application materials, hospital invitation or booking, summary, insurance, return travel and lodging.",
+      "Reserve arrival for rest. Allow report turnaround and at least one or two buffer days beyond clinician-directed recovery. Confirm clearance and mobility assistance.",
+      "Plan nearby accommodation, transport, payment and connectivity. Save hospital contacts, consular details and emergency number 120 in China.",
+      "Produce aligned coordinator and patient versions."
+    ],
+    "Entry options to verify, document list, day-by-day itinerary, contingency and emergency details.",
+    "Never guarantee a visa or eligibility, complete personal forms or schedule travel against medical advice. Mark missing recovery guidance pending. Avoid brand recommendations.",
+    [
+      [
+        "Sydney to Shanghai",
+        "An Australian patient and spouse plan assessment on 9 March, admission on 10 March and knee surgery on 12 March.",
+        "Schedule arrival before the appointment. Allow the expected admission, recovery, assistance and buffer before confirming return."
+      ],
+      [
+        "Two dental visits",
+        "A Malaysian visitor plans two three-day trips to Guangzhou for implant placement and the crown three to six months later.",
+        "Plan each visit separately and reconfirm entry rules, recovery and the second date with the clinic."
+      ]
+    ]
+  ]
+}

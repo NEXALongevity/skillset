@@ -19,13 +19,16 @@ class SiteVersionTest(unittest.TestCase):
         release = "v" + json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
         catalog = json.loads((DOCS / "skills.json").read_text(encoding="utf-8"))
         self.assertEqual(catalog["version"], release)
-        self.assertIn(f'<span class="v">{release}</span><span class="st">● Live', self.home)
+        self.assertIn(f'<span class="v">{release}</span><span class="st">● <span data-i18n="live">', self.home)
 
-    def test_homepage_assets_follow_content(self):
+    def test_page_assets_follow_content(self):
         css = (DOCS / "style.css").read_text(encoding="utf-8")
-        asset_id = hashlib.sha256((css + self.js).encode()).hexdigest()[:12]
-        for asset in ("style.css", "i18n.js"):
-            self.assertIn(f'"{asset}?v={asset_id}"', self.home)
+        app = (DOCS / "app.js").read_text(encoding="utf-8")
+        asset_id = hashlib.sha256((css + self.js + app).encode()).hexdigest()[:12]
+        for page in DOCS.rglob("*.html"):
+            html = page.read_text(encoding="utf-8")
+            for asset in ("style.css", "i18n.js", "app.js"):
+                self.assertIn(f'{asset}?v={asset_id}"', html, page.name)
 
     def test_homepage_copy(self):
         hero = self.home.split('<section class="hero">', 1)[1].split("</section>", 1)[0]
