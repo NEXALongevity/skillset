@@ -331,11 +331,11 @@ source_url: h.source_url,
 verified_on: h.verified_on,
 }));
 }
-function publicHttps(value) {
+function publicHttps(value, allowServicePort = false) {
 if (typeof value !== "string" || value.length > 512 || !/^https:\/\//.test(value)) return false;
 try {
 const u = new URL(value);
-return !u.username && !u.password && !u.port && !u.search && !u.hash &&
+return !u.username && !u.password && (allowServicePort || !u.port) && !u.search && !u.hash &&
 /\.[a-z]{2,}$/.test(u.hostname) && !/\.(local|internal|localhost)$/.test(u.hostname);
 } catch { return false; }
 }
@@ -343,7 +343,7 @@ function med123Enabled(env, auth) {
 return Array.isArray(auth?.scopes) && auth.scopes.includes("med123:read") &&
 Number.isSafeInteger(auth.monthly_quota) && auth.monthly_quota > 0 &&
 typeof env?.USAGE_KV?.get === "function" && typeof env.USAGE_KV.put === "function" &&
-typeof env.MED123_LIMITER?.limit === "function" && publicHttps(env.MED123_SEARCH_URL) &&
+typeof env.MED123_LIMITER?.limit === "function" && publicHttps(env.MED123_SEARCH_URL, true) &&
 typeof env.MED123_SERVICE_TOKEN === "string" && !!env.MED123_SERVICE_TOKEN.trim();
 }
 const med123Id = "^[A-Za-z0-9][A-Za-z0-9_-]{2,79}$";
@@ -394,7 +394,8 @@ if (Object.keys(r).some(k => !Object.hasOwn(fields, k)) || !publicId(id) ||
 !Array.isArray(strengths) || strengths.length > 8 || !strengths.every(s => publicText(s, 80)) ||
 !publicHttps(source_url) || !dateOnly(verified_on) || !dateOnly(valid_until) ||
 verified_on > as_of || valid_until < verified_on || !["low", "medium", "high"].includes(confidence)) throw new Error();
-return { ...fields, freshness: today > valid_until ? "expired" : "current" };
+const expired = today > valid_until;
+return { ...fields, strengths: expired ? [] : strengths, freshness: expired ? "expired" : "current" };
 });
 return { data_source: "Med123", as_of, truncated, count: rows.length, results: rows,
 license: "Controlled directory. No bulk use or redistribution.", disclaimer: DISCLAIMER };

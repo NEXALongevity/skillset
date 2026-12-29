@@ -1,10 +1,10 @@
 # Med123 × Skillset 正式需求交接
 
-2026-12-30 · 产品范围已确认 · P0 并行开发 · 受控查询接口待双方联调
+2026-12-30 · 产品范围已确认 · P0 并行开发 · 本地 HTTPS 联调通过 · 真实目录尚未接入
 
 Med123 为全球用户提供中国医疗资源专业搜索，也为 AI Agent 提供受控查询。用户可以先查某一专科，辨认医院与院区，再核对服务信息的出处。涉及国际接诊、转诊或申请服务时，由对应业务团队核实并承接。
 
-**Skill 开源，数据不随 Skill 打包。** 本文确认产品分工、十项能力和优先级。下文的协议 v1 是 Skillset 侧可测试的提案，仍需要 Med123 侧确认。仓库中存在工作流或工具名称，不能证明已接通生产服务。
+**Skill 开源，数据不随 Skill 打包。** 本文确认产品分工、十项能力和优先级。下文的协议 v1 已有独立的[参考服务](../integration/med123/README.md)和自动化验收，真实环境的字段与授权仍待核对。仓库中存在工作流或工具名称，不能证明已接通生产服务。
 
 ## 责任和数据边界
 
@@ -21,8 +21,8 @@ Med123 为全球用户提供中国医疗资源专业搜索，也为 AI Agent 提
 
 | 优先级 | Skill | 验收重点 | 数据或服务责任方与当前进度 |
 | --- | --- | --- | --- |
-| P0 | [hospital-search](../skills/hospital-search/SKILL.md) | 按公开院名、城市筛选，区分同名院区，保留来源和时效 | Med123。Skillset 已有模拟测试 |
-| P0 | [hospital-profile](../skills/hospital-profile/SKILL.md) | 按前次结果选中的公开 ID 返回单一档案。身份有歧义先澄清 | Med123。待验证公开 ID 及院区对应关系 |
+| P0 | [hospital-search](../skills/hospital-search/SKILL.md) | 按公开院名、城市筛选，区分同名院区，保留来源和时效 | Med123。本地搜索及限额测试通过 |
+| P0 | [hospital-profile](../skills/hospital-profile/SKILL.md) | 按前次结果选中的公开 ID 返回单一档案。身份有歧义先澄清 | Med123。本地院区选择、撤回及跨账号隔离测试通过 |
 | P0 | [specialty-search](../skills/specialty-search/SKILL.md) | 查明确专科及有依据的优势学科，区分标签和服务能力 | Med123。首版复用八个方向，细分学科映射待确认 |
 | P0 | [medical-terminology](../skills/medical-terminology/SKILL.md) | 仅中英，精确匹配，原文、范围、署名、版本可追溯 | Med123 官网 v1.3.0 已发布。Skillset 有独立查询脚本 |
 | P1 | hospital-compare | 按相同口径并列医院、院区、来源与时效，缺项留空，不设综合评分 | Med123。待开发 |
@@ -82,6 +82,12 @@ Med123 为全球用户提供中国医疗资源专业搜索，也为 AI Agent 提
 - 缺证据、字段异常、重复 ID、超量、专科或档案 ID 不符时拒绝整次结果。无匹配保留空结果。超时、权限不足、超额等异常不自动切换旧目录，不回显上游错误。
 - 仅服务器配置受控 HTTPS 入口及服务凭证。使用独立的服务授权头，附 `X-Med123-Consumer`（调用方标识的分域摘要）供限额与防遍历使用。禁止向上游转发用户令牌。上游返回 JSON，首版限 32 KiB、5 秒，不跟随重定向。
 
+## 已验证范围
+
+[本地联调](../integration/med123/roundtrip.py)通过真实 HTTPS 请求连接构建后的 Worker、独立的 Python 查询服务和临时 SQLite 测试库。仅网络解析、密钥与边缘存储使用测试配置。服务端只读已发布且明确允许展示的虚构记录，按调用方签发短期院区 ID。每月调用量、每分钟调用量和每月不同院区数分别受限。过期信息保留核对日期，优势学科置空。未查询、导入或导出 Provider 数据。
+
+这套测试可验证两端是否遵循同一协议。它没有验证线上 Med123 的权限、数据质量、实际接诊能力、检索覆盖率或多节点一致性。真实环境验收前保持受控入口关闭。
+
 ## 并行开发与验收
 
 | 责任方 | 已可独立推进 | 开放真实查询前的验收 |
@@ -100,5 +106,7 @@ python3 -m unittest discover -s tests
 python3 mcp/build.py
 node mcp/test.mjs
 node mcp/med123.test.mjs
+python3 -m unittest discover -s integration/med123
+python3 integration/med123/roundtrip.py
 python3 scripts/build_site.py
 ```

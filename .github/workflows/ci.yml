@@ -38,6 +38,11 @@ jobs:
           python3 mcp/build.py
           git diff --exit-code mcp/dist/
 
+      - name: Verify Med123 quotas and local HTTPS round trip
+        run: |
+          python3 -m unittest discover -s integration/med123
+          python3 integration/med123/roundtrip.py
+
       - name: Verify static site is up to date
         run: |
           python3 scripts/build_site.py

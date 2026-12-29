@@ -107,7 +107,9 @@ try {
   assert.equal((await send(call(args), metered)).status, 429);
   for (const value of buckets.values()) assert.doesNotMatch(value, /示例市|demo-A01|synthetic-client-key/);
   pending = () => Response.json({ ...response, results: [{ ...row, valid_until: "2021-01-01" }] });
-  assert.equal((await send(call(args))).data.result.structuredContent.results[0].freshness, "expired");
+  const historical = (await send(call(args))).data.result.structuredContent.results[0];
+  assert.equal(historical.freshness, "expired");
+  assert.deepEqual(historical.strengths, []);
   pending = () => Response.json({ ...response, results: [] });
   assert.equal((await send(call(args))).data.result.structuredContent.count, 0);
   await deny(profile);
