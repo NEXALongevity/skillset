@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>病历翻译 · Medical Record Translation | NEXA Skills</title><meta name="description" content="Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient&#x27;s language using the shared glossary, keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.">
-<meta property="og:title" content="病历翻译 · Medical Record Translation | NEXA Skills"><meta property="og:description" content="Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient&#x27;s language using the shared glossary, keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.">
+<title>病历翻译 · Medical Record Translation | NEXA Skills</title><meta name="description" content="Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient&#x27;s language while keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.">
+<meta property="og:title" content="病历翻译 · Medical Record Translation | NEXA Skills"><meta property="og:description" content="Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient&#x27;s language while keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.">
 <meta property="og:image" content="https://skills.nxlongevity.com/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://skills.nxlongevity.com/og.png">
 <link rel="alternate" type="text/plain" title="LLMs Index" href="https://skills.nxlongevity.com/llms.txt">
@@ -18,7 +18,7 @@
 <section class="doc-hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="../index.html#journey">评估 Assess</a> / medical-record-translation</div>
 <h1>病历翻译</h1><div class="en">Medical Record Translation</div>
-<p class="desc">把完整的医疗文件（检查报告、病理、出院小结、处方）在中文与患者语言之间逐段翻译，术语统一引用共享术语表，数字、单位、日期原样保留，不确定处显式标出。与 medical-record-summary 的区别：这里翻译全文，不做摘要。</p>
+<p class="desc">把完整的医疗文件（检查报告、病理、出院小结、处方）在中文与患者语言之间逐段翻译，数字、单位、日期原样保留，不确定处显式标出。与 medical-record-summary 的区别：这里翻译全文，不做摘要。</p>
 </div></section>
 <div class="wrap"><div class="doc">
 <aside class="side">
@@ -33,8 +33,8 @@
 </aside>
 <article class="prose"><h1>病历翻译 · Medical Record Translation</h1>
 <h2>用途 · Purpose</h2>
-<p>把完整的医疗文件（检查报告、病理、出院小结、处方）在中文与患者语言之间逐段翻译，术语统一引用共享术语表，数字、单位、日期原样保留，不确定处显式标出。与 medical-record-summary 的区别：这里翻译全文，不做摘要。</p>
-<p>Translate full medical documents (reports, pathology, discharge summaries, prescriptions) paragraph by paragraph between Chinese and the patient's language, using the shared glossary, keeping numbers, units and dates exact and flagging anything uncertain. Unlike medical-record-summary, this translates the whole text.</p>
+<p>把完整的医疗文件（检查报告、病理、出院小结、处方）在中文与患者语言之间逐段翻译，数字、单位、日期原样保留，不确定处显式标出。与 medical-record-summary 的区别：这里翻译全文，不做摘要。</p>
+<p>Translate full medical documents (reports, pathology, discharge summaries, prescriptions) paragraph by paragraph between Chinese and the patient's language, keeping numbers, units and dates exact and flagging anything uncertain. Unlike medical-record-summary, this translates the whole text.</p>
 <h2>何时使用 · When to use</h2>
 <ul>
 <li>医院要求提供原始报告的中文译文时</li>
@@ -76,7 +76,7 @@
 <h2>步骤 · Steps</h2>
 <ol>
 <li><strong>去标识</strong>：翻译前确认已获患者同意；示例与存档中用 [已隐去] 替换姓名、证件号、病历号。</li>
-<li><strong>术语对照</strong>：优先使用 <code>shared/glossary.yaml</code>；术语表没有的词保留原文并加"[术语待核]"。</li>
+<li>中国医院分类、服务和专科称谓的中英互译按 <code>medical-terminology</code> v1.3.0 核对，仅采用适用范围内唯一精确匹配的译名。保留官方专名。未命中、有歧义、无法核验或涉及其他语言时，保留原文并标记 <code>[术语待核]</code>。只查单个通用称谓，不提交病历。</li>
 <li><strong>逐段翻译</strong>：保持原有标题、表格结构；数值、单位、参考范围、日期不改写不换算。</li>
 <li><strong>标记不确定</strong>：手写或 OCR 识别不清处写"[原文不清]"，缩写不确定写"[缩写待核：XXX]"。</li>
 <li><strong>质控</strong>：逐项核对数字与原文一致；列出所有"待核"项。</li>

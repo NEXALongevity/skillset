@@ -7,10 +7,10 @@
 ```
 skills/<skill-name>/
   SKILL.md          # 必需：frontmatter + 使用说明
-  references/       # 可选：该 Skill 专用的知识与数据
+  references/       # 可选：公开来源链接，不打包数据集
   examples/         # 必需：至少 2 个输入输出示例（兼作测试用例）
 shared/
-  glossary.yaml     # 医学术语表（全库共用）
+  glossary.yaml     # 旧版参考，不作自动翻译依据
   disclaimer.md     # 标准医学声明
 data/
   hospitals/<direction>.yaml   # 按方向的医院档案
@@ -55,10 +55,13 @@ metadata:
 
 ## 4. 术语
 
-所有译名引用 `shared/glossary.yaml`。新术语先加入术语表，再在 Skill 中使用，不在单个 Skill 中另起译名。
+中国医院分类、服务和专科称谓以 [medical-terminology v1.3.0](skills/medical-terminology/SKILL.md) 的 28 条中英词条为准。仅查单个公开称谓，保留官方专名和词条适用范围。唯一精确命中时才可引用，保留来源、署名与许可。简称、歧义、缺词、来源不可核验或到期时保留原文，标记 `[术语待核]`。其他语种转人工复核，不通过英语转译。
+
+`shared/glossary.yaml` 是旧版参考，不继承本次审核，不用于自动回退。新增或修订词条须提供公开来源、适用范围和授权依据，经复核发布后再更新版本和摘要。不得提交整库、私人目录或患者资料。
 
 ## 5. 开源边界
 
+- 只开源工作流、代码及虚构示例。Med123 目录、词库文件和 Provider 数据不得打包。参见[交接与验收](project/med123-handoff.md)。
 - 仓库中不得出现任何真实患者个人信息；示例一律使用虚构病例，并标注"虚构病例 / Fictional case"。
 - 不得写入未公开的价格协议、合作机构内部联系方式。
 - 不得夸大疗效或承诺结果，符合中国医疗广告相关规定。

@@ -11,7 +11,7 @@
         "type": "local",
         "path": "../../"
       },
-      "description": "35 cross-border medical travel Skills + live zero-auth remote MCP server for China entry rules, line-item quote audits, hospital search, and official NHC/NMPA credential verification.",
+      "description": "39 open-source AI Skills for medical travel to China, including Med123 public institution references. The 11 read-only MCP tools cover entry rules, quote comparison, hospital search and credential checks.",
       "version": "0.3.0",
       "category": "Healthcare",
       "homepage": "https://skills.nxlongevity.com"

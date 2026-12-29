@@ -5,3 +5,9 @@ compatibility_date = "2026-11-01"
 [[routes]]
 pattern = "mcp.nxlongevity.com"
 custom_domain = true
+
+# Private service binding. No unauthenticated Med123 API route.
+[[durable_objects.bindings]]
+name = "MED123_PUBLIC"
+class_name = "Med123Directory"
+script_name = "med123-l1-api"

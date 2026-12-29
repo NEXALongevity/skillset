@@ -1,6 +1,6 @@
 ---
 name: medical-record-translation
-description: Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient's language using the shared glossary, keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.
+description: Translate full medical documents (reports, discharge summaries, prescriptions) between Chinese and the patient's language while keeping numbers, units and dates exact and flagging uncertain terms. Use when a full document, not a summary, is needed.
 metadata:
   version: 0.1.0
   stage: assess
@@ -16,9 +16,9 @@ metadata:
 
 ## 用途 · Purpose
 
-把完整的医疗文件（检查报告、病理、出院小结、处方）在中文与患者语言之间逐段翻译，术语统一引用共享术语表，数字、单位、日期原样保留，不确定处显式标出。与 medical-record-summary 的区别：这里翻译全文，不做摘要。
+把完整的医疗文件（检查报告、病理、出院小结、处方）在中文与患者语言之间逐段翻译，数字、单位、日期原样保留，不确定处显式标出。与 medical-record-summary 的区别：这里翻译全文，不做摘要。
 
-Translate full medical documents (reports, pathology, discharge summaries, prescriptions) paragraph by paragraph between Chinese and the patient's language, using the shared glossary, keeping numbers, units and dates exact and flagging anything uncertain. Unlike medical-record-summary, this translates the whole text.
+Translate full medical documents (reports, pathology, discharge summaries, prescriptions) paragraph by paragraph between Chinese and the patient's language, keeping numbers, units and dates exact and flagging anything uncertain. Unlike medical-record-summary, this translates the whole text.
 
 ## 何时使用 · When to use
 
@@ -38,7 +38,7 @@ Translate full medical documents (reports, pathology, discharge summaries, presc
 ## 步骤 · Steps
 
 1. **去标识**：翻译前确认已获患者同意；示例与存档中用 [已隐去] 替换姓名、证件号、病历号。
-2. **术语对照**：优先使用 `shared/glossary.yaml`；术语表没有的词保留原文并加"[术语待核]"。
+2. 中国医院分类、服务和专科称谓的中英互译按 `medical-terminology` v1.3.0 核对，仅采用适用范围内唯一精确匹配的译名。保留官方专名。未命中、有歧义、无法核验或涉及其他语言时，保留原文并标记 `[术语待核]`。只查单个通用称谓，不提交病历。
 3. **逐段翻译**：保持原有标题、表格结构；数值、单位、参考范围、日期不改写不换算。
 4. **标记不确定**：手写或 OCR 识别不清处写"[原文不清]"，缩写不确定写"[缩写待核：XXX]"。
 5. **质控**：逐项核对数字与原文一致；列出所有"待核"项。

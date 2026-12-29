@@ -55,6 +55,10 @@ DIRECTIONS = [
 
 ICON = {  # 24px stroke icons
     "china-healthcare-guide": '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M12 8v4M10 10h4"/>',
+    "hospital-search": '<circle cx="10" cy="10" r="7"/><path d="M10 7v6M7 10h6M15 15l6 6"/>',
+    "hospital-profile": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 6v6M9 9h6M8 15h8M8 18h5"/>',
+    "specialty-search": '<circle cx="12" cy="6" r="3"/><path d="M12 9v4M5 17v-4h14v4M12 13v4"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>',
+    "medical-terminology": '<path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14M5 9h4M5 13h4M15 9h4M15 13h4"/>',
     "hospital-lookup": '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
     "medical-record-summary": '<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',
     "needs-assessment": '<path d="M4 12h4l2-6 4 12 2-6h4"/>',
@@ -1023,6 +1027,8 @@ def load_skills():
         title = re.search(r"^#\s+(.+)$", body, re.M).group(1)
         zh_title, _, en_title = title.partition(" · ")
         purpose = re.search(r"## 用途.*?\n\n(.+?)\n", body, re.S).group(1).replace("`", "")
+        # Keep Markdown links in the article, but show only their labels on cards.
+        purpose = re.sub(r"\[([^]]+)\]\([^)]+\)", r"\1", purpose)
         meta = fm["metadata"]
         skills.append({"dir": d, "name": fm["name"], "desc": fm["description"], "meta": meta,
                        "stage": meta["stage"], "zh": zh_title, "en": en_title, "review": review_info(meta),
@@ -1174,7 +1180,7 @@ def index_page(skills, by_dir, cities, ids):
 <span class="c-b">●</span> needs-assessment        <span class="c-t">✓</span> 适合推进 · 肿瘤
 <span class="c-b">●</span> medical-record-summary  <span class="c-t">✓</span> 4 份材料 → 中英双语摘要
 <span class="c-b">●</span> compliance-check        <span class="c-t">✓</span> 跨境传输已获同意
-<span class="c-b">●</span> hospital-lookup         <span class="c-t">✓</span> 肿瘤学 · 10 家 · 有来源
+<span class="c-b">●</span> hospital-lookup         <span class="c-t">✓</span> 肿瘤学 · 最多 3 家 · 核对来源
 <span class="c-b">●</span> doctor-matching         <span class="c-t">✓</span> 候选 3 家 · 含待确认问题
 <span class="c-p">◆</span> 输出已附医学声明 · 以执业医生意见为准 <span class="cursor"></span>"""
 
@@ -1187,7 +1193,7 @@ def index_page(skills, by_dir, cities, ids):
 <div class="cta"><a class="btn primary" href="#playground" data-i18n="hero_cta_pg">⚡ 在线试用 MCP Playground →</a><a class="btn ghost" href="#skills" data-i18n="hero_cta_skills">浏览 {len(skills)} 个 Skills</a><a class="btn ghost" href="guides/index.html" data-i18n="hero_cta_guides">🌍 全球 16 国就医指南</a></div>
 <div class="agent-bar"><span class="lbl">Agent-Readable Endpoints</span><a href="llms.txt">/llms.txt</a><a href="llms-full.txt">/llms-full.txt</a><a href="skills.json">/skills.json</a><a href=".well-known/mcp.json">/.well-known/mcp.json</a><a href="guides/index.html">/guides</a><a href="status.html">/status</a></div>
 <div class="stats">
-<div class="stat"><b class="grad">{len(skills)}</b><span data-i18n="stat_skills">Skills · 即插即用</span></div>
+<div class="stat"><b class="grad">{len(skills)}</b><span data-i18n="stat_skills">个工作流</span></div>
 <div class="stat"><b>{len(ids)}</b><span data-i18n="stat_hosp">家医院 · {len(cities)} 座城市</span></div>
 <div class="stat"><b>11</b><span data-i18n="stat_mcp">个 MCP 实时工具</span></div>
 <div class="stat"><b>100%</b><span data-i18n="stat_src">数据注明来源与核实日期</span></div>
@@ -1241,7 +1247,7 @@ def index_page(skills, by_dir, cities, ids):
 
 <section class="block" id="skills" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv" data-i18n="skills_kicker">Skill library</div>
-<h2 class="title rv" data-i18n="skills_title">{len(skills)} 个 Skills，即插即用。</h2>
+<h2 class="title rv" data-i18n="skills_title">{len(skills)} 个 Skills，按任务查找。</h2>
 <p class="sub rv" data-i18n="skills_sub">每个 Skill 都是一个包含 SKILL.md 的目录：用途、输入、步骤、输出格式、边界与医学声明一应俱全，附虚构病例示例，兼作测试用例。直接涉及医疗内容的 Skills 公开显示医学审核状态。</p>
 <div class="filters" role="tablist">{filters}</div>
 <div class="grid">{''.join(cards)}</div>
@@ -1331,7 +1337,7 @@ def index_page(skills, by_dir, cities, ids):
 <h2 class="title rv" data-i18n="start_title">两分钟接入，顾问变专家团。</h2>
 <p class="sub rv" style="margin-bottom:28px" data-i18n="start_sub">面向非技术跨境医疗顾问提供零安装模板；面向全球高需求客源地提供 16 国官方就医指南与八大卓越专科（含阶段重点专题：血液病）。</p>
 <div class="tpl-grid rv" style="margin-top:0">
-  <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4 data-i18n="tpl_claude_t">Claude Project 模板 →</h4><p data-i18n="tpl_claude_d">无需命令行，2 分钟在 Claude.ai 启用全部 Skills + 实时 MCP。</p></a>
+  <a class="tpl" href="{REPO}/blob/main/templates/claude-project.md"><div class="k">Zero-install · 01</div><h4 data-i18n="tpl_claude_t">Claude Project 模板 →</h4><p data-i18n="tpl_claude_d">在 Claude.ai 中选择工作流并连接只读 MCP，无需命令行。</p></a>
   <a class="tpl" href="{REPO}/blob/main/templates/chatgpt-custom-gpt.md"><div class="k">ChatGPT &amp; Codex · 02</div><h4 data-i18n="tpl_gpt_t">ChatGPT &amp; Codex 插件指南 →</h4><p data-i18n="tpl_gpt_d">原生 Skills + 远程 MCP 插件打包与接入，适配 ChatGPT Chat / Work 与 Codex。</p></a>
   <a class="tpl" href="partner.html" style="border-color:rgba(46,230,200,.35)"><div class="k">Partner · MCP Key</div><h4 data-i18n="tpl_partner_t">申请机构注册 MCP Key →</h4><p data-i18n="tpl_partner_d">绑定机构配额、查看月度用量，优先对接 NEXA Care 跨境履约平台。</p></a>
 </div>
@@ -1914,7 +1920,7 @@ def specialty_page(key, zh, en, spec, recs):
 {spot_banner}
 <table class="tbl"><thead><tr><th data-i18n="{first_col_key}">{first_col_zh}</th><th data-i18n="tbl_hospital">医院名称</th><th data-i18n="tbl_city">城市</th><th data-i18n="tbl_type">医院类型</th><th data-i18n="tbl_source">来源与核实日期</th></tr></thead><tbody>{"".join(rows)}</tbody></table>
 <div class="tpl-grid" style="margin-top:36px">
-  <a class="tpl" href="../skills/hospital-lookup.html"><div class="k">Skill · Lookup</div><h4 data-i18n="spec_card1_t">医生与机构档案查询 →</h4><p data-i18n="spec_card1_d">按城市、专科与类型筛选已核实医院档案。</p></a>
+  <a class="tpl" href="../skills/hospital-lookup.html"><div class="k">Skill · Lookup</div><h4 data-i18n="spec_card1_t">医生与机构档案查询 →</h4><p data-i18n="spec_card1_d">按城市或专科查找医院，核对记录来源与时效。</p></a>
   <a class="tpl" href="../skills/cost-estimate.html"><div class="k">Skill · MCP</div><h4 data-i18n="spec_card2_t">费用预估与报价漏项核查 →</h4><p data-i18n="spec_card2_d">用 MCP 检查该专科常见费用项与书面报价漏项。</p></a>
   <a class="tpl" href="../guides/index.html"><div class="k">Global · 16 Countries</div><h4 data-i18n="spec_card3_t">16 国赴华入境指南 →</h4><p data-i18n="spec_card3_d">查看不同国籍的免签/签证政策与就医风险。</p></a>
 </div>
@@ -1923,7 +1929,7 @@ def specialty_page(key, zh, en, spec, recs):
                  f"Sourced list of {len(recs)} Chinese {en.lower()} hospitals with official sources, verified dates, and live MCP tools.", body, 1, canonical=f"{SITE_URL}/specialties/{key}.html", json_ld=spec_ld)
 
 
-def partner_page():
+def partner_page(skill_count):
     body = f"""
 <section class="doc-hero"><div class="wrap">
 <div class="crumb"><a href="index.html">NEXA Skills</a> / <span data-i18n="partner_crumb">机构合作与注册 MCP Key</span></div>
@@ -1943,7 +1949,7 @@ def partner_page():
     <div class="big" style="color:var(--teal)" data-i18n="p_t1_big">免费开放</div>
     <div class="sm" style="margin-bottom:14px" data-i18n="p_t1_sm">免登录直接使用 · 适合个人顾问与开发者</div>
     <ul style="color:var(--muted);padding-inline-start:18px;font-size:14px;line-height:1.8;margin:0">
-      <li data-i18n="p_t1_li1">35 个开源 AI Skills（CC BY 4.0）</li>
+      <li data-i18n="p_t1_li1">{skill_count} 个开源工作流（CC BY 4.0），含分阶段验证项</li>
       <li data-i18n="p_t1_li2">全部公开只读 MCP（签证、比价、八大卓越专科名单）</li>
       <li data-i18n="p_t1_li3">即用 Claude Project 与 ChatGPT / Codex 插件指南</li>
     </ul>
@@ -1990,13 +1996,18 @@ def partner_page():
 
 
 def main():
+    skills = load_skills()
+    translations = {
+        lang: {key: label.replace("{skill_count}", str(len(skills))) for key, label in labels.items()}
+        for lang, labels in UI_I18N.items()
+    }
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "skills").mkdir(parents=True)
     (OUT / "guides").mkdir(parents=True)
     (OUT / "specialties").mkdir(parents=True)
     (OUT / "style.css").write_text(CSS, encoding="utf-8")
-    (OUT / "i18n.js").write_text("window.NEXA_I18N=" + json.dumps(UI_I18N, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+    (OUT / "i18n.js").write_text("window.NEXA_I18N=" + json.dumps(translations, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
     (OUT / "CNAME").write_text("skills.nxlongevity.com\n")
     (OUT / ".nojekyll").write_text("")
     brand_dir = ROOT / "assets" / "brand"
@@ -2006,7 +2017,6 @@ def main():
         shutil.copy2(brand_dir / "png" / "nexa-skills-mark-180.png", OUT / "apple-touch-icon.png")
     if (brand_dir / "png" / "nexa-skills-og-1200x630.png").exists():
         shutil.copy2(brand_dir / "png" / "nexa-skills-og-1200x630.png", OUT / "og.png")
-    skills = load_skills()
     by_dir, cities, ids = load_data()
     visa = load_visa_data()
     for s in skills:
@@ -2022,7 +2032,7 @@ def main():
             (OUT / "specialties" / f"{key}.html").write_text(specialty_page(key, zh, en, spec, recs), encoding="utf-8")
             spec_count += 1
     (OUT / "index.html").write_text(index_page(skills, by_dir, cities, ids), encoding="utf-8")
-    (OUT / "partner.html").write_text(partner_page(), encoding="utf-8")
+    (OUT / "partner.html").write_text(partner_page(len(skills)), encoding="utf-8")
     (OUT / "status.html").write_text(status_page(skills, by_dir, ids), encoding="utf-8")
     write_machine_files(skills, by_dir, ids)
     print(f"Built {len(skills)} skill pages, {len(GUIDE_COUNTRIES)} country guides, {spec_count} medical centers, partner.html, status.html, i18n.js, sitemap, machine endpoints, {sum(len(v) for v in by_dir.values())} records, {len(ids)} hospitals")

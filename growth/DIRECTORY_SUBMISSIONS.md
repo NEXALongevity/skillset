@@ -6,7 +6,9 @@
 
 ---
 
-## 统一标准物料（所有目录直接复制）
+## 目录提交文案
+
+本分支收录 39 个 Skills，含 Med123 公开检索。提交前按[对接说明](../project/med123-handoff.md)复核目标版本及客户端支持范围。以下为候选文案。
 
 - **Display Name**: `NEXA Medical Travel MCP & Skills`
 - **Registry ID**: `com.nxlongevity/medical-travel-china`
@@ -20,9 +22,9 @@
 - **LLMs Index**: `https://skills.nxlongevity.com/llms.txt` · `https://mcp.nxlongevity.com/llms.txt`
 - **License**: `Apache-2.0` (code) · `CC BY 4.0` (open knowledge data) · [MCP Terms](https://github.com/NEXALongevity/skillset/blob/main/mcp/TERMS.md)
 - **One-line Pitch (EN, ≤160 chars)**:
-  > Free, read-only MCP & 35 AI Skills for medical travel to China: sourced visa rules, zero-fabricated-price quote audits, and official NHC/NMPA verification.
+  > 39 Skills for medical travel to China, including Med123 public references. Check visa rules, compare quotes and find credential sources with read-only MCP.
 - **Full Description (EN)**:
-  > Open-source library of 35 AI Skills (CC BY 4.0) and a free, zero-auth, read-only remote MCP server (11 tools over Streamable HTTP + OpenAPI 3.1 REST bridge) for cross-border medical travel to China, maintained by NEXA Longevity. Provides sourced China visa & entry rules (49-country unilateral visa-free through 2028-12-31, 240h transit, medical-trip risk flags), itemized hospital quote comparison without fabricated prices, 8 Centers of Excellence hospital directories (67 verified hospitals), and official NHC/NMPA doctor, facility, drug, and device verification channels. Information and workflow support only; not medical advice.
+  > Open-source library of 39 AI Skills (CC BY 4.0, including Med123 public references) and a free, zero-auth, read-only remote MCP server (11 tools over Streamable HTTP + OpenAPI 3.1 REST bridge) for cross-border medical travel to China, maintained by NEXA Longevity. Provides sourced China visa & entry rules (49-country unilateral visa-free through 2028-12-31, 240h transit, medical-trip risk flags), itemized hospital quote comparison without fabricated prices, 8 Centers of Excellence hospital directories (67 verified hospitals), and official NHC/NMPA doctor, facility, drug, and device verification channels. Information and workflow support only; not medical advice.
 - **Live Interactive Demo URL**: `https://skills.nxlongevity.com/?tool=compare_quotes#playground`
 
 ---
@@ -35,7 +37,7 @@
 | 2 | **Official MCP Registry** | `mcp-publisher publish`（使用根目录 `server.json`） | ✅ `server.json` v0.3.0 已就绪 | ⏳ 待命名空间 DNS/GitHub 验证发布 |
 | 3 | **Smithery (`smithery.ai`)** | 提交 Remote URL `https://mcp.nxlongevity.com/mcp` | ✅ Streamable HTTP + `/.well-known/mcp.json` 已就绪 | ⏳ 待提交认领 |
 | 4 | **Glama (`glama.ai`)** | 提交仓库 `https://github.com/NEXALongevity/skillset` | ✅ README + `server.json` 已就绪 | ⏳ 待提交认领 |
-| 5 | **Skills.sh (`npx skills add`)** | `skills/<name>/SKILL.md` 标准目录 | ✅ 35 个 Skills 全部符合 Agent Skills 规范 | ✅ 运行一次 `npx skills add NEXALongevity/skillset` 即可触发收录 |
+| 5 | **Skills.sh (`npx skills add`)** | `skills/<name>/SKILL.md` 标准目录 | 39 个工作流，含 Med123 公开检索 | 用 `npx skills add NEXALongevity/skillset` 验证安装，另查目录收录状态 |
 | 6 | **Claude Code & Codex Plugin Marketplaces** | `/plugin marketplace add NEXALongevity/skillset` · `.agents/plugins/marketplace.json` | ✅ `.claude-plugin/` & `.codex-plugin/` & `.agents/plugins/` 已就绪 | ✅ 已可直接安装 |
 | 7 | **GitHub Awesome Lists** | 向 `awesome-mcp-servers` & `awesome-remote-mcp-servers` 提 1 行 PR | ✅ 精确 PR 片段见下文 | ⏳ 待提外部 PR |
 
@@ -70,7 +72,7 @@ mcp-publisher publish
 适用于 `punkpeye/awesome-mcp-servers`、`jaw9c/awesome-remote-mcp-servers` 或同类清单的 **Health / Healthcare / Travel** 分类：
 
 ```markdown
-- [NEXA Medical Travel MCP](https://github.com/NEXALongevity/skillset) ☁️ (`https://mcp.nxlongevity.com/mcp`) - Free, read-only remote MCP server (11 tools) and 35 open-source AI Skills for cross-border medical travel to China: sourced visa & entry policy, line-item hospital quote comparison (no fabricated prices), 8 Centers of Excellence hospital search, and official NHC/NMPA credential verification channels.
+- [NEXA Medical Travel MCP](https://github.com/NEXALongevity/skillset) ☁️ (`https://mcp.nxlongevity.com/mcp`) - Free, read-only remote MCP server (11 tools) and 39 open-source AI Skills for medical travel to China, including Med123 public institution references. Covers visa rules, quote comparison, hospital search and NHC/NMPA credential verification channels.
 ```
 
 *(表格格式版，适用于 `awesome-remote-mcp-servers`)*：

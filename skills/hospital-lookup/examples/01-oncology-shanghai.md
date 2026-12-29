@@ -1,19 +1,23 @@
-# 示例 1：上海的肿瘤专科医院
+# 按城市和专科查询 · Route by city and specialty
 
-## 输入 Input
+> 虚构病例 / Fictional case · 模拟目录数据 / Synthetic directory data
 
-- direction: oncology · city: 上海 · language: zh
+## 输入 · Input
 
-## 输出 Output
+上海有哪些肿瘤学目录记录？Which Shanghai hospitals are listed under oncology?
 
-```
-共找到 1 家（数据范围：本库 v0.1，肿瘤学）
+旧字段 / Legacy inputs · `direction=oncology`, `city=上海`, `language=zh`
 
-| 排名 | 医院 | 城市 | 优势科室 | 国际部 | 来源与核实日期 |
-|---|---|---|---|---|---|
-| 3 | 复旦大学附属肿瘤医院 Fudan University Shanghai Cancer Center | 上海 | 肿瘤学 | 本库暂未收录 | 复旦版 2023 年度专科声誉排行榜；2026-11-27 |
+模拟 `tools/list` 支持 Med123，用户已授权。Mock schema supports the catalog and the user has authorized it.
 
-说明：排名引自复旦大学医院管理研究所《2023年度中国医院专科声誉排行榜》，仅反映该名单的评价，不代表本库推荐。本库 v0.1 只收录各方向前 10 家；上海其他设有肿瘤科的综合医院暂未收录，可查阅原榜单的提名医院。
+## 输出 · Output
 
-本内容仅提供公开信息检索，不构成就医推荐，一切以执业医生意见为准。
-```
+转交 `specialty-search`，最多三条。模拟结果一条。Routed to `specialty-search` with a cap of three. One mock match.
+
+示例云桥医院，上海，肿瘤学。Example Cloud Bridge Hospital, Shanghai, oncology.
+
+模拟 Med123 / Mock Med123 · https://example.org/mock/cloud-bridge
+核实 / Verified 2026-11-18 · 有效至 / Valid until 2027-01-18 · 截至 / As of 2026-12-30 · confidence=medium · freshness=current
+
+仅为待核实线索。需查档案时，请先确认目标机构。
+Unverified directory lead. Confirm the intended institution before any profile request.

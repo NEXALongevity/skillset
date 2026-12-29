@@ -1,6 +1,6 @@
 ---
 name: multilingual-communication
-description: Translate and adapt medical-travel communication between Chinese and the patient's language using the shared glossary. Use for patient messages, hospital correspondence, appointment notes and interpreting scripts.
+description: Translate and adapt medical-travel communication between Chinese and the patient's language. Use for patient messages, hospital correspondence, appointment notes and interpreting scripts.
 metadata:
   version: 0.1.0
   stage: cross-cutting
@@ -16,16 +16,16 @@ metadata:
 
 ## 用途 · Purpose
 
-在中国医生、医院与国际患者之间，提供术语统一、语气得体的医学笔译与口译脚本。所有译名以 `shared/glossary.yaml` 为准，保证不同顾问、不同 Skill 的译法一致。
+在中国医生、医院与国际患者之间，提供术语统一、语气得体的医学笔译与口译脚本。
 
-Provide consistent medical translation and interpreting scripts between Chinese clinicians and international patients, using the shared glossary so every advisor and Skill uses the same terms.
+Provide consistent medical translation and interpreting scripts between Chinese clinicians and international patients. Preserve official names and flag uncertain labels for review.
 
 ## 何时使用 · When to use
 
 - 把患者的咨询消息译成中文，发给医院国际部或医生
 - 把医生的回复、检查要求、术前须知译给患者
 - 为远程会诊或现场就诊准备双语口译脚本与常用语
-- 检查一段已有译文的术语是否与术语表一致
+- 核对现有译文中医院分类和服务称谓的用法
 
 ## 输入 · Inputs
 
@@ -38,14 +38,14 @@ Provide consistent medical translation and interpreting scripts between Chinese 
 
 ## 步骤 · Steps
 
-1. **识别术语**：找出原文中的医学、医院与行政术语，在 `shared/glossary.yaml` 中查找对应译名。
+1. 中国医院分类、服务和专科称谓的中英互译按 `medical-terminology` v1.3.0 核对，仅采用适用范围内唯一精确匹配的译名。保留官方专名。未命中、有歧义、无法核验或涉及其他语言时，保留原文并标记 `[术语待核]`。
 2. **翻译**：按目标读者调整语气。
    - 给患者：用平实语言，专业术语首次出现时括注解释。
    - 给医生：保留专业表达和缩写，信息简洁、按临床习惯排序。
    - 给医院行政：突出时间、材料、费用、联系人。
 3. **保真检查**：数字、剂量、日期、检查名称、左右侧位逐项核对原文，不增删医学信息。
-4. **标注不确定处**：原文含糊、缺字或术语表中没有的词，用 `[待确认: …]` 标出，不自行猜测。
-5. **新术语**：列出术语表中缺少的术语及建议译名，供维护人员补充。
+4. 原文含糊或缺字时列入“待确认”，不自行猜测。
+5. 新术语只列出公开原词和来源供维护人员复核，不自行补译。
 
 ## 输出格式 · Output format
 
@@ -70,7 +70,7 @@ Provide consistent medical translation and interpreting scripts between Chinese 
 - 只翻译，不改写医学内容，不补充原文没有的诊断或建议。
 - 不翻译、不传播含患者身份信息的内容，除非已取得患者同意；示例中使用虚构信息。
 - 涉及用药剂量、手术方式、风险告知时，在输出末尾提示"请由医生或专业医学译员复核"。
-- 术语表与原文冲突时以术语表为准，并在"待确认"中说明。
+- 词条与原文冲突时保留原文，在“待确认”中说明差异。
 
 ## 医学声明 · Disclaimer
 
