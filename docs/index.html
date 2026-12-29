@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#05070d">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2d48a18c0aa1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "NEXA Medical Travel Skills", "url": "https://skills.nxlongevity.com/", "description": "Open-source AI Skills and free read-only MCP infrastructure for cross-border medical travel to China, by NEXA Longevity.", "inLanguage": ["zh-CN", "en", "ar", "ru", "es"], "publisher": {"@type": "Organization", "name": "NEXA Longevity", "url": "https://nxlongevity.com", "sameAs": ["https://github.com/NEXALongevity/skillset", "https://www.linkedin.com/company/nxlongevity/"]}}, {"@type": "WebAPI", "name": "NEXA Medical Travel MCP", "url": "https://mcp.nxlongevity.com/mcp", "documentation": "https://skills.nxlongevity.com/.well-known/mcp.json", "provider": {"@type": "Organization", "name": "NEXA Longevity", "url": "https://nxlongevity.com"}}]}</script></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d8bff"/><stop offset=".5" stop-color="#2ee6c8"/><stop offset="1" stop-color="#9b7bff"/></linearGradient></defs></svg>
 <header class="nav"><div class="wrap">
 <a class="logo" href="index.html"><svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="nx-bg" cx="25%" cy="18%" r="90%"><stop offset="0%" stop-color="#14203b"/><stop offset="100%" stop-color="#060913"/></radialGradient><linearGradient id="nx-rim" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3d8bff" stop-opacity=".75"/><stop offset="45%" stop-color="#2ee6c8" stop-opacity=".85"/><stop offset="100%" stop-color="#9b7bff" stop-opacity=".7"/></linearGradient><radialGradient id="nx-glow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#2ee6c8" stop-opacity=".32"/><stop offset="100%" stop-color="#2ee6c8" stop-opacity="0"/></radialGradient><linearGradient id="nx-a" x1="10" y1="9" x2="30" y2="31" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3d8bff"/><stop offset="50%" stop-color="#2ee6c8"/><stop offset="100%" stop-color="#9b7bff"/></linearGradient><linearGradient id="nx-b" x1="10" y1="22" x2="30" y2="18" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ff7ac6" stop-opacity=".85"/><stop offset="50%" stop-color="#2ee6c8"/><stop offset="100%" stop-color="#3d8bff" stop-opacity=".85"/></linearGradient></defs><rect x="1" y="1" width="38" height="38" rx="11" fill="url(#nx-bg)" stroke="url(#nx-rim)" stroke-width="1.25"/><circle cx="20" cy="20" r="11" fill="url(#nx-glow)"/><path d="M11.5 28.5V13.4C11.5 10.8 14.6 9.9 16.1 12.1L23.9 27.9C25.4 30.1 28.5 29.2 28.5 26.6V11.5" stroke="url(#nx-a)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 20.4C15.4 14.4 24.6 25.6 28.5 19.6" stroke="url(#nx-b)" stroke-width="2" stroke-linecap="round" opacity=".92"/><circle cx="20" cy="20" r="4.4" fill="#2ee6c8" fill-opacity=".22"/><circle cx="20" cy="20" r="2.1" fill="#eefcf9"/></svg><span class="logo-text"><span class="logo-word">NEXA</span><span class="logo-pill">SKILLS</span></span></a>
@@ -18,12 +18,10 @@
 </div></header>
 
 <section class="hero"><canvas id="ribbons" aria-hidden="true"></canvas><div class="wrap">
-<span class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">AI-Native 开源基础设施 · v0.3.0 live</span></span>
-<h1><span class="grad" data-i18n="hero_h1_top">AI Skills</span> <span data-i18n="hero_h1_mid">for<br>medical travel to China.</span><span class="zh" data-i18n="hero_h1_sub">跨境医疗旅游 Skills 库</span></h1>
+<span class="eyebrow"><span class="dot"></span><span data-i18n="hero_eyebrow">AI-Native 开源基础设施</span></span>
+<h1><span class="grad" data-i18n="hero_h1_top">跨境就医</span> <span data-i18n="hero_h1_mid">AI Skills 库</span></h1>
 <p class="lead" data-i18n="hero_lead">把中国顶尖医疗资源，变成任何 AI 都能调用的专业能力。从病情评估、医院匹配到签证行程，每一步都有统一、可溯源、守医学边界的标准流程。</p>
-<p class="lead" style="margin-top:10px;font-size:15px">Open-source Skills &amp; live MCP infrastructure · 中文 · English · العربية · Русский · Español</p>
-<div class="cta"><a class="btn primary" href="#playground" data-i18n="hero_cta_pg">⚡ 在线试用 MCP Playground →</a><a class="btn ghost" href="#skills" data-i18n="hero_cta_skills">浏览 39 个 Skills</a><a class="btn ghost" href="guides/index.html" data-i18n="hero_cta_guides">🌍 全球 16 国就医指南</a></div>
-<div class="agent-bar"><span class="lbl">Agent-Readable Endpoints</span><a href="llms.txt">/llms.txt</a><a href="llms-full.txt">/llms-full.txt</a><a href="skills.json">/skills.json</a><a href=".well-known/mcp.json">/.well-known/mcp.json</a><a href="guides/index.html">/guides</a><a href="status.html">/status</a></div>
+<div class="cta"><a class="btn primary" href="#playground" data-i18n="hero_cta_pg">在线试用 MCP Playground →</a><a class="btn ghost" href="#skills" data-i18n="hero_cta_skills">浏览 39 个 Skills</a><a class="btn ghost" href="guides/index.html" data-i18n="hero_cta_guides">全球 16 国就医指南</a></div>
 <div class="stats">
 <div class="stat"><b class="grad">39</b><span data-i18n="stat_skills">个工作流</span></div>
 <div class="stat"><b>67</b><span data-i18n="stat_hosp">家医院 · 22 座城市</span></div>
@@ -93,13 +91,13 @@
 <div class="pg rv" id="playground" data-endpoint="https://mcp.nxlongevity.com/mcp">
   <div id="mcp-pg" data-endpoint="https://mcp.nxlongevity.com/mcp">
     <div class="pg-head">
-      <div class="pg-title"><span class="dot"></span>Interactive Live Tools · 在线免费工具 · v0.3.0</div>
+      <div class="pg-title"><span class="dot"></span><span data-i18n="pg_title">在线试用 MCP 工具</span></div>
       <div class="pg-tabs">
-        <button type="button" class="on" data-tool="visa_entry_options">Visa Checker · 免签自查</button>
-        <button type="button" data-tool="compare_quotes">Quote Compare · 报价对比</button>
-        <button type="button" data-tool="cost_checklist">Cost Checklist · 费用清单</button>
-        <button type="button" data-tool="hospital_search">Hospitals · 医院检索</button>
-        <button type="button" data-tool="credential_lookup">Credentials · 资质核验</button>
+        <button type="button" class="on" data-tool="visa_entry_options" data-i18n="pg_visa">免签自查</button>
+        <button type="button" data-tool="compare_quotes" data-i18n="pg_compare">报价对比</button>
+        <button type="button" data-tool="cost_checklist" data-i18n="pg_cost">费用清单</button>
+        <button type="button" data-tool="hospital_search" data-i18n="pg_hospitals">医院检索</button>
+        <button type="button" data-tool="credential_lookup" data-i18n="pg_credentials">资质核验</button>
       </div>
     </div>
     <div class="pg-body">
@@ -146,7 +144,9 @@
   </div>
 </div>
 
-<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情（/visa · /cost · /credentials · /directory）</span></summary>
+<div class="agent-bar"><span class="lbl" data-i18n="agent_links">AI Agent 接入链接</span><a href="llms.txt">/llms.txt</a><a href="llms-full.txt">/llms-full.txt</a><a href="skills.json">/skills.json</a><a href=".well-known/mcp.json">/.well-known/mcp.json</a><a href="guides/index.html">/guides</a><a href="status.html">/status</a></div>
+
+<details class="fold rv"><summary><span data-i18n="mcp_fold_summary">查看 4 个 MCP 独立端点与 11 个工具详情</span></summary>
 <div class="fold-body">
 <div class="mcps" style="margin-top:0">
 <div class="mcp"><div class="k">/mcp/visa</div><h4 data-i18n="mcp_visa_title">签证与入境政策查询</h4>
@@ -241,7 +241,7 @@
 <h2 data-i18n="cta_title">一起定义跨境医疗的标准</h2>
 <p data-i18n="cta_sub">欢迎医生、医疗机构、跨境医疗从业者和开发者参与贡献。每一个 Skill，都让下一位国际患者少走一段弯路。</p>
 <div class="cta"><a class="btn primary" href="partner.html" data-i18n="cta_partner_btn">申请机构注册 MCP Key →</a><a class="btn ghost" href="https://github.com/NEXALongevity/skillset" data-i18n="cta_contrib">参与贡献 Contribute →</a><a class="btn ghost" href="https://www.linkedin.com/company/nxlongevity/" data-i18n="cta_li">LinkedIn 官方主页</a></div>
-<p style="margin-top:18px;font-size:13px;color:var(--dim)" data-i18n="cta_community_note">海外社群：GitHub Discussions · NEXA LinkedIn · 国内微信交流群筹建中</p>
+<p style="margin-top:18px;font-size:13px" data-i18n="cta_community_note">海外社群：GitHub Discussions · NEXA LinkedIn · 国内微信交流群筹建中</p>
 </div></div></section>
 
 <footer><div class="wrap"><div class="row">
@@ -251,7 +251,7 @@
 <span data-i18n="footer_agent_lbl">Agent 入口：</span><a href="llms.txt">llms.txt</a> · <a href="skills.json">skills.json</a> · <a href=".well-known/mcp.json">mcp.json</a> · <a href="guides/index.html" data-i18n="nav_guides">国家指南</a> · <a href="specialties/index.html" data-i18n="nav_centers">卓越专科</a> · <a href="partner.html" data-i18n="nav_partner">注册 Key</a> · <a href="status.html" data-i18n="nav_status">状态</a><br>
 <a href="https://nxlongevity.com">nxlongevity.com</a> · <a href="https://github.com/NEXALongevity/skillset">GitHub</a> · <a href="https://github.com/NEXALongevity/skillset/discussions">Discussions</a> · <a href="https://www.linkedin.com/company/nxlongevity/">LinkedIn</a></div>
 </div></div></footer>
-<script src="i18n.js?v=v0.3.0"></script><script>
+<script src="i18n.js?v=2d48a18c0aa1"></script><script>
 (()=>{
 /* Zero-cookie UTM campaign & funnel beacon (prod host only, zero PII) */
 const nxTrack=(()=>{
