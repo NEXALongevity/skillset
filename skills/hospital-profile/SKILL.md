@@ -52,6 +52,10 @@ Start with `hospital-search` if given only a name. Never derive an ID or import 
 
 For public references, use only `med123-public` when advertised. Return the institution link and cited evidence. Distinguish source dates from checks. Keep unknown dates, validity and confidence unknown. A source is required. Never infer campus, acceptance or availability. Full date and confidence checks below apply only to separately authorized restricted results.
 
+查档案时不传检索条件，包括 `website_only`。若当前 `evidence` 中有 `kind=official_website`，单列该项 `source_url` 和 `checked_on`（可为 `null`）。仅 HTTP 的地址用纯文本显示。官网记录不能证明服务能力。
+
+Omit all search filters, including `website_only`, from profile requests. If the current evidence includes `official_website`, list its `source_url` and `checked_on` (unknown if null) separately. Show HTTP-only addresses as plain text. A website alone proves no service capability.
+
 ## 步骤 · Steps
 
 1. 先查 Skillset MCP（`/mcp/directory`）的 `tools/list`。只有 `hospital_search` 声明支持

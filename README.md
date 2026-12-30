@@ -45,9 +45,9 @@ claude mcp add --transport http nexa-travel https://mcp.nxlongevity.com/mcp
 
 [Med123 对接说明 · Integration handoff](project/med123-handoff.md)
 
-**Med123 公开检索** · 医院搜索、医院档案和按专科查医院共用 `hospital_search`。先查 `tools/list`，再显式选择 `catalog: "med123-public"`。仅返回[公开目录](https://med123.nxlongevity.com/zh/)的机构层信息和出处，最多三条。院区、国际接诊和实际服务需另行核实。受限视图单独授权。[术语库 v1.3.0](skills/medical-terminology/SKILL.md) 核对 28 个中英文通用称谓。
+**Med123 公开检索** · 医院搜索、医院档案和按专科查医院共用 `hospital_search`。先查 `tools/list`，再显式选择 `catalog: "med123-public"`。需要官网时，在名称、城市或专科检索中加 `website_only: true`，也可[直接查询机构官网](https://skills.nxlongevity.com/?lang=zh#institutions)。仅返回[公开目录](https://med123.nxlongevity.com/zh/)的机构层信息和出处，最多三条。院区、国际接诊和实际服务需另行核实。受限视图单独授权。[术语库 v1.3.0](skills/medical-terminology/SKILL.md) 核对 28 个中英文通用称谓。
 
-Med123 public discovery, profiles and specialty lookup share one MCP tool. Select `med123-public` explicitly for up to three institution-level references. Restricted records require separate access. The terminology workflow verifies 28 Chinese and English labels locally.
+Med123 public discovery, profiles and specialty lookup share one MCP tool. Select `med123-public` explicitly for up to three institution-level references. Add `website_only: true` to a name, city or specialty search to [find institutions with listed websites](https://skills.nxlongevity.com/?lang=en#institutions). Restricted records require separate access. The terminology workflow verifies 28 Chinese and English labels locally.
 
 单项版本以各目录的 `SKILL.md` 为准，完整版本见[机器可读目录](docs/skills.json)。MCP 服务和 GitHub Release 另行编号。
 

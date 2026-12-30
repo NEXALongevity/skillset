@@ -90,3 +90,24 @@ setup1|可匿名使用，注册密钥可查看机构配额和用量。|Start ano
 setup2|可用于支持 Agent Skills 的工具。|Use any client that supports Agent Skills.|Utiliza un cliente compatible con Agent Skills.|Используйте приложение с поддержкой Agent Skills.|استخدم تطبيقًا يدعم Agent Skills.
 setup3|核对返回的官方来源与日期。|Review the returned official sources and dates.|Comprueba las fuentes oficiales y las fechas.|Проверьте официальные источники и даты.|راجع المصادر الرسمية والتواريخ.
 discussions|讨论区|Discussions|Foro|Обсуждения|المناقشات
+med_find|查询医疗机构官网|Find an institution’s website|Buscar el sitio de una institución|Найти сайт медучреждения|البحث عن موقع مؤسسة طبية
+med_total|家医疗机构有官网记录|Institutions with official websites|Instituciones con sitio oficial|Учреждений с официальным сайтом|مؤسسات لها مواقع رسمية
+med_browse|在 Med123 浏览目录 ↗|Browse on Med123 ↗|Ver directorio en Med123 ↗|Открыть каталог Med123 ↗|تصفّح دليل Med123 ↗
+med_hint|输入公开机构名或城市，每次最多显示 3 家。请勿填写患者信息。|Enter an institution name or city for up to three results. Leave out patient details.|Escribe el nombre de la institución o la ciudad para ver hasta tres resultados. No incluyas datos de pacientes.|Укажите название учреждения или город. До трёх результатов. Не вводите данные пациентов.|أدخل اسم المؤسسة أو المدينة لعرض ثلاث نتائج كحد أقصى. لا تُدخل بيانات المرضى.
+med_name|机构名称（中文或英文）|Institution name in Chinese or English|Nombre de la institución en chino o inglés|Название на китайском или английском|اسم المؤسسة بالصينية أو الإنجليزية
+med_search|查询官网|Find websites|Buscar sitios|Найти сайты|البحث عن المواقع
+med_only|仅显示有官网记录的机构|Only institutions with official websites|Solo instituciones con sitio oficial|Только учреждения с официальным сайтом|المؤسسات ذات المواقع الرسمية فقط
+med_original|查看中文原名|Show original Chinese name|Ver nombre original en chino|Название на китайском|عرض الاسم الأصلي بالصينية
+med_official|机构官网|Official website|Sitio oficial|Официальный сайт|الموقع الرسمي
+med_http|仅提供 HTTP 地址|HTTP address only|Solo dirección HTTP|Только HTTP|عنوان HTTP فقط
+med_checked|官网来源核对日期|Website source checked|Fecha de revisión del sitio|Дата проверки сайта|تاريخ التحقق من مصدر الموقع
+med_unknown|未标注|Not stated|Sin fecha|Не указана|غير مذكور
+med_more|还有匹配结果，请缩小搜索范围。|More matches found. Refine the name or city.|Hay más coincidencias. Concreta el nombre o la ciudad.|Есть другие результаты. Уточните название или город.|هناك نتائج أخرى. حدّد الاسم أو المدينة بدقة أكبر.
+med_note|官网记录仅用于查找机构，国际接诊和预约需另行确认。|A website helps identify the institution. Confirm international intake and appointments separately.|El sitio ayuda a identificar la institución. Confirma por separado la admisión internacional y las citas.|Сайт помогает определить учреждение. Приём иностранных пациентов и запись уточняйте отдельно.|يساعد الموقع في تحديد المؤسسة. تحقّق بشكل منفصل من قبول المرضى الدوليين والمواعيد.
+med_empty|未找到有官网记录的匹配机构，请调整名称或城市。|No match with a listed website. Try another name or city.|No hay coincidencias con sitio oficial. Prueba otro nombre o ciudad.|Совпадений с указанным сайтом нет. Измените название или город.|لم نجد مؤسسة مطابقة لها موقع مسجل. جرّب اسماً أو مدينة أخرى.
+med_filters|请填写至少两个字符的机构名或城市，勿输入联系方式。|Enter at least two characters for a name or city. Omit contact details.|Introduce al menos dos caracteres del nombre o la ciudad. Omite los datos de contacto.|Введите не менее двух символов названия или города без контактных данных.|أدخل حرفين على الأقل من الاسم أو المدينة دون بيانات الاتصال.
+med_limit|已达 Med123 查询上限，请稍后重试。|Med123 search limit reached. Try again later.|Se ha alcanzado el límite de Med123. Inténtalo más tarde.|Достигнут лимит Med123. Повторите попытку позже.|بلغت حد البحث في Med123. أعد المحاولة لاحقاً.
+med_failure|Med123 查询暂不可用，请稍后重试或打开目录。|Med123 search is unavailable. Try again later or open the directory.|Búsqueda de Med123 no disponible. Inténtalo más tarde o abre el directorio.|Поиск Med123 недоступен. Повторите попытку позже или откройте каталог.|بحث Med123 غير متاح حالياً. أعد المحاولة لاحقاً أو افتح الدليل.
+med_profile|查看机构档案|Institution profile|Ficha de la institución|Карточка учреждения|ملف المؤسسة
+med_matches|匹配机构|Matching institutions|Instituciones encontradas|Найдено учреждений|المؤسسات المطابقة
+med_index|专科参考名单|Specialty reference lists|Listas de referencia por especialidad|Списки по специальностям|القوائم المرجعية للتخصصات

@@ -16,7 +16,7 @@ const textOK = (s, max) => typeof s === "string" && s.length > 1 && s.length <= 
   /^[\p{L}\p{M}\p{N} .,'&()（）·’\-]+$/u.test(s);
 
 function validate(r) {
-  const fields = r?.operation === "profile" ? ["hospital_id"] : ["query", "city", "direction", "limit"];
+  const fields = r?.operation === "profile" ? ["hospital_id"] : ["query", "city", "direction", "limit", "website_only"];
   check(r?.version === "1" && ["zh", "en"].includes(r.locale) &&
     Object.keys(r).every(k => ["version", "operation", "locale", ...fields].includes(k)), 400);
   if (r.operation === "profile") {
@@ -24,6 +24,7 @@ function validate(r) {
     return;
   }
   check((r.query || r.city || r.direction) && Number.isInteger(r.limit) && r.limit >= 1 && r.limit <= 3 &&
+    (r.website_only === undefined || typeof r.website_only === "boolean") &&
     (r.query === undefined || textOK(r.query, 80)) && (r.city === undefined || textOK(r.city, 48)) &&
     (r.direction === undefined ? r.operation === "search" : r.operation === "specialty" && TOPICS.has(r.direction)), 400);
 }
@@ -49,12 +50,18 @@ async function search(r) {
   if (r.query) terms.push(r.query);
   if (terms.length) params.set("q", terms.join(" "));
   if (r.direction) params.set("topic", r.direction);
+  // Let Med123 apply the evidence filter to the entire index before limiting results.
+  if (r.website_only) params.set("evidence", "site");
   check((params.get("q") || "").length <= 80, 400);
   const page = await readPage("/search?" + params);
+  if (r.website_only) {
+    const filters = page.match(/<select name="evidence"[^>]*>(.*?)<\/select>/s)?.[1];
+    check(filters && /<option value="site"\s+selected>/.test(filters));
+  }
   const n = page.match(/<h2>(\d+) institutions?<\/h2>/);
   check(n);
   const count = Number(n[1]);
-  const hits = [...page.matchAll(/<a class="row" href="\/hospital\/([a-z0-9-]{1,80})"><div><strong>([^<>]+)<\/strong><small>([^<>]*)<\/small>.*?<\/div>\s*<span>([^<>]+)<\/span>/gs)];
+  const hits = [...page.matchAll(/<a class="row" href="\/hospital\/([a-z0-9-]{1,80})"><div><strong>([^<>]+)<\/strong><small>([^<>]*)<\/small>(?:<small class="hint">[^<>]*<\/small>)?<\/div>\s*<span>([^<>]+)<\/span>/g)];
   check(hits.length === Math.min(count, 8) && (count || page.includes("No matching hospitals.")));
   const chosen = hits.filter(([, , , , city]) => !r.city || decode(city).split(" · ").some(part =>
     part.toLowerCase() === r.city.toLowerCase().replace(/市$/, "")));
@@ -68,13 +75,37 @@ function governmentSource(url) {
     !u.port && !u.username && !u.password && !u.search && !u.hash && url.length <= 512;
 }
 
+// An official page must agree with the Website field of this institution. Keep
+// HTTP-only references as supplied, never probe them or infer a verification date.
+function officialWebsite(page) {
+  const facts = page.match(/<section class="facts">(.*?)<\/section>/s)?.[1] || "";
+  const domains = [...facts.matchAll(/<small>Website<\/small>\s*<strong>([^<>]+)<\/strong>/g)];
+  const markers = [...page.matchAll(/<p>\s*(?:<a rel="noreferrer" href="([^"]+)">Official page\s*(?:<svg\b[^>]*>.*?<\/svg>)?<\/a>|Official address \(HTTP only\):\s*([^<>\s]+))\s*(?:·\s*Source checked ([\d-]+)\s*)?<\/p>/gs)];
+  if (!markers.length) {
+    check(!domains.length || (domains.length === 1 && domains[0][1] === "Not verified"));
+    return null;
+  }
+  check(domains.length === 1 && markers.length === 1);
+  const [, https, http, date] = markers[0];
+  const source_url = decode(https || http);
+  const domain = decode(domains[0][1]).toLowerCase();
+  const u = new URL(source_url);
+  check(source_url.length <= 1024 && !/[\s<>\\\x00-\x1f\x7f]/.test(source_url) &&
+    source_url.startsWith(https ? "https://" : "http://") &&
+    source_url.split(/[/?#]/)[2].toLowerCase() === domain && u.hostname === domain &&
+    /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(domain) &&
+    !/\.(?:local|internal|localhost|invalid|test|onion|home|lan)$/.test(domain) &&
+    (date === undefined || day(date)));
+  return { kind: "official_website", source_url, checked_on: date ?? null };
+}
+
 async function details(slug, locale, direction) {
   check(/^[a-z0-9-]{1,80}$/.test(slug));
   const page = await readPage("/hospital/" + slug);
   const article = page.match(/<article>(.*?)<\/article>/s)?.[1];
   const zh = article?.match(/<(?:h1|p) lang="zh">([^<>]+)<\/(?:h1|p)>/)?.[1];
   const en = article?.match(/<h1>([^<>]+)<\/h1>/)?.[1];
-  const city = article?.match(/href="\/search\?city=[^"]+">.*?<\/svg>\s*([^<>]+)<\/a>/s)?.[1];
+  const city = article?.match(/href="\/search\?city=[^"]+">\s*(?:<svg\b[^>]*>.*?<\/svg>)?\s*([^<>]+)<\/a>/s)?.[1];
   check(zh && city);
   const areas = decode(city).split(" · ");
   const name_zh = decode(zh), name_en = en ? decode(en) : undefined;
@@ -95,15 +126,17 @@ async function details(slug, locale, direction) {
     directions.push(topic);
     evidence.push({ kind: "specialty_reference", direction: topic, checked_on: date, source_url: url });
   }
+  const website = officialWebsite(page);
+  if (website) evidence.push(website);
   check(evidence.length && (!direction || directions.includes(direction)));
   const primary = (direction && evidence.find(e => e.direction === direction)) || evidence[0];
-  return { name_zh, name_en, city: areas[locale === "zh" ? 1 : 0], directions, strengths: [],
+  return { name_zh, name_en, city: areas[locale === "zh" ? 1 : 0], city_en: areas[0], city_zh: areas[1], directions, strengths: [],
     directory_url, evidence, source_url: primary.source_url, verified_on: primary.checked_on ?? null,
     valid_until: null, freshness: "unknown", confidence: "not_assessed", scope: "institution" };
 }
 
 async function fingerprint(row) {
-  const input = new TextEncoder().encode(JSON.stringify([row.name_zh, row.name_en, row.directory_url, row.evidence]));
+  const input = new TextEncoder().encode(JSON.stringify([row.name_zh, row.name_en, row.city_zh, row.city_en, row.directory_url, row.evidence]));
   return [...new Uint8Array(await crypto.subtle.digest("SHA-256", input))].join(".");
 }
 
@@ -141,6 +174,7 @@ export class Med123Directory {
         truncated = page.truncated;
         const rows = await Promise.all(page.hits.map(async ([, slug, primary, secondary, city]) => {
           const item = await details(slug, r.locale, r.direction);
+          check(!r.website_only || item.evidence.some(e => e.kind === "official_website"));
           check([decode(primary), decode(secondary)].includes(item.name_zh) && decode(city).split(" · ").includes(item.city));
           return { item, slug, signature: await fingerprint(item), id: "pub-" + crypto.randomUUID() };
         }));

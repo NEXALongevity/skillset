@@ -438,7 +438,7 @@
       "En med123-public conserva directory_url y evidence. Distingue la fecha del documento de la comprobación. No completes fechas o confianza desconocidas. En med123 restringido exige autorización separada, fechas y confianza.",
       "Detente ante permisos insuficientes, fallos o fuente distinta. El directorio anterior exige otro consentimiento y atribución separada."
     ],
-    "Identidad, ciudad, etiquetas, fuente, fechas, truncamiento, confianza, vigencia y preguntas. Las entradas caducadas solo tienen valor histórico.",
+    "Identidad, ciudad, etiquetas, fuente, fechas, truncamiento, confianza, vigencia y preguntas. Las entradas caducadas solo tienen valor histórico. Conserva la URL de official_website y la fecha de revisión si consta. El sitio no confirma la admisión.",
     "Nunca generes ID, mezcles sedes ni deduzcas resultados clínicos, idiomas o admisión. Sin datos personales, acceso directo, descargas ni conservación del directorio. Respeta licencia y atribución.",
     [
       [
@@ -462,7 +462,7 @@
     "Búsqueda de hospitales",
     "Localiza hasta tres hospitales por nombre o ciudad y señala qué falta por confirmar.",
     "Para nombres parciales o consultas geográficas. Si ya dispones de una referencia elegida, usa hospital-profile. Para una especialidad, usa specialty-search.",
-    "Catálogo y al menos un filtro público. Nombre de 2 a 80 caracteres, ciudad de 2 a 48 o un código de las ocho especialidades admitidas. Idioma zh o en y límite de 1 a 3.",
+    "Catálogo y al menos un filtro público. Nombre de 2 a 80 caracteres, ciudad de 2 a 48 o un código de las ocho especialidades admitidas. Idioma zh o en y límite de 1 a 3. Solo en búsquedas de med123-public, website_only=true limita los resultados a instituciones con sitio oficial registrado.",
     [
       "Comprueba permiso y compatibilidad con hospital_search en tools/list de Skillset MCP. Si falta autorización, falla el servicio o cambia la fuente, detente. La consulta al directorio anterior exige consentimiento aparte y atribución diferenciada.",
       "Aclara filtros dudosos y transmite solo condiciones públicas. No infieras una especialidad del nombre. Distingue centros homónimos por ID y usa únicamente el ID temporal elegido para una ficha.",
@@ -866,7 +866,7 @@
     "Búsqueda de hospitales por especialidad",
     "Localiza hasta tres instituciones con la etiqueta solicitada y distingue las áreas destacadas respaldadas por fuentes.",
     "Cuando la especialidad está confirmada. Si solo se describen síntomas, pide una especialidad confirmada. Para un centro elegido usa hospital-profile.",
-    "Catálogo y una de las ocho especialidades admitidas. Ciudad opcional de 2 a 48 caracteres o nombre público de 2 a 80. Idioma zh o en y límite de 1 a 3.",
+    "Catálogo y una de las ocho especialidades admitidas. Ciudad opcional de 2 a 48 caracteres o nombre público de 2 a 80. Idioma zh o en y límite de 1 a 3. Solo en búsquedas de med123-public, website_only=true limita los resultados a instituciones con sitio oficial registrado.",
     [
       "Comprueba con tools/list la compatibilidad de hospital_search en Skillset MCP y la autorización. Detente si falla el acceso, la llamada o la procedencia. No pases al directorio anterior sin consentimiento aparte y atribución separada.",
       "Valida la especialidad, por ejemplo hematology o tcm. Pide permiso antes de ampliar a una categoría superior. Distingue homónimos con ID diferentes.",

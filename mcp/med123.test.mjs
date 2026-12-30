@@ -76,6 +76,7 @@ try {
   await deny(args, { MED123_LIMITER: { limit: async () => ({ success: false }) } });
   for (const a of [
     { catalog: "med123" }, { hospital_id: row.id }, { ...profile, limit: 1 }, { ...profile, city: row.city },
+    { ...args, website_only: true }, { website_only: true, city: row.city },
     { ...profile, hospital_id: "../test" }, { ...args, catalog: "other" }, { ...args, locale: "fr" },
     ...[0, 4, 2.5, "1", null].map(limit => ({ ...args, limit })),
     ...["*", " ", "foo@example.com", "123456789", "医疗\n信息", "a".repeat(81)].map(query => ({ ...args, query })),
@@ -134,6 +135,32 @@ try {
     const before = seen.length;
     await deny(args);
     assert.equal(seen.length, before + 1);
+  }
+  const publicEnv = { MED123_PUBLIC: { get() { throw Error("No institution lookup expected"); } } };
+  const coverage = (suffix = "", method = "GET") => worker.fetch(
+    new Request("https://example.org/directory/coverage" + suffix, { method }), publicEnv);
+  const countSource = '<title>Search | Med123</title><main><select name="evidence">' +
+    '<option value="site" selected>Official page</option></select><h2>98 institutions</h2>' +
+    '<strong>Do not return this name</strong></main>';
+  const page = html => new Response(html, { headers: { "Content-Type": "text/html" } });
+  pending = () => page(countSource);
+  const before = seen.length;
+  assert.equal((await coverage("?q=not-supported")).status, 400);
+  assert.equal((await coverage("", "POST")).status, 405);
+  assert.equal(seen.length, before);
+  const stats = await (await coverage()).json();
+  assert.deepEqual(Object.keys(stats).sort(), ["observed_at", "source_url", "website_count"]);
+  assert.equal(stats.website_count, 98);
+  assert.equal(stats.source_url, "https://med123.nxlongevity.com/search?evidence=site");
+  assert.equal(seen.at(-1).url, stats.source_url);
+  for (pending of [
+    () => page(countSource.replace(" selected", "")),
+    () => page(countSource.replace("98", "unavailable")),
+    () => new Response("private-detail", { status: 429 }),
+  ]) {
+    const failed = await coverage();
+    assert.equal(failed.status, 503);
+    assert.doesNotMatch(await failed.text(), /website_count|private-detail/);
   }
   console.log("Med123 directory mock tests passed");
 } finally {

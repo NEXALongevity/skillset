@@ -223,6 +223,102 @@ if(trEl&&trDataEl){
   renderTrace();
 }
 
+/* Public Med123 projection. Only request records after a specific search. */
+const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cities=Object.keys(dict.zh).filter(k=>k.startsWith('city_')&&/[\u3400-\u9fff]/.test(k));
+function queryCity(input){
+  if(!input)return '';
+  const key=cities.find(k=>Object.values(dict).some(d=>d[k]?.toLowerCase()===input.toLowerCase()));
+  return key?key.slice(5):input;
+}
+const cityName=raw=>t('city_'+queryCity(raw))||raw;
+const medOrigin='https://med123.nxlongevity.com';
+const medBase=()=>medOrigin+(lang()==='zh'?'/zh':'');
+function institutionArgs(name,place,direction='',sites=true){
+  const query=name.trim(), city=queryCity(place.trim());
+  const valid=(value,max)=>!value||(value.length>=2 && value.length<=max &&
+    /\p{L}/u.test(value) && !/\d{7}/.test(value.replace(/\D/g,'')) &&
+    /^[\p{L}\p{M}\p{N} .,'&()（）·’\-]+$/u.test(value));
+  if(!(query||city||direction)||!valid(query,80)||!valid(city,48))throw Error('med_filters');
+  return {catalog:'med123-public',website_only:sites,locale:lang()==='zh'?'zh':'en',limit:3,
+    ...(query?{query}:{}),...(city?{city}:{}),...(direction?{direction}:{})};
+}
+function institutionResults(data,sites=true){
+  const link=(url,title)=>'<a href="'+escH(url)+'" target="_blank" rel="noreferrer">'+escH(title)+' ↗</a>';
+  if(data?.catalog!=='med123-public'||!Array.isArray(data.results)||data.results.length>3||
+     data.count!==data.results.length)throw Error('med_failure');
+  if(!data.count)return escH(t(sites?'med_empty':'play_none'));
+  const cards=data.results.map((item,i)=>{
+    const site=item.evidence.find(e=>e.kind==='official_website');
+    if((sites&&!site)||!/^https:\/\/med123\.nxlongevity\.com\/hospital\/[a-z0-9-]+$/.test(item.directory_url))
+      throw Error('med_failure');
+    const profile=item.directory_url.replace(medOrigin,medBase());
+    const url=site&&new URL(site.source_url);
+    if(url&&!['https:','http:'].includes(url.protocol))throw Error('med_failure');
+    const name=lang()==='zh'?item.name_zh:item.name_en;
+    const original=name?'':'<details><summary>'+escH(t('med_original'))+'</summary><bdi lang="zh">'+escH(item.name_zh)+'</bdi></details>';
+    const city=t('city_'+item.city_zh)||(lang()==='zh'?item.city_zh:item.city_en);
+    const tags=item.directions.map(id=>t('dir_'+id)).filter(Boolean);
+    const official=!url?'':url.protocol==='https:'?link(site.source_url,t('med_official')):
+      '<span>'+escH(t('med_http'))+' · <bdi>'+escH(site.source_url)+'</bdi></span>';
+    const date=site?'<p>'+escH(t('med_checked'))+' · '+escH(site.checked_on||t('med_unknown'))+'</p>':'';
+    return '<div class="v-card"><h5><bdi>'+escH(name||url?.hostname||'Med123 '+(i+1))+'</bdi></h5>'+original+
+      '<p>'+escH([city,...tags].filter(Boolean).join(' · '))+'</p>'+date+
+      '<div class="v-meta">'+official+link(profile,t('med_profile'))+'</div></div>';
+  });
+  return '<div class="v-sum"><b>Med123</b> · '+escH(t('med_matches'))+' · '+cards.length+
+    (data.truncated?' · '+escH(t('med_more')):'')+'</div><div class="v-cards">'+cards.join('')+'</div>'+escH(t('med_note'));
+}
+
+const finder=document.getElementById('institutions');
+if(finder){
+  const form=finder.querySelector('form'),result=finder.querySelector('.med-results');
+  const button=form.querySelector('button');
+  const name=form.querySelector('#med-name'),city=form.querySelector('#med-city');
+  let current=null,message='';
+  function renderFinder(){
+    city.placeholder=cityName('成都');
+    name.placeholder=lang()==='zh'?'华西':'Qilu';
+    finder.querySelector('[data-med-browse]').href=medBase()+'/search?evidence=site';
+    if(!current){result.textContent=message?t(message):'';return;}
+    try{result.innerHTML=institutionResults(current);}
+    catch{result.textContent=t('med_failure');}
+  }
+  document.addEventListener('nexa:lang',renderFinder);
+  renderFinder();
+  // Counts are not inferred from the number of search hits or the legacy ranking lists.
+  (async()=>{
+    try{
+      const res=await fetch(new URL('/directory/coverage',finder.dataset.endpoint),{signal:AbortSignal.timeout(9000)});
+      if(!res.ok)return;
+      const data=await res.json();
+      if(data.source_url!==medOrigin+'/search?evidence=site'||!Number.isSafeInteger(data.website_count)||data.website_count<0)return;
+      document.querySelectorAll('[data-website-count]').forEach(el=>{el.textContent=String(data.website_count);});
+    }catch{ /* Keep the directory link usable without publishing an unconfirmed number. */ }
+  })();
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(button.disabled)return;
+    current=null;
+    let args;
+    try{args=institutionArgs(name.value,city.value);}
+    catch{message='med_filters';renderFinder();return;}
+    button.disabled=true;
+    message='play_pending';
+    renderFinder();
+    try{
+      const res=await fetch(finder.dataset.endpoint,{method:'POST',cache:'no-store',
+        headers:{'Content-Type':'application/json','Accept':'application/json, text/event-stream'},
+        body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'hospital_search',arguments:args}})});
+      const data=await res.json();
+      const detail=data.result?.content?.[0]?.text||'';
+      message=res.status===429||/quota reached/i.test(detail)?'med_limit':'med_failure';
+      if(res.ok&&!data.result?.isError)current=data.result?.structuredContent;
+    }catch{message='med_failure';}
+    finally{button.disabled=false;renderFinder();}
+  });
+}
+
 /* Live MCP Playground */
 const pg=document.getElementById('mcp-pg');
 if(pg){
@@ -233,21 +329,11 @@ if(pg){
   const visEl=pg.querySelector('#pg-vis');
   const statusEl=pg.querySelector('#pg-status');
   const curlBtn=pg.querySelector('#pg-curl');
-  const escH=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const label=key=>t('play_'+key);
   const L=key=>escH(label(key));
   const link=(url,title)=>/^https?:\/\//i.test(url||'')?`<a href="${escH(url)}" target="_blank" rel="noopener noreferrer">${escH(title)} ↗</a>`:'';
   const directions=['oncology','cardio-cerebrovascular','reproductive','checkup-longevity','orthopedics','aesthetics','tcm','hematology'];
   const specialty=k=>t('dir_'+k)||k;
-  // The snapshot matches Chinese cities. Display localized names, map exact
-  // translations to the same public query and leave free-form inputs alone.
-  const cities=Object.keys(dict.zh).filter(k=>k.startsWith('city_')&&/[\u3400-\u9fff]/.test(k));
-  function queryCity(input){
-    if(!input)return '';
-    const match=cities.find(k=>Object.values(dict).some(d=>d[k]?.toLowerCase()===input.toLowerCase()));
-    return match?match.slice(5):input;
-  }
-  const cityName=raw=>t('city_'+queryCity(raw))||raw;
   const countries=[['france','France',28],['uae','United Arab Emirates',21],['russia','Russia',14],['thailand','Thailand',15],['united-states','United States',10]];
   const credentialIds=['fudan-cancer','cams-hematology','cacms-guanganmen','pumch'];
   const presets={
@@ -256,7 +342,7 @@ if(pg){
     })),
     credential_lookup:credentialIds.map(id=>({text:()=>t('hospital_'+id),v:{id}})),
     cost_checklist:['hematology','tcm','oncology','orthopedics','reproductive'].map(direction=>({text:()=>specialty(direction),v:{direction}})),
-    hospital_search:[['上海','oncology'],['北京','hematology'],['','tcm'],['广州','']].map(([city,direction])=>({
+    hospital_search:[['成都',''],['北京','oncology'],['济南',''],['','hematology']].map(([city,direction])=>({
       text:()=>[cityName(city),specialty(direction)].filter(Boolean).join(' · '),v:{city,direction}
     })),
     compare_quotes:[
@@ -281,8 +367,11 @@ if(pg){
     }else if(tool==='credential_lookup'){
       fieldsEl.innerHTML=input('f-name',label('name'),t('hospital_'+v.id),'dir="auto"');
     }else if(tool==='hospital_search'){
-      const hint=['上海','北京','广州'].map(cityName).join(' / ');
-      fieldsEl.innerHTML='<div class="pg-row">'+input('f-city',t('tbl_city'),cityName(v.city),`placeholder="${escH(hint)}" dir="auto"`)+select('f-hdir',true)+'</div>';
+      const hint=['成都','北京','济南'].map(cityName).join(' / ');
+      fieldsEl.innerHTML=input('f-query',t('med_name'),'','dir="auto" maxlength="80"')+
+        '<div class="pg-row">'+input('f-city',t('tbl_city'),cityName(v.city),`placeholder="${escH(hint)}" dir="auto" maxlength="48"`)+select('f-hdir',true)+'</div>'+
+        '<label class="med-check"><input id="f-sites" type="checkbox" checked>'+escH(t('med_only'))+'</label>'+
+        '<div class="finder-foot">'+escH(t('med_hint'))+'</div>';
     }else if(tool==='compare_quotes'){
       fieldsEl.innerHTML=field('f-quotes',label('quotes'),'<textarea id="f-quotes" dir="ltr" spellcheck="false"></textarea>');
       fieldsEl.querySelector('textarea').value=JSON.stringify(v,null,2);
@@ -309,10 +398,7 @@ if(pg){
     }
     if(tool==='credential_lookup')return{name:val('#f-name')};
     if(tool==='hospital_search'){
-      const a={limit:5,locale:lang()};
-      if(val('#f-city'))a.city=queryCity(val('#f-city'));
-      if(val('#f-hdir'))a.direction=val('#f-hdir');
-      return a;
+      return institutionArgs(val('#f-query'),val('#f-city'),val('#f-hdir'),fieldsEl.querySelector('#f-sites').checked);
     }
     if(tool==='compare_quotes')return JSON.parse(val('#f-quotes')||'{}');
     return{direction:val('#f-dir')};
@@ -380,19 +466,17 @@ if(pg){
   }
 
   function directory(d){
-    const credentials=tool==='credential_lookup';
+    if(tool==='hospital_search')return '<div class="med-results">'+institutionResults(d,lastReq.params.arguments.website_only)+'</div>';
     const cards=(d.results||[]).map(h=>{
       const name=lang()==='zh'?(h.name_zh||h.title||h.name_en):(h.name_en||h.title||h.name_zh);
       const place=[cityName(h.city),label(h.type)||h.type].filter(Boolean).join(' · ');
       const tags=(h.directions||[h.direction]).filter(Boolean).map(specialty);
       const ranks=(h.rankings||[h.ranking]).filter(x=>x?.rank).map(x=>[t('tbl_rank'),x.rank,x.year].filter(Boolean).join(' '));
       const checked=h.verified_on?label('verified')+' '+h.verified_on:'';
-      const info=[...tags,...ranks,checked,credentials?h.id:null].filter(Boolean).join(' · ');
+      const info=[...tags,...ranks,checked,h.id].filter(Boolean).join(' · ');
       return `<div class="v-card"><div class="top"><h5>${escH(name)}</h5><span class="v-st ok">${escH(place)}</span></div><p>${escH(info)}</p><div class="v-meta">${link(h.source_url,t('source'))}</div></div>`;
     }).join('');
-    if(credentials)return `<div class="v-sum"><b>${L(d.found?'found':'notfound')}</b></div><div class="v-cards">${cards}</div><div class="v-risk">${L('verify')}</div>`;
-    const source=d.data_source?.startsWith('NEXA open knowledge')?label('snapshot'):d.data_source;
-    return `<div class="v-sum"><b>${L('hospitals')} · ${escH(d.count??d.results?.length??0)}</b> · ${escH(source)}</div><div class="v-cards">${cards||L('none')}</div><div class="v-meta"><span>${asOf(d)}</span>${link(d.consult,label('care'))}</div>`;
+    return `<div class="v-sum"><b>${L(d.found?'found':'notfound')}</b></div><div class="v-cards">${cards}</div><div class="v-risk">${L('verify')}</div>`;
   }
 
   function renderOut(){
@@ -400,14 +484,15 @@ if(pg){
     visEl.style.display=visual?'flex':'none';
     outEl.style.display=visual?'none':'block';
     statusEl.className='pg-pill '+(state==='ok'?'ok':state==='pending'?'':'err');
-    statusEl.textContent=state==='ok'?timing:label(state);
+    const statusText=state.startsWith('med_')?t(state):label(state);
+    statusEl.textContent=state==='ok'?timing:statusText;
     const raw=lastRes?.result?.content?.[0]?.text;
     let result=lastRes?.result?.structuredContent||lastRes;
     if(raw){try{result=JSON.parse(raw);}catch{result=raw;}}
     const data=view==='req'?lastReq:view==='raw'?lastRes:result;
     outEl.textContent=data==null?'':JSON.stringify(data,null,2);
     if(state!=='ok'){
-      visEl.textContent=label(state);
+      visEl.textContent=statusText;
       return;
     }
     try{
@@ -423,7 +508,7 @@ if(pg){
     if(curlBtn)curlBtn.dataset.copy='';
     let args;
     try{args=buildArgs();}
-    catch{state='invalid';renderOut();return;}
+    catch{state=tool==='hospital_search'?'med_filters':'invalid';renderOut();return;}
     const payload={jsonrpc:'2.0',id:Date.now(),method:'tools/call',params:{name:tool,arguments:args}};
     lastReq=payload;
     const body=JSON.stringify(payload);
@@ -436,6 +521,7 @@ if(pg){
       if(lastReq!==payload)return;
       lastRes=data;
       state=r.ok&&!data.error&&!data.result?.isError?'ok':'failed';
+      if(tool==='hospital_search'&&state==='failed')state=r.status===429||/quota reached/i.test(data.result?.content?.[0]?.text||'')?'med_limit':'med_failure';
       timing=`${r.status} · ${Math.round(performance.now()-start)} ms`;
     }catch{
       if(lastReq!==payload)return;
@@ -459,11 +545,12 @@ if(pg){
   // Language changes are display-only. Keep drafts (even invalid JSON) and
   // never replay an MCP request or charge quota for changing the UI language.
   document.addEventListener('nexa:lang',()=>{
-    const edits=Array.from(fieldsEl.querySelectorAll('[data-edited]'),field=>[field.id,field.value]);
+    const edits=Array.from(fieldsEl.querySelectorAll('[data-edited]'),field=>[field.id,field.type==='checkbox'?field.checked:field.value]);
     renderForm();
     for(const [id,value] of edits){
       const field=fieldsEl.querySelector('#'+id);
-      field.value=value;
+      if(field.type==='checkbox')field.checked=value;
+      else field.value=value;
       field.dataset.edited='1';
     }
     renderOut();

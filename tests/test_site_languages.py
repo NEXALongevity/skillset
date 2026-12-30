@@ -67,6 +67,24 @@ class SiteLanguagesTest(unittest.TestCase):
                 if lang != "zh":
                     self.assertFalse([key for key, value in data.items() if HAN.search(value)])
 
+    def test_public_website_search(self):
+        for path in ("index.html", "specialties/index.html"):
+            html = (DOCS / path).read_text(encoding="utf-8")
+            self.assertIn('id="institutions" class="finder"', html)
+            self.assertIn('data-website-count', html)
+            self.assertNotRegex(html, r'data-website-count>\d+')
+            self.assertIn("https://med123.nxlongevity.com/search?evidence=site", html)
+        home = (DOCS / "index.html").read_text(encoding="utf-8")
+        self.assertIn('class="stat" href="#institutions"', home)
+        self.assertIn('data-i18n="data_fold_summary"', home)
+        for lang, labels in self.labels.items():
+            self.assertIn("med_only", labels, lang)
+            self.assertIn("med_unknown", labels, lang)
+        for slug in ("hospital-search", "specialty-search"):
+            reader = (DOCS / "skills" / f"{slug}.html").read_text(encoding="utf-8")
+            self.assertIn('href="../index.html#institutions"', reader)
+            self.assertGreaterEqual(reader.count("website_only"), len(LANGUAGES))
+
     def test_all_skill_editions_and_examples(self):
         skills = {p.parent.name: p.parent for p in (ROOT / "skills").glob("[a-z]*/SKILL.md")}
         self.assertEqual({p.stem for p in (DOCS / "skills").glob("*.html")}, set(skills))

@@ -64,6 +64,28 @@ a{color:inherit}
 .stat{background:rgba(5,7,13,.75);padding:20px 22px;backdrop-filter:blur(6px)}
 .stat b{display:block;font:600 clamp(26px,3vw,34px)/1.2 var(--mono);letter-spacing:-.02em}
 .stat span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted)}
+a.stat{text-decoration:none}
+a.stat:hover span,a.stat:focus-visible span{color:var(--teal)}
+.finder{scroll-margin-top:88px;margin:28px auto 34px;padding:clamp(16px,3vw,28px);border:1px solid var(--panel-b);border-radius:18px;background:linear-gradient(110deg,rgba(46,230,200,.06),var(--panel));overflow-wrap:anywhere}
+.finder-head,.finder-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px}
+.finder h3{font-size:clamp(20px,3vw,26px);margin:0}
+.finder-head>span{color:var(--muted);font-size:14px}
+.finder-head b,.finder-foot a,.med-results a,.med-results summary{color:var(--teal)}
+.finder form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:12px;margin:20px 0 12px}
+.finder button{font:600 14px var(--sans);min-height:42px;justify-content:center;cursor:pointer;border:none;padding:10px 22px}
+.finder .btn.primary:hover{transform:none}
+.finder button:disabled{cursor:wait;opacity:.7}
+.finder-foot,.med-results{font-size:13px;line-height:1.6;color:var(--muted)}
+.med-results{overflow-wrap:anywhere}
+.med-results:not(:empty){margin-top:14px}
+.med-results .v-cards{margin-block:10px}
+.finder .v-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.med-results summary{cursor:pointer}
+.med-results .v-meta{margin-top:auto}
+.pg-field,.pg-in,.pg-row>*{min-width:0}
+.med-check{font-size:13px;line-height:1.6;cursor:pointer;display:block;margin-top:10px}
+.med-check input{accent-color:var(--teal);margin-inline-end:6px}
+@media(max-width:760px){.finder form{grid-template-columns:1fr}.finder .v-cards{grid-template-columns:1fr}}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:14px}}
 
 /* sections */
