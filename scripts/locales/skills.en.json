@@ -428,7 +428,7 @@
       "Require one untruncated matching record. Reject duplicates, mismatches, missing required evidence or tool failures. Never merge campuses or substitute a legacy catalogue without separate consent.",
       "Preserve dates, evidence and freshness. Public dates and confidence may be unknown. Restricted records require their specified checks. Expired data provides historical context only."
     ],
-    "One attributed profile with source links, as-of date, confidence, missing information, terms and questions.",
+    "One attributed profile with source links, as-of date, confidence, missing information, terms and questions. Keep the official_website URL and its check date if supplied. A website does not establish acceptance.",
     "Use Skillset MCP only. No patient data or directory retention. Confirm language, international access and availability separately. Tags do not prove outcomes.",
     [
       [
@@ -452,7 +452,7 @@
     "Hospital Search",
     "Find a few hospitals by a public name or city using Skillset MCP. Show source, dates and gaps.",
     "The user knows a partial name or wants a location search. Use specialty-search when specialty is primary.",
-    "Public name (2–80 characters), city (2–48) or one supported specialty. Require at least one filter, a catalogue and a limit of one to three.",
+    "Public name (2–80 characters), city (2–48) or one supported specialty. Require at least one filter, a catalogue and a limit of one to three. For med123-public searches, website_only=true limits matches to institutions with an official website on file.",
     [
       "Check tools/list, catalogue support and user authorisation before hospital_search. Clarify unclear or unsupported filters.",
       "Send only public criteria. Stop on denied access or a different source. A separate legacy lookup needs explicit consent and attribution.",
@@ -850,7 +850,7 @@
     "Specialty Search",
     "Find hospitals listed under an explicitly requested specialty using Skillset MCP. Confirm supported categories and flag uncertain coverage without inferring treatment availability.",
     "The user has confirmed a specialty and may want a city filter. Do not infer it from symptoms.",
-    "One supported specialty, optional city, authorised catalogue, supported locale and limit up to three.",
+    "One supported specialty, optional city, authorised catalogue, supported locale and limit up to three. For med123-public searches, website_only=true limits matches to institutions with an official website on file.",
     [
       "Check the advertised tools/list and consent. For an unsupported subspecialty, ask before broadening. Use hospital_search via Skillset MCP only.",
       "Stop on access failure or source mismatch. Legacy searches need separate consent and attribution.",

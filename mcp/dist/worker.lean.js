@@ -360,7 +360,9 @@ if (available) {
 for (const schema of [search, profile]) {
 oneOf.push({ ...schema, properties: { ...schema.properties,
 catalog: { type: "string", const: "med123-public" },
-...(schema === profile ? { hospital_id: { type: "string", pattern: "^pub-[a-f0-9-]{36}$" } } : {}) } });
+...(schema === profile ? { hospital_id: { type: "string", pattern: "^pub-[a-f0-9-]{36}$" } } :
+{ website_only: { type: "boolean", default: false,
+description: "Require an official website published by Med123. Does not verify services or international intake." } }) } });
 }
 }
 return { type: "object", oneOf };
@@ -373,16 +375,19 @@ Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
 function med123Request(a) {
 const profile = Object.hasOwn(a, "hospital_id");
 const allowed = profile ? ["hospital_id"] : ["query", "city", "direction", "limit"];
+if (!profile && a.catalog === "med123-public") allowed.push("website_only");
 const { locale = "en", query, city, direction, limit = 3 } = a;
 if (!["med123", "med123-public"].includes(a.catalog) || !["en", "zh"].includes(locale) ||
 Object.keys(a).some(k => !["catalog", "locale", ...allowed].includes(k))) return null;
 if (profile) return publicId(a.hospital_id)
 ? { version: "1", operation: "profile", locale, hospital_id: a.hospital_id } : null;
 if (!(query || city || direction) || !Number.isInteger(limit) || limit < 1 || limit > 3 ||
+(a.website_only !== undefined && typeof a.website_only !== "boolean") ||
 (direction !== undefined && !DIRECTIONS.includes(direction)) ||
 (query !== undefined && (!publicText(query, 80) || query.length < 2)) ||
 (city !== undefined && (!publicText(city, 48) || city.length < 2))) return null;
-return { version: "1", operation: direction ? "specialty" : "search", locale, query, city, direction, limit };
+return { version: "1", operation: direction ? "specialty" : "search", locale, query, city, direction, limit,
+...(a.website_only ? { website_only: true } : {}) };
 }
 function med123Response(body, request) {
 const today = new Date().toISOString().slice(0, 10);
@@ -431,16 +436,24 @@ if (version !== "1" || !dateOnly(as_of) || typeof truncated !== "boolean" ||
 (input.hospital_id && (truncated || results.length !== 1 || results[0].id !== input.hospital_id)) ||
 new Set(results.map(row => row.id)).size !== results.length) throw new Error();
 const rows = results.map(row => {
-const { id, name_zh, name_en, city, directions, directory_url, evidence, source_url, verified_on } = row;
+const { id, name_zh, name_en, city, city_en, city_zh, directions, directory_url, evidence, source_url, verified_on } = row;
 if (!publicId(id) || !id.startsWith("pub-") || !publicText(name_zh, 140) ||
 (name_en !== undefined && !publicText(name_en, 180)) || !publicText(city, 48) ||
+!publicText(city_en, 48) || !publicText(city_zh, 48) || city !== (input.locale === "zh" ? city_zh : city_en) ||
 !/^https:\/\/med123\.nxlongevity\.com\/hospital\/[a-z0-9-]{1,80}$/.test(directory_url) ||
 !Array.isArray(directions) || !directions.every(d => DIRECTIONS.includes(d)) ||
 (input.direction && !directions.includes(input.direction)) ||
-!Array.isArray(evidence) || !evidence.length || evidence.length > 9 ||
+!Array.isArray(evidence) || !evidence.length || evidence.length > DIRECTIONS.length + 2 ||
 !evidence.some(e => e.source_url === source_url) || (verified_on !== null && !dateOnly(verified_on))) throw new Error();
 const references = evidence.map(({ kind, direction, source_url, checked_on, source_date }) => {
 const u = new URL(source_url);
+if (kind === "official_website") {
+if (typeof source_url !== "string" || source_url.length > 1024 || !/^https?:\/\//.test(source_url) ||
+u.username || u.password || u.port || /[\s<>\\]/.test(source_url) ||
+!/\.[a-z]{2,}$/.test(u.hostname) || /\.(local|internal|localhost)$/.test(u.hostname) ||
+(checked_on !== null && (!dateOnly(checked_on) || checked_on > as_of))) throw new Error();
+return { kind, source_url, checked_on };
+}
 if (u.search || u.hash || u.username || u.password || u.port) throw new Error();
 if (kind === "government_listing" && (source_date === null || dateOnly(source_date)) &&
 (source_url === directory_url || (["http:", "https:"].includes(u.protocol) && u.hostname.endsWith(".gov.cn"))))
@@ -450,8 +463,10 @@ u.origin === "https://github.com" && u.pathname.endsWith("/" + direction + ".yam
 return { kind, source_url, direction, checked_on };
 throw new Error();
 });
-if (!directions.every(d => references.some(e => e.direction === d))) throw new Error();
-return { id, name_zh, name_en, city, directions, strengths: [], directory_url, evidence: references,
+const websites = references.filter(e => e.kind === "official_website");
+if (websites.length > 1 || (input.website_only && !websites.length) ||
+!directions.every(d => references.some(e => e.direction === d))) throw new Error();
+return { id, name_zh, name_en, city, city_en, city_zh, directions, strengths: [], directory_url, evidence: references,
 scope: "institution", source_url, verified_on, valid_until: null, freshness: "unknown", confidence: "not_assessed" };
 });
 return { data_source: "Med123", catalog: "med123-public", as_of, truncated, count: rows.length, results: rows,
@@ -499,7 +514,7 @@ throw new Error("Med123 unavailable or response unverified. No substitute result
 }
 }
 function controlledQuery(args) {
-return args != null && (Object.hasOwn(args, "catalog") || Object.hasOwn(args, "hospital_id"));
+return args != null && ["catalog", "hospital_id", "website_only"].some(key => Object.hasOwn(args, key));
 }
 async function hospitalSearch(a, env) {
 if (controlledQuery(a)) throw new Error("Controlled catalogs require an authorized MCP request.");
@@ -835,7 +850,7 @@ return ok({ tools: toolsFor(group).map(([name, t]) => {
 const controlled = name === "hospital_search" && med123Enabled(env, auth);
 const available = name === "hospital_search" && !!env?.MED123_PUBLIC?.get;
 return { name, description: t.description + (available
-? " Use catalog=med123-public for up to 3 Med123 public institution references, or one returned hospital_id. No patient data, paging or fallback." : "") + (controlled
+? " Prefer catalog=med123-public for up to 3 Med123 institution references. For official websites add website_only=true to a name, city or specialty search. Read official_website evidence. For a profile supply just catalog, locale and one returned hospital_id. No patient data, paging or fallback." : "") + (controlled
 ? " Use catalog=med123 for authorized public queries or one selected hospital_id. No fallback or patient data." : ""),
 inputSchema: controlled || available ? med123Schema(t.inputSchema, controlled, available) : t.inputSchema,
 annotations: { readOnlyHint: true, openWorldHint: t.group === "directory" } };
@@ -1000,10 +1015,40 @@ const n = Math.max(ba.length, bb.length);
 for (let i = 0; i < n; i++) diff |= (ba[i] || 0) ^ (bb[i] || 0);
 return diff === 0;
 }
+async function directoryCoverage(request, env) {
+if (request.method !== "GET") return json({ error: "GET only" }, 405, { Allow: "GET, OPTIONS" });
+if (new URL(request.url).search) return json({ error: "No parameters accepted." }, 400);
+const source_url = "https://med123.nxlongevity.com/search?evidence=site";
+const unavailable = () => json({ error: "Website count unavailable." }, 503, { "Cache-Control": "no-store" });
+if (!env.MED123_PUBLIC?.get) return unavailable();
+const cache = globalThis.caches?.default;
+const key = new URL("/directory/coverage", request.url).href;
+try {
+const cached = await cache?.match(key);
+if (cached) return cached;
+} catch { /* A cache miss must not prevent a fresh read. */ }
+try {
+const res = await fetch(source_url, { redirect: "manual", cache: "no-store",
+headers: { Accept: "text/html", "X-NEXA-Client": "med123-coverage/1" }, signal: AbortSignal.timeout(6000) });
+if (res.status !== 200 || !/^text\/html\b/i.test(res.headers.get("content-type")) ||
+Number(res.headers.get("content-length")) > 131072) return unavailable();
+const html = await res.text();
+const main = html.match(/<main>(.*?)<\/main>/s)?.[1];
+const filter = main?.match(/<select name="evidence"[^>]*>(.*?)<\/select>/s)?.[1];
+const heading = main?.match(/<h2>(\d{1,8}) institutions?<\/h2>/);
+if (html.length > 131072 || !html.includes(" | Med123</title>") ||
+!filter?.includes('<option value="site" selected>Official page</option>') || !heading) return unavailable();
+const response = json({ website_count: Number(heading[1]), observed_at: new Date().toISOString(), source_url },
+200, { "Cache-Control": "public, max-age=300, s-maxage=900" });
+try { await cache?.put(key, response.clone()); } catch { /* The live count is still valid. */ }
+return response;
+} catch { return unavailable(); }
+}
 export async function handle(request, env = {}, ctx = null) {
 const url = new URL(request.url);
 const path = url.pathname.replace(/\/+$/, "") || "/";
 if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
+if (path === "/directory/coverage") return directoryCoverage(request, env);
 if (path === "/.well-known/openai-apps-challenge") {
 if (request.method !== "GET" && request.method !== "HEAD") {
 return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });

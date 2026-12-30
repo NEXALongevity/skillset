@@ -165,6 +165,28 @@ a{color:inherit}
 .stat{background:rgba(5,7,13,.75);padding:20px 22px;backdrop-filter:blur(6px)}
 .stat b{display:block;font:600 clamp(26px,3vw,34px)/1.2 var(--mono);letter-spacing:-.02em}
 .stat span{display:block;margin-top:4px;font-size:13px;line-height:1.45;color:var(--muted)}
+a.stat{text-decoration:none}
+a.stat:hover span,a.stat:focus-visible span{color:var(--teal)}
+.finder{scroll-margin-top:88px;margin:28px auto 34px;padding:clamp(16px,3vw,28px);border:1px solid var(--panel-b);border-radius:18px;background:linear-gradient(110deg,rgba(46,230,200,.06),var(--panel));overflow-wrap:anywhere}
+.finder-head,.finder-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 22px}
+.finder h3{font-size:clamp(20px,3vw,26px);margin:0}
+.finder-head>span{color:var(--muted);font-size:14px}
+.finder-head b,.finder-foot a,.med-results a,.med-results summary{color:var(--teal)}
+.finder form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:end;gap:12px;margin:20px 0 12px}
+.finder button{font:600 14px var(--sans);min-height:42px;justify-content:center;cursor:pointer;border:none;padding:10px 22px}
+.finder .btn.primary:hover{transform:none}
+.finder button:disabled{cursor:wait;opacity:.7}
+.finder-foot,.med-results{font-size:13px;line-height:1.6;color:var(--muted)}
+.med-results{overflow-wrap:anywhere}
+.med-results:not(:empty){margin-top:14px}
+.med-results .v-cards{margin-block:10px}
+.finder .v-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.med-results summary{cursor:pointer}
+.med-results .v-meta{margin-top:auto}
+.pg-field,.pg-in,.pg-row>*{min-width:0}
+.med-check{font-size:13px;line-height:1.6;cursor:pointer;display:block;margin-top:10px}
+.med-check input{accent-color:var(--teal);margin-inline-end:6px}
+@media(max-width:760px){.finder form{grid-template-columns:1fr}.finder .v-cards{grid-template-columns:1fr}}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.stat{padding:14px}}
 
 /* sections */
@@ -719,6 +741,21 @@ def hospital_name(row):
     return f'<bdi>{label("hospital_" + row["id"])}</bdi>'
 
 
+def institution_finder():
+    return f"""<div id="institutions" class="finder" data-endpoint="{MCP_URL}/directory">
+<div class="finder-head"><h3 id="finder-title">{label("med_find")}</h3>
+<span>Med123 · <b data-website-count>—</b> {label("med_total")}</span></div>
+<form role="search" aria-labelledby="finder-title" autocomplete="off">
+<div class="pg-field"><label for="med-name">{label("med_name")}</label>
+<input id="med-name" type="search" dir="auto" maxlength="80" aria-describedby="finder-hint"></div>
+<div class="pg-field"><label for="med-city">{label("tbl_city")}</label>
+<input id="med-city" type="search" dir="auto" maxlength="48" aria-describedby="finder-hint"></div>
+<button type="submit" class="btn primary">{label("med_search")}</button></form>
+<div class="finder-foot"><span id="finder-hint">{label("med_hint")}</span>
+<a data-med-browse href="https://med123.nxlongevity.com/search?evidence=site" target="_blank" rel="noreferrer">{label("med_browse")}</a></div>
+<div class="med-results" role="status" aria-live="polite"></div></div>"""
+
+
 def skill_page(s):
     slug, meta = s["name"], s["meta"]
     stage = label("stage_" + s["stage"])
@@ -747,6 +784,8 @@ def skill_page(s):
             references.append(f'<a href="{esc(url)}"><bdi>{esc(url.split("/")[2])} · {esc(url.rstrip("/").split("/")[-1])}</bdi></a>')
     links = "".join(f'<li>{item}</li>' for item in references)
     credit = '<p>Med123 v1.3.0 · NEXA Longevity · CC BY 4.0</p>' if slug == "medical-terminology" else ""
+    finder = (f'<a class="btn ghost" href="../index.html#institutions">{label("med_find")} →</a>'
+              if slug in {"hospital-search", "hospital-profile", "hospital-lookup", "specialty-search"} else "")
     body = f"""
 <section class="doc-hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">NEXA Skills</a> / <a href="../index.html#journey">{stage}</a> / <bdi>{esc(slug)}</bdi></div>
@@ -761,7 +800,7 @@ def skill_page(s):
 <div>{label("source_lang")}<bdi>{" / ".join(meta.get("languages",[]))}</bdi></div>
 {review_html}<div>{label("license")}<bdi>CC BY 4.0</bdi></div></div>
 <button type="button" class="copy-btn primary" data-copy="" data-prompt="prompt" data-skill="{esc(slug)}" data-url="{raw}" data-context="{context}" data-i18n="sk_copy_prompt">复制给 AI 使用</button>
-{mcp}
+{finder}{mcp}
 <a class="btn ghost" href="{raw}" data-i18n="sk_raw_md">原始 SKILL.md</a>
 <a class="btn ghost" href="{src}" data-i18n="sk_view_src">查看 GitHub 源码</a>
 </aside>
@@ -845,9 +884,9 @@ def index_page(skills, by_dir, cities, ids):
 <div class="cta"><a class="btn primary" href="#playground" data-i18n="hero_cta_pg">在线试用 MCP Playground →</a><a class="btn ghost" href="#skills" data-i18n="hero_cta_skills">浏览 {len(skills)} 个 Skills</a><a class="btn ghost" href="guides/index.html" data-i18n="hero_cta_guides">全球 16 国就医指南</a></div>
 <div class="stats">
 <div class="stat"><b class="grad">{len(skills)}</b><span data-i18n="stat_skills">个工作流</span></div>
-<div class="stat"><b>{len(ids)}</b><span data-i18n="stat_hosp">家医院 · {len(cities)} 座城市</span></div>
+<a class="stat" href="#institutions"><b data-website-count>Med123</b>{label("stat_hosp")}</a>
 <div class="stat"><b>11</b><span data-i18n="stat_mcp">个 MCP 实时工具</span></div>
-<div class="stat"><b>100%</b><span data-i18n="stat_src">数据注明来源与核实日期</span></div>
+<div class="stat"><b>100%</b>{label("stat_src")}</div>
 </div></div></section>
 
 <section class="block" id="journey"><div class="wrap">
@@ -980,7 +1019,7 @@ def index_page(skills, by_dir, cities, ids):
 <p data-i18n="mcp_cred_desc">查 NEXA 知识库（榜单来源、年份、核实日期），并给出国家卫健委执业医师查询、机构名单与国家药监局官方核验路径。</p>
 <ul><li>credential_lookup</li><li>verification_guide</li></ul><code>{MCP_URL}/credentials</code></div>
 <div class="mcp"><div class="k">/mcp/directory</div><h4 data-i18n="mcp_dir_title">医院/医生目录与 Care 咨询</h4>
-<p data-i18n="mcp_dir_desc">按专科、城市或关键词检索医院与医生目录（未接通 Care 实时库时自动回退至八大卓越专科公开快照），并生成零隐私直连 NEXA Care 的咨询入口。</p>
+<p>{label("mcp_dir_desc")}</p>
 <ul><li>hospital_search</li><li>doctor_search</li><li>nexa_consultation_link</li></ul><code>{MCP_URL}/directory</code></div>
 </div></div></details>
 </div></section>
@@ -1016,9 +1055,11 @@ def index_page(skills, by_dir, cities, ids):
 <section class="block" id="data" style="padding-top:40px"><div class="wrap">
 <div class="kicker rv" data-i18n="data_kicker">Verified knowledge base &amp; governance</div>
 <h2 class="title rv" data-i18n="data_title">只收录有出处的数据。</h2>
-<p class="sub rv" style="margin-bottom:20px" data-i18n="data_sub">公开知识库涵盖八大卓越专科 {total} 条医院记录（{len(ids)} 家医院 · {len(cities)} 座城市），全部来自复旦版 2023 专科声誉排行榜与国家中医药管理局 2025 官方双中心名单；直接涉及医疗内容的 Skills 由 NEXA Care 医生团队审核并公开标注进度。</p>
+{institution_finder()}
+<h3>{label("med_index")}</h3>
+<p class="sub" style="margin-bottom:20px">{label("data_sub")}</p>
 
-<details class="fold rv"><summary><span data-i18n="data_fold_summary">展开八大卓越专科 {len(ids)} 家医院明细与城市分布图表</span></summary>
+<details class="fold rv"><summary>{label("data_fold_summary")}</summary>
 <div class="fold-body">
 <div class="data"><div class="dirs">{''.join(dirs)}</div>
 <div class="panel"><h4>{label("city_chart")}</h4><div class="sm">{label("city_count")}</div>
@@ -1275,7 +1316,7 @@ def write_machine_files(skills, by_dir, ids):
         "- `compare_quotes(quotes, direction?)`",
         "- `credential_lookup(name, direction?)`",
         "- `verification_guide(target_type)`",
-        "- `hospital_search(query?, city?, direction?, type?, locale?, limit?)`",
+        "- `hospital_search` on /mcp/directory: use catalog=med123-public and a public query, city or direction. For institutions with websites add website_only=true. Up to three results, no paging. See official_website evidence and checked_on when available. Website presence does not establish international intake.",
         "- `doctor_search(query?, direction?, city?, hospital?, locale?)`",
         "- `nexa_consultation_link(lang?)`",
         "- `mcp_access_application()`",
@@ -1490,6 +1531,8 @@ def specialties_index_page(by_dir):
 <p class="desc" data-i18n="centers_desc">对标国际 Centers of Excellence（卓越专科）体系：7 大常设专科覆盖肿瘤、心脑血管、生殖、体检与长寿、骨科、医美及「中医·整合与生活方式医学」；第 8 席为阶段重点轮换专题（本期：血液病）。全部记录取自官方权威公开名单，仅作参考，不构成临床推荐。</p>
 </div></section>
 <section class="block" style="padding:48px 0 80px"><div class="wrap">
+{institution_finder()}
+<h2>{label("med_index")}</h2>
 <div class="guide-grid">{"".join(cards)}</div>
 </div></section>"""
     return shell("China 8 Centers of Excellence — Sourced Hospital Directories | NEXA Skills",
@@ -1539,6 +1582,7 @@ def specialty_page(key, zh, en, spec, recs):
 <div class="en">{label("natcm" if key == "tcm" else "fudan")} · {label("hospitals")} · {len(recs)}</div>
 <p class="desc" data-i18n="{desc_key}">{esc(desc_zh)}</p>
 <div class="copy-row" style="margin-top:20px">
+  <a class="btn ghost" href="../index.html#institutions">{label("med_find")} →</a>
   <a class="btn primary" href="../index.html#playground" data-i18n="spec_cta_pg">⚡ 在线试用 MCP →</a>
   <a class="btn ghost" href="../partner.html" data-i18n="spec_cta_partner">机构对接 / 注册 MCP Key</a>
   <button type="button" class="copy-btn" data-copy="" data-prompt="spec_prompt" data-context="{MCP_URL} · direction={esc(key)}" data-i18n="spec_cta_copy">复制 AI 专科核查提示词</button>
@@ -1631,7 +1675,8 @@ def main():
     LABELS = translations(skills, by_dir, cities, ids, visa)
     scripts = ROOT / "scripts"
     app_js = (scripts / "site.js").read_text(encoding="utf-8").replace(
-        "/* INSERT_PLAYGROUND */", (scripts / "playground.js").read_text(encoding="utf-8"))
+        "/* INSERT_PLAYGROUND */", "\n".join((scripts / name).read_text(encoding="utf-8")
+                                            for name in ("directory.js", "playground.js")))
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "skills").mkdir(parents=True)

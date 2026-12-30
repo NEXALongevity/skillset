@@ -101,7 +101,7 @@ Endpoint: `https://mcp.nxlongevity.com/mcp` (routes: `/mcp`, `/mcp/visa`, `/mcp/
 - `compare_quotes(quotes, direction?)`
 - `credential_lookup(name, direction?)`
 - `verification_guide(target_type)`
-- `hospital_search(query?, city?, direction?, type?, locale?, limit?)`
+- `hospital_search` on /mcp/directory: use catalog=med123-public and a public query, city or direction. For institutions with websites add website_only=true. Up to three results, no paging. See official_website evidence and checked_on when available. Website presence does not establish international intake.
 - `doctor_search(query?, direction?, city?, hospital?, locale?)`
 - `nexa_consultation_link(lang?)`
 - `mcp_access_application()`

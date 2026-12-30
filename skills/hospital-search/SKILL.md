@@ -39,6 +39,7 @@ Find up to three hospitals by name or location and identify what the user still 
 |---|---|
 | `catalog` | 公开机构 / Public `med123-public` · 另行授权 / Restricted `med123` |
 | `query`, `city`, `direction` | 院名、城市或专科，至少一项 / Public name, city or specialty. Require at least one. |
+| `website_only` | 仅 `med123-public` 检索可选。设为 `true` 只查有官网记录的机构，仍需上述条件之一 / Optional boolean for public searches only. Set to `true` to require a listed website in addition to a search term. |
 | `locale`, `limit` | 语言 / Language `zh` or `en` · 条数 / Results 1–3 |
 
 院名 2–80 字符，城市 2–48 字符。Use 2–80 characters for names and 2–48 for cities.
@@ -55,6 +56,10 @@ Find up to three hospitals by name or location and identify what the user still 
 保留 `directory_url` 和 `evidence` 中的原始出处。政府名录的文件日期与专科索引的核对日分别显示。日期、有效期和可信度可能为未知，原样标注，不能补写。公开模式允许日期缺失，但必须有来源。不得确认具体院区、国际接诊或预约。下文的完整日期和可信度要求仅用于另行授权的受限目录。
 
 For public references, use only `med123-public` when advertised. Return the institution link and cited evidence. Distinguish source dates from checks. Keep unknown dates, validity and confidence unknown. A source is required. Never infer campus, acceptance or availability. Full date and confidence checks below apply only to separately authorized restricted results.
+
+用户要求官网时，确认工具支持 `website_only` 后传 `true`。每条结果须有 `kind=official_website` 的证据。保留该项 `source_url` 和 `checked_on`（可为 `null`）。仅 HTTP 的地址用纯文本显示。官网记录不能证明服务能力。
+
+When the user requires a website, check the schema and set `website_only` to `true`. Require `official_website` evidence for every result. Show its `source_url` and `checked_on` (unknown if null). Show HTTP-only addresses as plain text. A website alone proves no service capability.
 
 ## 步骤 · Steps
 

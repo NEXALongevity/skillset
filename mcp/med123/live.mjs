@@ -14,6 +14,8 @@ async function rpc(method, params = {}) {
 const tool = (await rpc("tools/list")).tools.find(row => row.name === "hospital_search");
 const catalogs = tool.inputSchema.oneOf?.map(x => x.properties.catalog?.const) || [];
 assert.ok(catalogs.includes("med123-public") && !catalogs.includes("med123"));
+assert.ok(tool.inputSchema.oneOf.some(x => x.properties.catalog?.const === "med123-public" &&
+  x.properties.website_only?.type === "boolean"));
 const call = async args => {
   const { structuredContent: data } = await rpc("tools/call", {
     name: "hospital_search", arguments: { catalog: "med123-public", locale: "zh", ...args },
@@ -22,11 +24,17 @@ const call = async args => {
   assert.equal(data.count, 1);
   const row = data.results[0];
   assert.equal(row.scope, "institution");
-  assert.equal(row.name_zh, "北京积水潭医院");
-  assert.ok(row.evidence.some(e => e.direction === "orthopedics" && e.checked_on));
   return row;
 };
 const hospital = await call({ query: "Jishuitan", limit: 1 });
+assert.equal(hospital.name_zh, "北京积水潭医院");
+assert.ok(hospital.evidence.some(e => e.direction === "orthopedics" && e.checked_on));
 assert.equal((await call({ hospital_id: hospital.id })).id, hospital.id);
 assert.equal((await call({ city: "北京", query: "积水潭", direction: "orthopedics", limit: 1 })).id, hospital.id);
-console.log("Med123 public search, profile, evidence and specialty checks passed");
+
+// Exercise a website-backed institution outside the bundled specialty index.
+const query = "四川大学华西第四医院";
+const institution = await call({ query, website_only: true, limit: 1 });
+assert.equal(institution.name_zh, query);
+assert.ok(institution.evidence.some(e => e.kind === "official_website" && /^https?:\/\//.test(e.source_url)));
+console.log("Med123 public search, profile, specialty and official website checks passed");

@@ -52,10 +52,13 @@ Med123 为全球用户提供中国医疗资源专业搜索，也为 AI Agent 提
 | 目的 | hospital_search 参数 |
 | --- | --- |
 | 找医院 | `{"catalog":"med123-public","query":"Jishuitan","locale":"zh","limit":1}` |
+| 只找有官网记录的机构 | `{"catalog":"med123-public","city":"成都","website_only":true,"locale":"zh","limit":3}` |
 | 找专科 | `{"catalog":"med123-public","city":"北京","direction":"orthopedics","locale":"zh","limit":2}` |
 | 查档案 | `{"catalog":"med123-public","hospital_id":"<上一步返回的 id>","locale":"zh"}` |
 
-- 以 `scope=institution` 标明机构层信息。返回 `directory_url` 和 `evidence`。政府名录的资料日期与专科索引的核对日期单列。缺失日期保持未知。没有依据时不生成有效期、置信等级、优势学科或接诊判断。
+- `website_only` 是仅供 `med123-public` 检索使用的可选布尔值，仍须提供院名、城市或专科中的至少一项。设为 `true` 时，Med123 在[公开目录](https://med123.nxlongevity.com/search?evidence=site)先按 `evidence=site` 筛选，再由 Skillset 选取结果并核对详情。省略或设为 `false` 时不限制官网。查单一档案或查询受限目录时不传该字段。
+- 以 `scope=institution` 标明机构层信息。返回 `directory_url` 和 `evidence`。政府名录的资料日期、专科索引的核对日期和官网核对日期分列。官网证据 `kind=official_website` 保留 `source_url` 和 `checked_on`（未知为 `null`）。HTTPS 可链接，仅 HTTP 的地址用纯文本显示。官网记录不能证明资质、服务能力或国际接诊。没有依据时不生成有效期、置信等级、优势学科或接诊判断。
+- 无参数的 [`GET /directory/coverage`](https://mcp.nxlongevity.com/directory/coverage) 只返回 Med123 有官网记录的机构数 `website_count`、读取时间 `observed_at` 和出处 `source_url`。该数值与专科榜单存在范围重叠，不得相加或标成已核验机构数。该入口不提供机构明细。
 - 公开查询以已注册密钥身份或匿名网络来源分隔。首版每个来源每分钟 8 次、每个 UTC 日 40 次及 18 个不同机构。检索每次最多 3 条，不提供翻页、批量调用或导出。匿名共用出口的请求共享限额。临时 ID 有效期最多十分钟，UTC 换日后重查。查询档案时重新读取出处，身份、证据变更或条目下架均停止展示旧档。
 - [服务代码](../mcp/med123/public.mjs)只暴露内部绑定，外部入口由 Skillset 管理。短期保存当日用量、公开页面定位符和证据摘要，不保留查询文字或结果全文。当前解析固定站点的公开页面结构。来源变更、限流或无法核对时返回错误，不切换到本地快照。
 - 按现有 MCP 发布流程先部署独立服务，再绑定网关。运行 `node mcp/med123/test.mjs` 做离线检查，生产环境运行 `node mcp/med123/live.mjs` 做只读回测。回退时先从网关移除 `MED123_PUBLIC` 绑定并部署，保留其他工具。
